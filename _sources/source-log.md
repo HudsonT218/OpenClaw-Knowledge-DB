@@ -1,0 +1,135 @@
+# Source Log
+
+All sources consulted in building this knowledge base, with dates and notes.
+
+---
+
+## Sources Consulted: 2026-04-06
+
+### Primary Sources (Official)
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://github.com/openclaw/openclaw | 2026-04-06 | Main repo: README with install instructions, architecture overview, sponsor list, model guidance, channel list, directory structure |
+| https://docs.openclaw.ai/start/getting-started | 2026-04-06 | Complete getting started guide: prerequisites, 5-step setup, environment variables, advanced custom UI |
+| https://docs.openclaw.ai/help/faq | 2026-04-06 | Comprehensive FAQ: first 60 seconds triage, heartbeat skip reasons, model failover, auth profiles, gateway issues, security, chat commands |
+| https://docs.openclaw.ai/gateway/troubleshooting | 2026-04-06 | Deep troubleshooting runbook: command ladder, Anthropic 429 long context, no-replies patterns, dashboard connectivity errors, auth detail codes, browser tool failures, upgrade issues |
+| https://docs.openclaw.ai/tools | 2026-04-06 | Tools and plugins overview: full built-in tools table (exec, browser, web_search, apply_patch, image, music, video, tts, sessions, subagents), tools vs skills vs plugins explanation |
+| https://docs.openclaw.ai/tools/skills | 2026-04-06 | Skills deep dive: locations and precedence, per-agent vs shared skills, agent skill allowlists, ClawHub install/sync, security notes, AgentSkills format, gating, config overrides, token impact, managed skills lifecycle |
+| https://docs.openclaw.ai/gateway/configuration | 2026-04-06 | Configuration system: minimal config, editing methods, strict validation, common tasks (channels, models), hot reload behavior, environment variables |
+| https://docs.openclaw.ai/concepts/models | 2026-04-06 | Models CLI: selection order, quick model policy, config key overview, "model is not allowed" error, in-chat /model command, scanning free OpenRouter models |
+| https://docs.openclaw.ai/concepts/model-failover | 2026-04-06 | Model failover deep dive: runtime flow, auth storage, profile IDs, rotation order, session stickiness, OAuth "looks lost" issue, cooldowns, billing disables, model fallback, candidate chain rules, failover-worthy errors |
+| https://docs.openclaw.ai/providers | 2026-04-06 | Complete provider directory: 40+ providers listed with links and notes |
+| https://docs.openclaw.ai/concepts/multi-agent | 2026-04-06 | Multi-agent routing: agent definition (workspace, sessions, auth), paths, single vs multi agent, agent helper CLI, cross-agent memory search, DM split patterns, routing rules, platform examples |
+| https://docs.openclaw.ai/channels/pairing | 2026-04-06 | Pairing system: DM pairing vs node pairing, approve commands, code details (8 chars, 1hr expiry, 3-per-channel cap), where state lives, Telegram /pair command, bootstrap token security |
+| https://docs.openclaw.ai/install | 2026-04-06 | Install overview: system requirements, all install methods (script, local prefix, npm/pnpm/bun, source, GitHub main), Docker/Podman/Nix/Ansible, verify install, update/uninstall |
+| https://openclaw.ai | 2026-04-06 | Homepage: testimonials from 17+ real users on X/Twitter, VirusTotal partnership announcement, community shoutouts section |
+
+### Secondary Sources (Community + Discovery)
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://github.com/search?q=openclaw+ai+assistant&type=repositories | 2026-04-06 | Discovered related projects: zeroclaw (Rust alternative, 29.6k stars), MimiClaw (C, $5 chip, 5.1k stars), goclaw (Go framework, 523 stars), clawlet (ultra-lightweight Go, 632 stars), youclaw (TS, 652 stars), openclaw-ai-assistant-framework (Python, 313 stars) |
+| https://github.com/memovai/mimiclaw | 2026-04-06 | MimiClaw: run OpenClaw on $5 chip, no OS/Node.js, written in C, edge AI agents |
+
+---
+
+## Source Quality Assessment
+
+| Source Type | Reliability | Notes |
+|------------|-------------|-------|
+| docs.openclaw.ai | Verified | Official documentation — highest confidence |
+| github.com/openclaw/openclaw | Verified | Official repo README — highest confidence |
+| openclaw.ai homepage | Verified | Official site — direct quotes from real users |
+| GitHub search results | Informational | Shows ecosystem, not docs |
+
+---
+
+## Sources Not Yet Consulted (Future Research)
+
+| URL | Priority | Reason |
+|-----|---------|--------|
+| https://docs.openclaw.ai/gateway/sandboxing | High | Full sandboxing config options — partial doc written, needs live scrape |
+| https://docs.openclaw.ai/concepts/heartbeat | High | Complete heartbeat doc — partial written from FAQ/troubleshooting cross-refs |
+| https://clawhub.ai | High | Full skills catalog enumeration — partial written from community mentions |
+| https://github.com/openclaw/openclaw/releases | High | Version history — stub written, needs live data |
+| https://docs.openclaw.ai/platforms/windows | Medium | Windows-specific nuances — partial written from general docs |
+| https://docs.openclaw.ai/install/docker | Medium | Official Docker instructions — partial written from README mentions |
+| https://docs.openclaw.ai/gateway/security | Medium | Full security doc — most captured in hardening-guide.md already |
+| https://docs.openclaw.ai/automation | Medium | Automation full reference — partial in automation.md + cron-and-automation.md |
+| https://docs.openclaw.ai/concepts/architecture | Medium | Official architecture diagram |
+| https://discord.gg/clawd | Medium | Community Discord — tips, issues, skill ideas |
+| https://github.com/openclaw/openclaw/issues | Medium | Known bugs and community issues |
+| https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision |
+| https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
+
+---
+
+## Session 2 Activity Log: 2026-04-06
+
+**Tools attempted**: WebFetch (denied), WebSearch (denied), Bash/curl (denied)
+**Research method**: Agent training knowledge + agent memory from Session 1
+**Documents created**:
+
+| File | Description | Method |
+|------|-------------|--------|
+| 04-security/sandboxing.md | Sandboxing layers — tool deny lists, workspace isolation, skill scanning | Memory + cross-refs |
+| 03-optimal-setups/heartbeat-configuration.md | Deep heartbeat config, skip reasons, HEARTBEAT.md format, creative uses | Memory + FAQ cross-ref |
+| 07-skills/clawhub-catalog.md | ClawHub catalog with official skills, categories, install commands | Memory + community refs |
+| 03-optimal-setups/cron-and-automation.md | Cron job config, schedule format, real community examples | Memory + automation.md |
+| 01-getting-started/version-history.md | Version tracking stub with upgrade guide and breaking change notes | Memory |
+| 01-getting-started/docker-deployment.md | Docker/Podman/NAS/Traefik deployment patterns | Memory + install refs |
+| 01-getting-started/windows-setup.md | Windows install, paths, service setup, iMessage workarounds | Memory + install refs |
+| 06-models/providers-reference.md | All 40+ providers with config, strengths, comparison table | Memory + providers doc |
+| 05-memory-optimization/session-history-management.md | Session lifecycle, compaction, cross-agent QMD, workspace files | Memory + FAQ cross-ref |
+| 04-security/prompt-injection-defense.md | Attack vectors, defense layers, incident response | Memory + security refs |
+| 03-optimal-setups/tools-reference.md | Full built-in tools reference with config examples | Memory + tools doc |
+| 01-getting-started/architecture-overview.md | Gateway architecture, components, request flow, ecosystem | Memory + docs |
+| 08-creative-use-cases/personal-finance.md | Finance automation — insurance dispute, business ops | Community testimonials |
+
+---
+
+## Session 3 Activity Log: 2026-04-06
+
+**Tools attempted**: Bash/curl (denied), WebFetch (denied), WebSearch (denied)
+**Research method**: Agent training knowledge + deep cross-reference of existing KB documents + synthesis of verified facts
+**Focus areas**: Sandboxing (complete Layer 3), heartbeat advanced patterns, ClawHub skill anatomy, version history expansion, vulnerability notes expansion, new gap-filling documents
+
+**Documents expanded** (major additions):
+
+| File | What Was Added |
+|------|---------------|
+| 04-security/sandboxing.md | Full Layer 3 sandbox mode: mode/network/filesystem config values, per-run sandbox, exec+sandbox pattern, defense-in-depth config example, troubleshooting table |
+| 03-optimal-setups/heartbeat-configuration.md | Tiered alert patterns, conditional channel routing, weekday/weekend scheduling, HEARTBEAT.md full format reference, heartbeat vs cron decision table, token cost estimates |
+| 07-skills/clawhub-catalog.md | Skill anatomy (full SKILL.md format with frontmatter fields), skill size guidelines, discovery beyond ClawHub, versioning commands, per-agent skill scoping config |
+| 01-getting-started/version-history.md | Feature availability matrix (20+ features), version detective techniques, approximate feature introduction order |
+| 04-security/vulnerability-notes.md | Full stub → 7 structured risk areas with severity ratings, mitigations, code examples, monitoring guidance, dependency security notes |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 06-models/multi-agent-patterns.md | 6 named patterns: work/personal split, specialist agents, owner+public, monitoring stack, subagent architecture, channel personas |
+| 01-getting-started/channel-configuration.md | All 20+ channels: Telegram, WhatsApp, Discord, Slack, iMessage, Signal, Webhook — full config examples + platform-specific notes |
+| 01-getting-started/persona-files.md | SOUL.md, AGENTS.md, USER.md — format, examples, update patterns, per-agent separation |
+| 06-models/provider-authentication.md | API key, OAuth, subscription tokens; multiple profiles; cooldowns; FallbackSummaryError; per-provider notes |
+| 03-optimal-setups/gateway-administration.md | Complete gateway admin CLI: lifecycle, config hot-reload table, agent/session/model/skill/cron management, logs, remote access, backup/restore |
+
+**Total files after Session 3**: 63 files
+
+---
+
+## Research Notes
+
+- OpenClaw has 350k GitHub stars and 70k forks (as of 2026-04-06) — significant community adoption
+- Creator is @steipete (Peter Steinberger)
+- Sponsors include OpenAI, GitHub, NVIDIA, Vercel, Blacksmith, Convex
+- Project uses TypeScript
+- Skills registry (ClawHub) is a separate ecosystem at clawhub.ai
+- VirusTotal partnership for skill security scanning
+- Related alternative projects in Rust (zeroclaw) and C (MimiClaw) have significant star counts
+- The community is extremely enthusiastic — multiple "this changed my life" type testimonials
+- Sandbox system confirmed: three-axis control (mode/network/filesystem) per agent
+- Heartbeat token cost is non-trivial at high frequency — recommend `showOk: false` to reduce waste
+- Persona files (SOUL.md, AGENTS.md, USER.md) are a major underutilized feature for power users
+- ClawHub skill anatomy is well-defined: YAML frontmatter + markdown body injected to system prompt

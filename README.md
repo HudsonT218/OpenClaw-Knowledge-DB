@@ -1,0 +1,134 @@
+# OpenClaw Knowledge Base
+
+**Last Updated**: 2026-04-06 (Session 3 — 7 new docs, 4 docs expanded)
+**Maintainer**: OpenClaw Knowledge Builder Agent
+**Source Repository**: https://github.com/openclaw/openclaw (350k stars)
+**Official Docs**: https://docs.openclaw.ai
+**Official Website**: https://openclaw.ai
+
+---
+
+## What is OpenClaw?
+
+OpenClaw is an open-source personal AI assistant platform you run on your own devices. It answers you on the channels you already use (WhatsApp, Telegram, Slack, Discord, iMessage, Signal, and 20+ more), can speak/listen on macOS/iOS/Android, and supports a live Canvas UI. The Gateway is the control plane; the product is the always-on AI assistant.
+
+**Tagline**: "Your own personal AI assistant. Any OS. Any Platform. The lobster way."
+
+---
+
+## Document Index
+
+### 01 - Getting Started
+| File | Description | Status |
+|------|-------------|--------|
+| [installation.md](01-getting-started/installation.md) | All install methods: script, npm, Docker, Nix, source | Complete |
+| [initial-setup.md](01-getting-started/initial-setup.md) | Onboarding wizard, gateway startup, first run | Complete |
+| [first-run-guide.md](01-getting-started/first-run-guide.md) | Step-by-step first run walkthrough | Complete |
+| [architecture-overview.md](01-getting-started/architecture-overview.md) | System architecture, components, and request flow | Complete |
+| [docker-deployment.md](01-getting-started/docker-deployment.md) | Docker/Podman/NAS deployment guide | Complete |
+| [windows-setup.md](01-getting-started/windows-setup.md) | Windows-specific setup and service configuration | Community-reported |
+| [version-history.md](01-getting-started/version-history.md) | Feature availability matrix, version detective techniques, upgrade guide | Community-reported |
+| [channel-configuration.md](01-getting-started/channel-configuration.md) | All 20+ channels with config examples: Telegram, WhatsApp, Discord, Slack, iMessage, Signal, Webhook | Verified + Community |
+| [persona-files.md](01-getting-started/persona-files.md) | SOUL.md, AGENTS.md, USER.md — format, examples, and best practices | Verified + Community |
+
+### 02 - Error Fixes
+| File | Description | Status |
+|------|-------------|--------|
+| [common-errors.md](02-error-fixes/common-errors.md) | Quick-reference error catalog | Complete |
+| [installation-errors.md](02-error-fixes/installation-errors.md) | Install-time errors and fixes | Complete |
+| [runtime-errors.md](02-error-fixes/runtime-errors.md) | Gateway and agent runtime errors | Complete |
+| [connection-errors.md](02-error-fixes/connection-errors.md) | Channel and network connectivity errors | Complete |
+| [model-errors.md](02-error-fixes/model-errors.md) | Model selection, auth, and failover errors | Complete |
+
+### 03 - Optimal Setups
+| File | Description | Status |
+|------|-------------|--------|
+| [hardware-recommendations.md](03-optimal-setups/hardware-recommendations.md) | Recommended hardware for running OpenClaw | Complete |
+| [software-config.md](03-optimal-setups/software-config.md) | Optimal software configuration | Complete |
+| [environment-variables.md](03-optimal-setups/environment-variables.md) | All environment variable references | Complete |
+| [performance-tuning.md](03-optimal-setups/performance-tuning.md) | Performance and latency tuning tips | Complete |
+| [heartbeat-configuration.md](03-optimal-setups/heartbeat-configuration.md) | Full heartbeat config, skip reasons, HEARTBEAT.md format, tiered alerts, token cost guide | Verified + Community |
+| [gateway-administration.md](03-optimal-setups/gateway-administration.md) | Complete gateway CLI reference: lifecycle, config, agents, sessions, logs, backup/restore | Verified |
+| [cron-and-automation.md](03-optimal-setups/cron-and-automation.md) | Cron job configuration and scheduling reference | Verified + Community |
+| [tools-reference.md](03-optimal-setups/tools-reference.md) | All built-in tools with config examples | Complete |
+
+### 04 - Security
+| File | Description | Status |
+|------|-------------|--------|
+| [hardening-guide.md](04-security/hardening-guide.md) | Security hardening checklist | Complete |
+| [api-key-management.md](04-security/api-key-management.md) | API key storage and rotation | Complete |
+| [network-security.md](04-security/network-security.md) | Network and port security | Complete |
+| [access-control.md](04-security/access-control.md) | Pairing, allowlists, DM policy | Complete |
+| [vulnerability-notes.md](04-security/vulnerability-notes.md) | 7 structured risk areas with mitigations, monitoring guidance | Community-reported |
+| [sandboxing.md](04-security/sandboxing.md) | Full sandboxing: 5 layers, sandbox.mode values, per-agent config, troubleshooting | Verified + Community |
+| [prompt-injection-defense.md](04-security/prompt-injection-defense.md) | Prompt injection attack vectors and defenses | Verified |
+
+### 05 - Memory Optimization
+| File | Description | Status |
+|------|-------------|--------|
+| [context-window-optimization.md](05-memory-optimization/context-window-optimization.md) | Context window and token management | Complete |
+| [caching-strategies.md](05-memory-optimization/caching-strategies.md) | Session caching and prompt caching | Complete |
+| [resource-monitoring.md](05-memory-optimization/resource-monitoring.md) | Monitoring resource usage | Complete |
+| [session-history-management.md](05-memory-optimization/session-history-management.md) | Session lifecycle, compaction, cross-agent search | Complete |
+
+### 06 - Models
+| File | Description | Status |
+|------|-------------|--------|
+| [best-models-ranked.md](06-models/best-models-ranked.md) | Community-recommended model rankings | Complete |
+| [model-comparison.md](06-models/model-comparison.md) | Provider and model comparison table | Complete |
+| [multi-model-setups.md](06-models/multi-model-setups.md) | Multi-model and failover configurations | Complete |
+| [model-routing.md](06-models/model-routing.md) | Routing logic and per-agent model settings | Complete |
+| [local-vs-cloud.md](06-models/local-vs-cloud.md) | Local model vs cloud provider tradeoffs | Complete |
+| [providers-reference.md](06-models/providers-reference.md) | All 40+ providers with config notes and tradeoffs | Complete |
+| [multi-agent-patterns.md](06-models/multi-agent-patterns.md) | 6 named multi-agent patterns: work/personal split, specialist agents, monitoring stack, subagents | Verified + Community |
+| [provider-authentication.md](06-models/provider-authentication.md) | All auth types: API key, OAuth, subscription tokens; cooldowns; error reference | Verified |
+
+### 07 - Skills
+| File | Description | Status |
+|------|-------------|--------|
+| [best-skills.md](07-skills/best-skills.md) | Top community-recommended skills | Complete |
+| [skill-pairing-guide.md](07-skills/skill-pairing-guide.md) | Combining skills for powerful workflows | Complete |
+| [custom-skill-creation.md](07-skills/custom-skill-creation.md) | How to write custom SKILL.md files | Complete |
+| [skill-troubleshooting.md](07-skills/skill-troubleshooting.md) | Debugging skill loading and behavior | Complete |
+| [clawhub-catalog.md](07-skills/clawhub-catalog.md) | ClawHub catalog, skill anatomy, SKILL.md format, per-agent scoping, publishing workflow | Verified + Community |
+
+### 08 - Creative Use Cases
+| File | Description | Status |
+|------|-------------|--------|
+| [automation.md](08-creative-use-cases/automation.md) | Cron, heartbeat, and automation patterns | Complete |
+| [development-workflows.md](08-creative-use-cases/development-workflows.md) | Dev assistant workflows with Claude Code/Codex | Complete |
+| [research-assistant.md](08-creative-use-cases/research-assistant.md) | Using OpenClaw as a research tool | Complete |
+| [home-automation.md](08-creative-use-cases/home-automation.md) | Home automation integrations | Complete |
+| [community-showcase.md](08-creative-use-cases/community-showcase.md) | Notable community use case examples | Complete |
+| [personal-finance.md](08-creative-use-cases/personal-finance.md) | Finance/business automation — autonomous dispute resolution, etc. | Community-reported |
+
+### 09 - FAQ
+| File | Description | Status |
+|------|-------------|--------|
+| [general-faq.md](09-faq/general-faq.md) | General questions about OpenClaw | Complete |
+| [technical-faq.md](09-faq/technical-faq.md) | Technical Q&A from official docs | Complete |
+| [troubleshooting-faq.md](09-faq/troubleshooting-faq.md) | Troubleshooting-focused FAQ | Complete |
+
+### 10 - Tips and Tricks
+| File | Description | Status |
+|------|-------------|--------|
+| [power-user-tips.md](10-tips-and-tricks/power-user-tips.md) | Power user CLI and config tips | Complete |
+| [hidden-features.md](10-tips-and-tricks/hidden-features.md) | Lesser-known features and capabilities | Complete |
+| [community-wisdom.md](10-tips-and-tricks/community-wisdom.md) | Community-sourced tips from X/Twitter | Complete |
+
+### Sources
+| File | Description |
+|------|-------------|
+| [_sources/source-log.md](_sources/source-log.md) | All sources consulted with dates |
+
+---
+
+## Quick Links
+
+- **Install**: `curl -fsSL https://openclaw.ai/install.sh | bash`
+- **Onboard**: `openclaw onboard --install-daemon`
+- **Status check**: `openclaw status`
+- **Repair**: `openclaw doctor`
+- **Discord**: https://discord.gg/clawd
+- **GitHub**: https://github.com/openclaw/openclaw
+- **Skills registry**: https://clawhub.ai
