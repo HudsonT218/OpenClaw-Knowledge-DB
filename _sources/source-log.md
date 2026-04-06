@@ -45,6 +45,22 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 5 Sources: 2026-04-06
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/gateway/heartbeat | 2026-04-06 | Complete heartbeat reference with correct config fields |
+| https://docs.openclaw.ai/gateway/security | 2026-04-06 | Trust model, audit commands, trust boundary matrix, incident response |
+| https://docs.openclaw.ai/automation | 2026-04-06 | All 5 automation mechanisms overview and decision table |
+| https://docs.openclaw.ai/automation/cron-jobs | 2026-04-06 | Full cron reference: schedule types, execution styles, webhooks, Gmail PubSub |
+| https://docs.openclaw.ai/automation/hooks | 2026-04-06 | Internal hooks reference: events, bundled hooks, HOOK.md format |
+| https://docs.openclaw.ai/automation/standing-orders | 2026-04-06 | Standing orders pattern, examples, execute-verify-report |
+| https://docs.openclaw.ai/concepts/architecture | 2026-04-06 | Official architecture: wire protocol, nodes, WebChat, pairing, canvas/A2UI |
+| https://docs.openclaw.ai/gateway/openshell | 2026-04-06 | OpenShell backend: mirror/remote modes, config reference, lifecycle |
+| https://github.com/openclaw/openclaw/releases | 2026-04-06 | v2026.4.5 release notes: video_generate, music_generate, dreaming, security fixes |
+
+---
+
 ## Session 4 Sources: 2026-04-06
 
 | URL | Date Accessed | What Was Gleaned |
@@ -64,18 +80,16 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 | URL | Priority | Reason |
 |-----|---------|--------|
-| https://docs.openclaw.ai/concepts/heartbeat | High | Complete heartbeat doc — partial written from FAQ/troubleshooting cross-refs |
 | https://clawhub.ai | High | Full skills catalog enumeration — partial written from community mentions |
-| https://github.com/openclaw/openclaw/releases | High | Version history — exact version numbers not yet confirmed |
-| https://docs.openclaw.ai/gateway/security | Medium | Full security doc — most captured in hardening-guide.md already |
-| https://docs.openclaw.ai/automation | Medium | Automation full reference — partial in automation.md + cron-and-automation.md |
-| https://docs.openclaw.ai/concepts/architecture | Medium | Official architecture diagram |
 | https://discord.gg/clawd | Medium | Community Discord — tips, issues, skill ideas |
 | https://github.com/openclaw/openclaw/issues | Medium | Known bugs and community issues |
 | https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision |
 | https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
 | https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | Low | Detailed tool policy vs sandbox mental model |
-| https://docs.openclaw.ai/gateway/openshell | Low | Full OpenShell backend setup guide |
+| https://docs.openclaw.ai/automation/tasks | Medium | Background task ledger details |
+| https://docs.openclaw.ai/automation/taskflow | Medium | Task Flow orchestration substrate |
+| https://docs.openclaw.ai/concepts/session | Low | Session lifecycle and key formats |
+| https://docs.openclaw.ai/concepts/timezone | Low | Timezone configuration for heartbeat/cron |
 
 ---
 
@@ -130,6 +144,47 @@ All sources consulted in building this knowledge base, with dates and notes.
 | 03-optimal-setups/gateway-administration.md | Complete gateway admin CLI: lifecycle, config hot-reload table, agent/session/model/skill/cron management, logs, remote access, backup/restore |
 
 **Total files after Session 3**: 63 files
+
+---
+
+## Session 5 Activity Log: 2026-04-06
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai and github.com
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Resolving all [Unconfirmed] markers; completing high-priority gaps from source-log; adding automation details (hooks, standing orders, webhooks); v2026.4.5 release notes; OpenShell; architecture details
+
+**URLs scraped**:
+
+| URL | What Was Gleaned |
+|-----|-----------------|
+| https://docs.openclaw.ai/gateway/heartbeat | Complete heartbeat reference: all config fields, activeHours, isolatedSession, lightContext, target/to/accountId, HEARTBEAT_OK contract, tasks: blocks, manual wake, cost reduction |
+| https://docs.openclaw.ai/gateway/security | Trust model, security audit commands, trust boundary matrix, not-vulnerabilities-by-design, hardened baseline |
+| https://docs.openclaw.ai/automation | Automation overview: all 5 mechanisms (cron, heartbeat, tasks, standing orders, hooks), decision table |
+| https://docs.openclaw.ai/automation/cron-jobs | Full cron reference: schedule types, execution styles, payload options, webhooks (/hooks/wake, /hooks/agent), Gmail PubSub, configuration, troubleshooting |
+| https://docs.openclaw.ai/automation/hooks | Hooks reference: event types, HOOK.md format, handler.ts API, bundled hooks, discovery order, configuration |
+| https://docs.openclaw.ai/automation/standing-orders | Standing orders: anatomy, cron+standing-orders pattern, examples, execute-verify-report pattern |
+| https://docs.openclaw.ai/concepts/architecture | Wire protocol, components (clients/nodes/WebChat), pairing, canvas/A2UI surfaces |
+| https://docs.openclaw.ai/gateway/openshell | OpenShell backend: prerequisites, workspace modes (mirror/remote), config reference, lifecycle, limitations |
+| https://github.com/openclaw/openclaw/releases | v2026.4.5 release notes: video_generate, music_generate, ComfyUI, dreaming/memory, new providers, ClawHub in Control UI, security fixes |
+
+**Documents rewritten** (major):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/heartbeat-configuration.md | Complete rewrite — all config fields corrected: `activeHours` (not `quiet`), `target`, `isolatedSession`, `lightContext`, `tasks:` blocks, manual wake, visibility controls in channels config |
+| 03-optimal-setups/cron-and-automation.md | Major rewrite — official cron CLI, schedule types, execution styles, webhooks, Gmail PubSub, hooks system, standing orders |
+| 01-getting-started/architecture-overview.md | Added wire protocol, nodes/WebChat components, pairing details, canvas/A2UI from official architecture doc |
+| 01-getting-started/version-history.md | Added v2026.4.5 release details; fixed feature matrix (`heartbeat.quiet` → `heartbeat.activeHours`; added new features) |
+| 04-security/vulnerability-notes.md | Upgraded confidence to Verified; added trust boundary matrix, quick audit commands, not-vulnerabilities-by-design |
+| 07-skills/clawhub-catalog.md | Removed [Unconfirmed] marker; updated to note ClawHub now available in Control UI Skills panel (v2026.4.5) |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 04-security/openshell-backend.md | Complete OpenShell backend guide: mirror vs remote modes, config reference, lifecycle commands, limitations |
+
+**Total files after Session 5**: 65 files
 
 ---
 

@@ -154,12 +154,23 @@ Skills must use the AgentSkills-compatible `SKILL.md` format with valid frontmat
 
 ---
 
-## Searching ClawHub from CLI [Unconfirmed]
+## Searching ClawHub from CLI
 
-There may be a search command for the catalog:
+As of v2026.4.5, ClawHub search, detail, and install flows are available directly in the **Control UI Skills panel** — no separate CLI command needed. Browse and install skills from the UI.
+
+From the CLI, use the standard install flow:
 
 ```bash
-# Unconfirmed — verify against live clawhub.ai docs
+# Install a known skill by slug
+openclaw skills install github
+
+# Browse skills on clawhub.ai (web)
+# Visit: https://clawhub.ai
+```
+
+For programmatic use with the `clawhub` CLI (may vary — verify against current clawhub.ai docs):
+
+```bash
 clawhub search "home automation"
 clawhub list --category development
 ```

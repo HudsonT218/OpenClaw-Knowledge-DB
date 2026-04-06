@@ -1,10 +1,10 @@
 # Version History and Release Notes
 
-**Last Updated**: 2026-04-06 (Session 4 — auto-updater verified from official docs)
-**Confidence**: Verified (update commands from official docs) + Community-reported (feature timeline inferred from docs)
+**Last Updated**: 2026-04-06 (Session 5 — v2026.4.5 release details added from GitHub releases)
+**Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/install/updating (primary — scraped directly)
-- https://github.com/openclaw/openclaw/releases
+- https://github.com/openclaw/openclaw/releases (primary — scraped directly, v2026.4.5)
 - https://docs.openclaw.ai (feature references)
 
 ## Overview
@@ -139,6 +139,32 @@ openclaw update --check
 
 ---
 
+## Latest Release: v2026.4.5 (2026-04-06)
+
+Key additions in the current release:
+
+| Area | Change |
+|------|--------|
+| **Video generation** | Built-in `video_generate` tool; xAI, Alibaba Wan, Runway providers |
+| **Music generation** | Built-in `music_generate` tool; Google Lyria, MiniMax, ComfyUI providers |
+| **ComfyUI** | Bundled `comfy` workflow media plugin for local and cloud ComfyUI |
+| **New providers** | Qwen, Fireworks AI, StepFun, MiniMax TTS/Search, Ollama Web Search, Amazon Bedrock Mantle |
+| **Memory/dreaming** | Weighted short-term recall, Dreams UI, `/dreaming` command, multilingual tagging |
+| **Memory/dreaming** | REM, deep, and light phases with independent schedules |
+| **Prompt caching** | Improved cache stability across compaction, images, tool ordering |
+| **ClawHub in Control UI** | Search, detail, and install flows directly in the Skills panel |
+| **iOS exec approvals** | APNs notification-based approval modal |
+| **Matrix exec approvals** | Native Matrix exec approval prompts |
+| **Multilingual UI** | 12 languages added to Control UI |
+| **Context visibility** | Per-channel `contextVisibility` (`all`, `allowlist`, `allowlist_quote`) |
+| **Amazon Bedrock** | Mantle support, inference-profile discovery, IAM bearer token auto-detection |
+| **Config schema** | `openclaw config schema` now includes field titles and descriptions |
+
+Breaking changes in v2026.4.5:
+- Legacy config aliases removed: `talk.voiceId`, `talk.apiKey`, `agents.*.sandbox.perSession`, `browser.ssrfPolicy.allowPrivateNetwork`, `hooks.internal.handlers`, channel/group `allow` toggles. Use `openclaw doctor --fix` to migrate.
+
+---
+
 ## Feature Availability Matrix
 
 All features below are confirmed present in the current release (as of 2026-04-06). Use this to verify a feature exists before filing a bug report.
@@ -147,7 +173,7 @@ All features below are confirmed present in the current release (as of 2026-04-0
 |---------|---------------------|-------|
 | Multi-agent support | `agents.list[]` | Multiple named agents with independent workspaces |
 | Skills system (AgentSkills) | `openclaw skills install` | SKILL.md-based system prompt extensions |
-| ClawHub integration | `openclaw skills install <slug>` | Official skills registry at clawhub.ai |
+| ClawHub integration | `openclaw skills install <slug>` | Official skills registry at clawhub.ai; also in Control UI |
 | Auth profile rotation | `auth.profiles[]` | Multiple keys per provider with failover |
 | Session stickiness | `auth.order` | Pins auth profile per session |
 | Model failover chains | `model.fallbacks[]` | Ordered fallback list; `FallbackSummaryError` on exhaustion |
@@ -157,15 +183,22 @@ All features below are confirmed present in the current release (as of 2026-04-0
 | `context1m` parameter | `model.params.context1m` | 1M context beta for eligible Anthropic credentials |
 | `openclaw doctor --fix` | `openclaw doctor --fix` / `--yes` | Auto-repair workspace, config, auth profiles |
 | Config hot-reload | Most config keys | Gateway watches config file; few keys require restart |
-| Cron jobs | `cron.jobs[]` | Standard 5-field cron syntax |
+| Cron jobs | `openclaw cron add` CLI | `--at`, `--every`, `--cron` schedule types |
 | Free OpenRouter model scan | `openclaw models list --scan-openrouter-free` | Enumerates free-tier OpenRouter models |
 | Heartbeat system | `agents.defaults.heartbeat` | Proactive check-ins via HEARTBEAT.md |
-| Quiet hours (heartbeat) | `heartbeat.quiet` | Skip window in `"HH:MM-HH:MM"` format |
-| Sandbox mode | `agents.list[].sandbox` | Process-level sandboxing |
+| Heartbeat active hours | `heartbeat.activeHours` | `{ start, end, timezone }` — NOT `heartbeat.quiet` |
+| Sandbox mode | `agents.list[].sandbox` | Process-level sandboxing (docker/ssh/openshell backends) |
+| OpenShell sandbox backend | `sandbox.backend: "openshell"` | Remote managed sandbox; mirror and remote workspace modes |
 | Per-agent skill allowlists | `agents.list[].skills: []` | Restrict which skills each agent loads |
 | `OPENCLAW_PROFILE` env var | `OPENCLAW_PROFILE=work openclaw …` | Multiple workspace profiles per install |
 | Config schema introspection | `openclaw config schema lookup <path>` | Get field-level docs from CLI |
 | Tailscale Serve integration | External — Tailscale daemon required | Secure remote access without public ports |
+| Memory dreaming | `memory.dreaming.enabled: true` | Weighted recall promotion; `/dreaming` command |
+| Video generation | `video_generate` tool | xAI, Alibaba Wan, Runway, ComfyUI providers |
+| Music generation | `music_generate` tool | Google Lyria, MiniMax, ComfyUI providers |
+| Security audit | `openclaw security audit` | Built-in audit with `--fix`, `--deep`, `--json` flags |
+| Hooks system | `openclaw hooks` CLI | `session-memory`, `boot-md`, `bootstrap-extra-files`, `command-logger` |
+| Webhook triggers | `hooks.enabled: true` | `/hooks/wake`, `/hooks/agent` endpoints for external triggers |
 
 ---
 

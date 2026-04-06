@@ -1,8 +1,9 @@
 # Architecture Overview
 
-**Last Updated**: 2026-04-06
-**Confidence**: Verified (from docs) + Community-reported
+**Last Updated**: 2026-04-06 (Session 5 — wire protocol, nodes/WebChat, pairing details added from official architecture doc)
+**Confidence**: Verified
 **Sources**:
+- https://docs.openclaw.ai/concepts/architecture (primary — scraped directly)
 - https://github.com/openclaw/openclaw (README)
 - https://docs.openclaw.ai/help/faq
 - https://docs.openclaw.ai/concepts/multi-agent
@@ -166,6 +167,62 @@ Discord (code-bot)  → Gateway → coding agent → codex
 ```
 
 Each agent is isolated. Different personas, skills, models, workspaces.
+
+---
+
+## Components: Clients, Nodes, and WebChat
+
+### Clients (macOS App / CLI / Web Admin)
+
+Control-plane clients connect to the Gateway over **WebSocket** (`ws://127.0.0.1:18789`):
+- One WS connection per client
+- Send requests: `health`, `status`, `send`, `agent`, `system-presence`
+- Subscribe to events: `tick`, `agent`, `presence`, `shutdown`
+
+### Nodes (macOS / iOS / Android / Headless)
+
+Nodes also connect over WebSocket but declare `role: node` with explicit capabilities and commands:
+- Provide a device identity in `connect`; pairing is device-based
+- Expose device-level commands: `canvas.*`, `camera.*`, `screen.record`, `location.get`
+- Used for mobile control planes, remote machines, and IoT integrations
+
+### WebChat
+
+A static UI served by the Gateway at `http://127.0.0.1:18789`. Uses the same Gateway WS API for chat history and sends. In remote setups, connects through the same SSH/Tailscale tunnel as other clients.
+
+---
+
+## Wire Protocol
+
+The Gateway uses a typed WebSocket protocol:
+
+- **Transport**: WebSocket, text frames with JSON payloads
+- **First frame**: must be `connect`
+- **After handshake**:
+  - Requests: `{type:"req", id, method, params}` → `{type:"res", id, ok, payload|error}`
+  - Events: `{type:"event", event, payload, seq?, stateVersion?}`
+- **Auth**: `connect.params.auth.token` or `connect.params.auth.password` (shared secret). Tailscale Serve and `trusted-proxy` modes satisfy auth from request headers.
+- **Idempotency**: side-effecting methods (`send`, `agent`) require idempotency keys for safe retries
+- **Protocol typed**: TypeBox schemas → JSON Schema → Swift model codegen
+
+---
+
+## Pairing and Device Trust
+
+All clients and nodes include a **device identity** on `connect`:
+- New device IDs require pairing approval
+- The Gateway issues a **device token** for subsequent connects
+- Direct loopback connects can be auto-approved (same-host UX)
+- **Tailnet and LAN connects** — including same-host tailnet binds — still require explicit pairing approval
+- Signature payload `v3` binds `platform` + `deviceFamily`; the gateway pins paired metadata and requires re-pairing for metadata changes
+
+---
+
+## Canvas and A2UI
+
+The Gateway HTTP server hosts two special surfaces on the same port (18789):
+- `/__openclaw__/canvas/` — agent-editable HTML/CSS/JS for rich output
+- `/__openclaw__/a2ui/` — Agent-to-UI host for structured UI components
 
 ---
 

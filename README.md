@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-06 (Session 4 — 1 new doc, 4 docs verified + rewritten from official sources)
+**Last Updated**: 2026-04-06 (Session 5 — 1 new doc, 6 docs rewritten from official sources; v2026.4.5 release notes added)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -48,9 +48,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [software-config.md](03-optimal-setups/software-config.md) | Optimal software configuration | Complete |
 | [environment-variables.md](03-optimal-setups/environment-variables.md) | All environment variable references | Complete |
 | [performance-tuning.md](03-optimal-setups/performance-tuning.md) | Performance and latency tuning tips | Complete |
-| [heartbeat-configuration.md](03-optimal-setups/heartbeat-configuration.md) | Full heartbeat config, skip reasons, HEARTBEAT.md format, tiered alerts, token cost guide | Verified + Community |
+| [heartbeat-configuration.md](03-optimal-setups/heartbeat-configuration.md) | Full heartbeat config (activeHours, isolatedSession, lightContext, tasks: blocks, manual wake, visibility controls) | Verified |
 | [gateway-administration.md](03-optimal-setups/gateway-administration.md) | Complete gateway CLI reference: lifecycle, config, agents, sessions, logs, backup/restore | Verified |
-| [cron-and-automation.md](03-optimal-setups/cron-and-automation.md) | Cron job configuration and scheduling reference | Verified + Community |
+| [cron-and-automation.md](03-optimal-setups/cron-and-automation.md) | Cron jobs, hooks, standing orders, webhooks, Gmail PubSub — full official reference | Verified |
 | [tools-reference.md](03-optimal-setups/tools-reference.md) | All built-in tools with config examples | Complete |
 
 ### 04 - Security
@@ -60,8 +60,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [api-key-management.md](04-security/api-key-management.md) | API key storage and rotation | Complete |
 | [network-security.md](04-security/network-security.md) | Network and port security | Complete |
 | [access-control.md](04-security/access-control.md) | Pairing, allowlists, DM policy | Complete |
-| [vulnerability-notes.md](04-security/vulnerability-notes.md) | 7 structured risk areas with mitigations, monitoring guidance | Community-reported |
+| [vulnerability-notes.md](04-security/vulnerability-notes.md) | Risk areas with mitigations; trust boundary matrix; quick audit commands (`openclaw security audit`) | Verified |
 | [sandboxing.md](04-security/sandboxing.md) | Sandboxing: modes (off/non-main/all), scope, backends (Docker/SSH/OpenShell), workspace access, bind mounts | Verified |
+| [openshell-backend.md](04-security/openshell-backend.md) | OpenShell managed sandbox: mirror vs remote modes, config reference, lifecycle commands | Verified |
 | [prompt-injection-defense.md](04-security/prompt-injection-defense.md) | Prompt injection attack vectors and defenses | Verified |
 
 ### 05 - Memory Optimization
@@ -91,7 +92,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [skill-pairing-guide.md](07-skills/skill-pairing-guide.md) | Combining skills for powerful workflows | Complete |
 | [custom-skill-creation.md](07-skills/custom-skill-creation.md) | How to write custom SKILL.md files | Complete |
 | [skill-troubleshooting.md](07-skills/skill-troubleshooting.md) | Debugging skill loading and behavior | Complete |
-| [clawhub-catalog.md](07-skills/clawhub-catalog.md) | ClawHub catalog, skill anatomy, SKILL.md format, per-agent scoping, publishing workflow | Verified + Community |
+| [clawhub-catalog.md](07-skills/clawhub-catalog.md) | ClawHub catalog, skill anatomy, SKILL.md format, per-agent scoping, publishing workflow; Control UI search (v2026.4.5) | Verified + Community |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |
