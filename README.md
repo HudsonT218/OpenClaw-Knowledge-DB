@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-06 (Session 3 — 7 new docs, 4 docs expanded)
+**Last Updated**: 2026-04-06 (Session 4 — 1 new doc, 4 docs verified + rewritten from official sources)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -25,9 +25,10 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [initial-setup.md](01-getting-started/initial-setup.md) | Onboarding wizard, gateway startup, first run | Complete |
 | [first-run-guide.md](01-getting-started/first-run-guide.md) | Step-by-step first run walkthrough | Complete |
 | [architecture-overview.md](01-getting-started/architecture-overview.md) | System architecture, components, and request flow | Complete |
-| [docker-deployment.md](01-getting-started/docker-deployment.md) | Docker/Podman/NAS deployment guide | Complete |
-| [windows-setup.md](01-getting-started/windows-setup.md) | Windows-specific setup and service configuration | Community-reported |
-| [version-history.md](01-getting-started/version-history.md) | Feature availability matrix, version detective techniques, upgrade guide | Community-reported |
+| [docker-deployment.md](01-getting-started/docker-deployment.md) | Docker/Podman/NAS deployment guide | Verified |
+| [windows-setup.md](01-getting-started/windows-setup.md) | Windows-specific setup, WSL2, service config, LAN portproxy | Verified |
+| [version-history.md](01-getting-started/version-history.md) | Update guide, auto-updater config, channels, version detective techniques | Verified |
+| [migration-and-backup.md](01-getting-started/migration-and-backup.md) | Migrating to new machine, backup strategy, multiple profiles | Verified |
 | [channel-configuration.md](01-getting-started/channel-configuration.md) | All 20+ channels with config examples: Telegram, WhatsApp, Discord, Slack, iMessage, Signal, Webhook | Verified + Community |
 | [persona-files.md](01-getting-started/persona-files.md) | SOUL.md, AGENTS.md, USER.md — format, examples, and best practices | Verified + Community |
 
@@ -60,7 +61,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [network-security.md](04-security/network-security.md) | Network and port security | Complete |
 | [access-control.md](04-security/access-control.md) | Pairing, allowlists, DM policy | Complete |
 | [vulnerability-notes.md](04-security/vulnerability-notes.md) | 7 structured risk areas with mitigations, monitoring guidance | Community-reported |
-| [sandboxing.md](04-security/sandboxing.md) | Full sandboxing: 5 layers, sandbox.mode values, per-agent config, troubleshooting | Verified + Community |
+| [sandboxing.md](04-security/sandboxing.md) | Sandboxing: modes (off/non-main/all), scope, backends (Docker/SSH/OpenShell), workspace access, bind mounts | Verified |
 | [prompt-injection-defense.md](04-security/prompt-injection-defense.md) | Prompt injection attack vectors and defenses | Verified |
 
 ### 05 - Memory Optimization

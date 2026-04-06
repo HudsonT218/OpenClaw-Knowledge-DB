@@ -45,16 +45,28 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 4 Sources: 2026-04-06
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/install/docker | 2026-04-06 | Official Docker setup: setup.sh script, container names (openclaw-gateway + openclaw-cli), env var table, health check endpoints (/healthz, /readyz), LAN vs loopback bind modes, storage paths, Agent Sandbox bootstrap |
+| https://docs.openclaw.ai/platforms/windows | 2026-04-06 | Official Windows docs: WSL2 recommended, native Windows caveats, service install flow (Scheduled Tasks + Startup folder fallback), headless boot chain (loginctl linger + schtasks), portproxy for LAN access, step-by-step WSL2 install, no companion app yet |
+| https://docs.openclaw.ai/gateway/sandboxing | 2026-04-06 | Official sandbox docs: correct modes (off/non-main/all), scope (agent/session/shared), backends (docker/ssh/openshell), workspace access (none/ro/rw), SSH remote-canonical model, OpenShell mirror vs remote modes, bind mounts security, setupCommand, tool policy + escape hatches, minimal enable example |
+| https://docs.openclaw.ai/install/updating | 2026-04-06 | Official update docs: openclaw update command with --channel/--tag/--dry-run, auto-updater config (stable/beta/dev channels with delay and jitter settings), rollback with npm pin, source rollback via git, update.checkOnStart |
+| https://docs.openclaw.ai/install/migrating | 2026-04-06 | Official migration guide: what gets migrated (config, auth, sessions, channels, workspace), migration steps (stop → backup → install → copy → doctor), common pitfalls (profile mismatch, partial copy, permissions), verification checklist |
+| https://docs.openclaw.ai | 2026-04-06 | Docs homepage structure, navigation sections, quick-start steps |
+| https://docs.openclaw.ai/install | 2026-04-06 | Install overview: system requirements (Node 24 recommended, 22.14+ minimum), all install methods, verification commands |
+| https://docs.openclaw.ai/gateway | 2026-04-06 | Gateway runbook: runtime model, OpenAI-compatible endpoints (/v1/models, /v1/embeddings, /v1/chat/completions, /v1/responses), hot-reload modes table, multiple gateways pattern, operational checks (liveness/readiness/gap-recovery), common failure signatures |
+
+---
+
 ## Sources Not Yet Consulted (Future Research)
 
 | URL | Priority | Reason |
 |-----|---------|--------|
-| https://docs.openclaw.ai/gateway/sandboxing | High | Full sandboxing config options — partial doc written, needs live scrape |
 | https://docs.openclaw.ai/concepts/heartbeat | High | Complete heartbeat doc — partial written from FAQ/troubleshooting cross-refs |
 | https://clawhub.ai | High | Full skills catalog enumeration — partial written from community mentions |
-| https://github.com/openclaw/openclaw/releases | High | Version history — stub written, needs live data |
-| https://docs.openclaw.ai/platforms/windows | Medium | Windows-specific nuances — partial written from general docs |
-| https://docs.openclaw.ai/install/docker | Medium | Official Docker instructions — partial written from README mentions |
+| https://github.com/openclaw/openclaw/releases | High | Version history — exact version numbers not yet confirmed |
 | https://docs.openclaw.ai/gateway/security | Medium | Full security doc — most captured in hardening-guide.md already |
 | https://docs.openclaw.ai/automation | Medium | Automation full reference — partial in automation.md + cron-and-automation.md |
 | https://docs.openclaw.ai/concepts/architecture | Medium | Official architecture diagram |
@@ -62,6 +74,8 @@ All sources consulted in building this knowledge base, with dates and notes.
 | https://github.com/openclaw/openclaw/issues | Medium | Known bugs and community issues |
 | https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision |
 | https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
+| https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | Low | Detailed tool policy vs sandbox mental model |
+| https://docs.openclaw.ai/gateway/openshell | Low | Full OpenShell backend setup guide |
 
 ---
 
@@ -116,6 +130,31 @@ All sources consulted in building this knowledge base, with dates and notes.
 | 03-optimal-setups/gateway-administration.md | Complete gateway admin CLI: lifecycle, config hot-reload table, agent/session/model/skill/cron management, logs, remote access, backup/restore |
 
 **Total files after Session 3**: 63 files
+
+---
+
+## Session 4 Activity Log: 2026-04-06
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Resolving all [Unconfirmed] markers in Docker, Windows, and sandboxing docs; adding auto-updater info; creating missing migration/backup guide
+
+**Documents rewritten** (official content replacing community-reported content):
+
+| File | What Changed |
+|------|-------------|
+| 01-getting-started/docker-deployment.md | Complete rewrite — official setup.sh flow, correct container names, env var table, /healthz + /readyz endpoints, LAN/loopback bind modes, agent sandbox bootstrap |
+| 01-getting-started/windows-setup.md | Complete rewrite — WSL2 recommended path, native Windows caveats and Scheduled Task fallback, headless boot chain (3-step), portproxy for LAN access, no companion app |
+| 04-security/sandboxing.md | Major rewrite — correct mode values (off/non-main/all), scope, backends (docker/ssh/openshell), workspace access, bind mount security, setupCommand pitfalls, lifecycle commands |
+| 01-getting-started/version-history.md | Updated — official openclaw update command, auto-updater config block, stable/beta/dev channel behavior, rollback with npm pin |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/migration-and-backup.md | Official migration guide: what gets migrated, 4-step process, pitfalls, backup strategy, multiple profiles, multiple gateways on one host |
+
+**Total files after Session 4**: 64 files
 
 ---
 

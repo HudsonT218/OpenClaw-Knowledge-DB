@@ -1,11 +1,11 @@
 # Version History and Release Notes
 
-**Last Updated**: 2026-04-06 (Session 3 — expanded with upgrade guidance and version detective techniques)
-**Confidence**: Community-reported (inferred from docs features) + Unconfirmed (exact version numbers)
+**Last Updated**: 2026-04-06 (Session 4 — auto-updater verified from official docs)
+**Confidence**: Verified (update commands from official docs) + Community-reported (feature timeline inferred from docs)
 **Sources**:
+- https://docs.openclaw.ai/install/updating (primary — scraped directly)
 - https://github.com/openclaw/openclaw/releases
-- https://github.com/openclaw/openclaw (README)
-- https://docs.openclaw.ai (feature references implying version timeline)
+- https://docs.openclaw.ai (feature references)
 
 ## Overview
 
@@ -21,40 +21,106 @@ Subscribe to receive release notifications:
 
 ## Update Instructions
 
-### Update to Latest
+### Recommended: `openclaw update`
+
+The fastest way to update. Detects your install type (npm or git), fetches the latest version, runs `openclaw doctor`, and restarts the gateway:
 
 ```bash
-# If installed via install script (recommended)
 openclaw update
+```
 
-# If installed via npm/pnpm/bun
-npm update -g openclaw
-pnpm update -g openclaw
-bun update -g openclaw
+To switch channels or target a specific version:
 
-# If installed from source
-cd ~/openclaw-source
-git pull
-npm install
-npm run build
+```bash
+openclaw update --channel beta
+openclaw update --tag main
+openclaw update --dry-run   # preview without applying
+```
+
+`--channel beta` prefers beta, but falls back to stable/latest when the beta tag is missing or older than latest stable. Use `--tag beta` for a one-off package update with the raw npm beta dist-tag.
+
+### Alternative: Re-run the Installer
+
+```bash
+curl -fsSL https://openclaw.ai/install.sh | bash
+# Add --no-onboard to skip onboarding
+# Add --install-method git --no-onboard for source installs
+```
+
+### Alternative: Manual npm/pnpm/bun
+
+```bash
+npm i -g openclaw@latest
+pnpm add -g openclaw@latest
+bun add -g openclaw@latest
+```
+
+### After Updating
+
+Always run these steps after any update:
+
+```bash
+openclaw doctor    # migrates config, audits DM policies, checks gateway health
+openclaw gateway restart
+openclaw health
 ```
 
 ### Check Current Version
 
 ```bash
 openclaw --version
-openclaw version
+openclaw version --verbose
 ```
 
-### Downgrade (if needed)
+### Rollback
 
 ```bash
-# Install specific version via npm
-npm install -g openclaw@<version>
+# Pin a specific version (npm)
+npm i -g openclaw@<version>
+openclaw doctor
+openclaw gateway restart
 
-# Or via install script with version flag
-curl -fsSL https://openclaw.ai/install.sh | bash -s -- --version <version>
+# Tip: check current published version
+npm view openclaw version
 ```
+
+For source installs:
+
+```bash
+git fetch origin
+git checkout "$(git rev-list -n 1 --before="2026-01-01" origin/main)"
+pnpm install && pnpm build
+openclaw gateway restart
+# Return to latest: git checkout main && git pull
+```
+
+---
+
+## Auto-Updater
+
+The auto-updater is off by default. Enable it in `~/.openclaw/openclaw.json`:
+
+```json5
+{
+  update: {
+    channel: "stable",
+    auto: {
+      enabled: true,
+      stableDelayHours: 6,
+      stableJitterHours: 12,
+      betaCheckIntervalHours: 1,
+    },
+  },
+}
+```
+
+| Channel | Auto-update Behavior |
+|---------|---------------------|
+| `stable` | Waits `stableDelayHours`, then applies with deterministic jitter across `stableJitterHours` (spread rollout) |
+| `beta` | Checks every `betaCheckIntervalHours` (default: hourly) and applies immediately |
+| `dev` | No automatic apply — use `openclaw update` manually |
+
+The gateway also logs an update hint on startup. Disable with `update.checkOnStart: false`.
 
 ---
 
