@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 22 — 18 new docs: 12 provider pages (Bedrock/DeepSeek/fal/Google/LiteLLM/Mistral/Moonshot/OpenRouter/Together/vLLM/Xiaomi/Z.AI), 4 install guides (Ansible/Bun/exe.dev/macOS VM), 1 channel (Tlon); exec tool updated with host param + security modes)
+**Last Updated**: 2026-04-07 (Session 23 — 7 new docs: 3 provider pages (Fireworks/NVIDIA/HuggingFace), 1 install guide (Podman), 3 web interface/setup guides (WebChat/TUI/Dashboard))
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -83,6 +83,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [install-exe-dev.md](01-getting-started/install-exe-dev.md) | exe.dev deployment: Shelley automated setup, manual nginx proxy config, VM access pattern | Verified |
 | [install-macos-vm.md](01-getting-started/install-macos-vm.md) | macOS VM deployment: Lume-based Apple Silicon VMs, iMessage via BlueBubbles, hybrid VPS+Mac setup | Verified |
 | [channel-tlon.md](01-getting-started/channel-tlon.md) | Tlon (Urbit) channel: bundled plugin, DMs + group channels + threads, allowlist access control, private network opt-in | Verified |
+| [install-podman.md](01-getting-started/install-podman.md) | Podman deployment: rootless container, host CLI control plane, persistent ~/.openclaw state, Quadlet systemd service, SELinux support | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -157,6 +158,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [cli-nodes.md](03-optimal-setups/cli-nodes.md) | `openclaw nodes` CLI: list/approve/reject nodes, invoke capabilities, approval scope requirements | Verified |
 | [cli-cron.md](03-optimal-setups/cli-cron.md) | `openclaw cron` CLI: add/edit/remove/run jobs, delivery flags, retry backoff, model precedence, retention | Verified |
 | [cli-models.md](03-optimal-setups/cli-models.md) | `openclaw models` CLI: status/list/set/scan, probe options, aliases, fallbacks, auth profiles | Verified |
+| [webchat-guide.md](03-optimal-setups/webchat-guide.md) | WebChat: native Gateway chat UI, chat.history/send/inject operations, history bounds, display normalization, auth, read-only offline mode | Verified |
+| [tui-guide.md](03-optimal-setups/tui-guide.md) | TUI (Terminal UI): openclaw tui, agents/sessions, keyboard shortcuts, slash commands, local shell (! prefix), delivery mode, pickers | Verified |
+| [dashboard-guide.md](03-optimal-setups/dashboard-guide.md) | Dashboard access: auth methods (token/password/Tailscale/trusted-proxy), unauthorized/1008 troubleshooting, token drift, language picker | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -227,6 +231,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-fal.md](06-models/provider-fal.md) | fal provider: media generation (image + video), FLUX image models, queue-based video jobs, aspect ratio limitations | Verified |
 | [provider-zai.md](06-models/provider-zai.md) | Z.AI (GLM) provider: 13 GLM variants, global + China regional endpoints, Coding Plan OAuth, tool_stream default | Verified |
 | [provider-xiaomi.md](06-models/provider-xiaomi.md) | Xiaomi MiMo provider: mimo-v2-flash/pro/omni models, 1M context (pro), multimodal (omni), reasoning support | Verified |
+| [provider-fireworks.md](06-models/provider-fireworks.md) | Fireworks AI provider: OpenAI-compat API, Kimi K2.5 Turbo (Fire Pass) default router, 256K context, custom model IDs | Verified |
+| [provider-nvidia.md](06-models/provider-nvidia.md) | NVIDIA provider: NGC API key, Nemotron/NeMo models, OpenAI-compat, Llama 3.1/3.3 and Mistral NeMo catalog | Verified |
+| [provider-huggingface.md](06-models/provider-huggingface.md) | Hugging Face Inference provider: HF_TOKEN auth, 100+ models via router API, live model discovery, :fastest/:cheapest suffixes | Verified |
 
 ### 07 - Skills
 | File | Description | Status |

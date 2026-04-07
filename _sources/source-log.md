@@ -4,6 +4,63 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 23 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/providers/fireworks.md | 2026-04-07 | Fireworks: FIREWORKS_API_KEY, api.fireworks.ai/inference/v1, OpenAI-compat, default model kimi-k2p5-turbo router (256K ctx text+image), custom model IDs supported, --auth-choice fireworks-api-key onboarding |
+| https://docs.openclaw.ai/providers/nvidia.md | 2026-04-07 | NVIDIA: NVIDIA_API_KEY (nvapi-...), integrate.api.nvidia.com/v1, OpenAI-compat, auto-enables on key presence, catalog: Llama-3.1-Nemotron-70B (131k/4k), Llama-3.3-70B (131k/4k), Mistral-NeMo-Minitron-8B (8k/2k) |
+| https://docs.openclaw.ai/providers/huggingface.md | 2026-04-07 | HuggingFace: HUGGINGFACE_HUB_TOKEN/HF_TOKEN (fine-grained, Inference Providers permission), router.huggingface.co/v1, live model discovery via GET /v1/models, :fastest/:cheapest policy suffixes, 10+ models in built-in catalog, model alias override, --auth-choice huggingface-api-key |
+| https://docs.openclaw.ai/install/podman.md | 2026-04-07 | Podman: rootless container, scripts/podman/setup.sh (creates config + token), --userns=keep-id, :Z SELinux mount, Quadlet systemd user service, OPENCLAW_PODMAN_* env vars, persistent ~/.openclaw state survives container replacement, loginctl enable-linger for headless |
+| https://docs.openclaw.ai/web/webchat.md | 2026-04-07 | WebChat: native Gateway chat UI (no embedded browser), chat.history/send/inject RPC ops, gateway.webchat.chatHistoryMaxChars config, display normalization (strips tool-call XML/control tokens/NO_REPLY), aborted runs persist partial text, read-only when gateway unreachable |
+| https://docs.openclaw.ai/web/tui.md | 2026-04-07 | TUI: openclaw tui, --url/--token remote flags, delivery off by default (/deliver on), keyboard shortcuts (Enter/Esc/Ctrl+L/Ctrl+G/Ctrl+P/Ctrl+O/Ctrl+D), slash commands (/think/fast/verbose/reasoning/new/reset/abort), ! prefix for local shell, tool cards, model/agent/session pickers |
+| https://docs.openclaw.ai/web/dashboard.md | 2026-04-07 | Dashboard: Control UI at /, openclaw dashboard cmd, auth paths (token/password/Tailscale/trusted-proxy), connect auth precedence, sessionStorage (not localStorage) for tokens, non-tokenized URL for SecretRef tokens, 1008 troubleshooting, AUTH_TOKEN_MISMATCH retry behavior, language picker at Overview→Gateway Access |
+| https://docs.openclaw.ai/web/control-ui.md | 2026-04-07 | Control UI details: Vite+Lit SPA, 13 languages (EN/ZH-S/ZH-T/PT/DE/ES/JA/KO/FR/TR/UK/ID/PL), one-time pairing approval on new browser/device, insecure HTTP blocks WebCrypto, dev mode with separate Vite dev server pointing to remote Gateway |
+
+---
+
+## Session 23 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: Previously-404 pages re-probed; new provider/channel/web-interface URL guesses
+
+**Attempts with 404 results** (pages not yet published or different URL):
+- All previous 404 pages still 404 (qq.md, ram-management.md, session-compaction.md, secretrefs.md, oracle-cloud.md, typebox.md, workspace-files.md, dreaming.md, concepts.md, features.md)
+- New attempts: cerebras, perplexity, azure-openai, vertex, siliconflow, cohere, email, sms (all 404)
+- New attempts: replicate, sambanova, databricks, ibm, ai21 (all 404)
+- New attempts: facebook, twitter, instagram, viber, wechat channels (all 404)
+- `https://docs.openclaw.ai/web/canvas.md` — 404
+
+**Discovery**: Found `https://docs.openclaw.ai/llms.txt` index page (high-level section descriptions, not individual URLs)
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 06-models/provider-fireworks.md | Fireworks AI: OpenAI-compat, Kimi K2.5 Turbo router default, custom model IDs |
+| 06-models/provider-nvidia.md | NVIDIA: NGC key, Nemotron/NeMo models, OpenAI-compat, 3-model catalog |
+| 06-models/provider-huggingface.md | HuggingFace: fine-grained token, router API, live model discovery, policy suffixes |
+| 01-getting-started/install-podman.md | Podman: rootless container, Quadlet, persistent state, SELinux |
+| 03-optimal-setups/webchat-guide.md | WebChat: RPC ops, history bounds, display normalization, auth |
+| 03-optimal-setups/tui-guide.md | TUI: keyboard shortcuts, slash commands, delivery, local shell |
+| 03-optimal-setups/dashboard-guide.md | Dashboard: access methods, auth, 1008 troubleshooting, language picker |
+
+**Total files after Session 23**: 231 files (224 after Session 22 + 7 new)
+
+**Key uncovered areas still remaining** (updated):
+- Channel docs: QQ Bot (404), Facebook Messenger (404), WeChat (404), Instagram (404)
+- Install guides: Oracle Cloud (404)
+- Memory: ram-management deep dive (404), session compaction (404), dreaming deep dive (404)
+- Security: SecretRef credential surface (404)
+- Gateway: typebox.md schema validation (404), concepts.md (404)
+- Workspace file templates: AGENTS.md/BOOT.md/BOOTSTRAP.md/HEARTBEAT.md/SOUL.md/TOOLS.md/USER.md format docs (404)
+- Providers: Cerebras (404), Perplexity (404), Azure OpenAI (404), Vertex AI (404), SiliconFlow (404), Cohere (404), Replicate (404), SambaNova (404)
+- Web interfaces: web/canvas.md (404)
+- Control UI: localization details added to existing control-ui-guide.md separately
+
+---
+
 ## Session 22 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
