@@ -45,6 +45,46 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 7 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/tools/exec | 2026-04-07 | Exec tool: all parameters, host routing (auto/sandbox/gateway/node), PATH handling per host, background execution with process tool, apply_patch subtool, /exec session overrides, authorization model, OPENCLAW_SHELL env var |
+| https://docs.openclaw.ai/tools/exec-approvals | 2026-04-07 | Exec approvals: where it applies (gateway vs node), exec-approvals.json schema, YOLO mode (security=full ask=off), policy knobs (security/ask/askFallback), allowlist (per-agent glob patterns), auto-allow skill CLIs, safe bins (default: cut/uniq/head/tail/tr/wc), safe bins vs allowlist comparison, strictInlineEval, approval flow (systemRunPlan, canonical binding), chat forwarding config, plugin approval forwarding, native approval clients (Discord/Slack/Telegram), macOS IPC (Unix socket + HMAC), system events, denied approval behavior |
+| https://docs.openclaw.ai/concepts/dreaming | 2026-04-07 | Dreaming (experimental): what it writes (machine state + DREAMS.md), 3-phase model (light/deep/REM), phase details, Dream Diary, deep ranking signals (6 signals with weights), scheduling (default 0 3 * * *), quick start config, /dreaming slash commands, openclaw memory CLI (promote/rem-harness/status), key defaults, Dreams UI |
+| https://docs.openclaw.ai/tools/acp-agents | 2026-04-07 | ACP agents: which page to use (ACP vs sub-agents vs CLI backends), acpx plugin auto-setup, fast operator flow, natural language examples, ACP vs sub-agent comparison, how ACP runs Claude Code, current-conversation binds (--bind here), thread-bound sessions (--thread auto), thread-supporting channels (Discord/Telegram), persistent bindings[] config, per-agent runtime defaults, /acp command set, acpx plugin setup, permission modes, sandbox compatibility |
+| https://docs.openclaw.ai/tools/media-overview | 2026-04-07 | Media overview: all 5 capabilities (image_generate/video_generate/music_generate/tts/media-understanding), full provider capability matrix (15 providers), sync vs async generation (image+TTS sync; video+music async via task ledger), provider notes |
+| https://docs.openclaw.ai/tools/clawhub | 2026-04-07 | ClawHub official docs: native openclaw skills/plugins commands, skill system overview, security/moderation (1-week GitHub account age, 3-report auto-hide), full clawhub CLI reference (login/search/install/update/sync/publish/delete), plugin publish with package.json metadata, versioning (semver + tags), lockfile (.clawhub/lock.json), telemetry (disable with CLAWHUB_DISABLE_TELEMETRY=1), environment variables |
+| https://docs.openclaw.ai/tools/thinking | 2026-04-07 | Thinking levels: /think /t directives, all levels (off/minimal/low/medium/high/xhigh/adaptive), provider-specific notes (Claude 4.6 adaptive default, MiniMax binary, Z.AI binary, Moonshot), resolution order (inline>session>agent>global>fallback), session default setting, fast mode (/fast) provider behavior, verbose directives (/verbose on/full/off), reasoning visibility (/reasoning on/stream/off) |
+
+---
+
+## Session 7 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Medium-priority gaps (exec tool + approvals, ACP agents); Low-priority gaps (dreaming, media overview, thinking levels); updating ClawHub catalog with official CLI
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 04-security/exec-tool-and-approvals.md | Exec tool parameters + host routing + approvals system (YOLO mode, allowlist, safe bins, approval flow, chat forwarding) |
+| 05-memory-optimization/dreaming.md | Dreaming (experimental): 3-phase consolidation, ranking signals, CLI workflow, Dreams UI |
+| 06-models/acp-agents.md | ACP agent harness sessions: Codex/Claude Code/Gemini CLI through OpenClaw, bound sessions, /acp commands |
+| 08-creative-use-cases/media-generation.md | Media generation: image/video/music/TTS, provider matrix, async flow, ComfyUI local hosting |
+
+**Documents updated** (expanded with official content):
+
+| File | What Changed |
+|------|-------------|
+| 07-skills/clawhub-catalog.md | Corrected publishing CLI commands; added plugin publishing; official security/moderation details; clawhub env vars; lockfile/telemetry info; search/install section now uses official openclaw native commands |
+| 10-tips-and-tricks/hidden-features.md | Added thinking levels (#14), fast mode (#15), verbose + reasoning visibility (#16) |
+
+**Total files after Session 7**: 76 files
+
+---
+
 ## Session 6 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
@@ -120,20 +160,23 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 | URL | Priority | Reason |
 |-----|---------|--------|
-| https://clawhub.ai | High | Full skills catalog enumeration — partial written from community mentions |
+| https://clawhub.ai | Medium | Full skills catalog enumeration — CLI now documented; specific skill listing still needed |
 | https://discord.gg/clawd | Medium | Community Discord — tips, issues, skill ideas |
 | https://github.com/openclaw/openclaw/issues | Medium | Known bugs and community issues |
 | https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision — rate-limited in Session 6 |
 | https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
-| https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | Low | Detailed tool policy vs sandbox mental model |
-| https://docs.openclaw.ai/tools/exec | Medium | Exec tool reference — approvals, host selection, policy |
-| https://docs.openclaw.ai/tools/exec-approvals | Medium | Exec approvals and allowlist system |
-| https://docs.openclaw.ai/tools/acp-agents | Low | ACP harness sessions (Codex, Claude Code, Gemini CLI) |
+| https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | Low | Detailed tool policy vs sandbox mental model — referenced from exec-approvals |
 | https://docs.openclaw.ai/concepts/compaction (deep dive) | Low | Full advanced compaction config — reserve tokens, custom context engines |
 | https://docs.openclaw.ai/reference/session-management-compaction | Low | Session store schema, transcripts, send policy, advanced config |
-| https://docs.openclaw.ai/concepts/dreaming | Low | Dreaming (experimental) — background memory consolidation |
-| https://docs.openclaw.ai/tools/media-overview | Low | Media tools overview (video, music, image generation) |
+| https://docs.openclaw.ai/reference/memory-config | Low | Memory configuration reference — dreaming thresholds, full key list |
 | https://docs.openclaw.ai/date-time | Low | Full date/time behavior — beyond timezone basics |
+| https://docs.openclaw.ai/tools/image-generation | Low | Detailed image generation config (providers, params) |
+| https://docs.openclaw.ai/tools/video-generation | Low | Detailed video generation config |
+| https://docs.openclaw.ai/tools/music-generation | Low | Detailed music generation config |
+| https://docs.openclaw.ai/tools/llm-task | Low | LLM task tool (offload sub-tasks to specific models) |
+| https://docs.openclaw.ai/tools/lobster | Low | Lobster built-in tool reference |
+| https://docs.openclaw.ai/tools/btw | Low | BTW tool (contextual side notes) |
+| https://docs.openclaw.ai/tools/loop-detection | Low | Loop detection tool and config |
 
 ---
 

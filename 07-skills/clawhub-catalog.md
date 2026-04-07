@@ -1,7 +1,7 @@
 # ClawHub Skills Catalog
 
-**Last Updated**: 2026-04-06 (Session 3 — expanded with anatomy, categories, publishing workflow)
-**Confidence**: Verified (install mechanics, publishing workflow) + Community-reported (specific skill slugs)
+**Last Updated**: 2026-04-07 (Session 7 — added official clawhub CLI reference, plugin support, security/moderation, versioning details)
+**Confidence**: Verified (install mechanics, publishing workflow, clawhub CLI) + Community-reported (specific skill slugs)
 **Sources**:
 - https://clawhub.ai
 - https://docs.openclaw.ai/tools/clawhub
@@ -133,47 +133,115 @@ cat ~/.openclaw/skills/<skill-name>/SKILL.md
 
 ## Publishing Your Own Skill to ClawHub
 
+Install the `clawhub` CLI (needed for registry auth, publish, delete, and sync — not needed for basic install/update):
+
 ```bash
-# Install the clawhub CLI
-npm install -g clawhub
+npm i -g clawhub
+# or
+pnpm add -g clawhub
+```
 
-# Authenticate
+```bash
+# Authenticate (browser flow)
 clawhub login
+clawhub login --token <token>  # paste token directly
+clawhub whoami
+clawhub logout
 
-# Validate your skill before publishing
-clawhub validate ./my-skill/
+# Publish a skill
+clawhub skill publish ./my-skill \
+  --slug my-skill \
+  --name "My Skill" \
+  --version 1.0.0 \
+  --changelog "Initial release" \
+  --tags latest
 
-# Publish
-clawhub publish ./my-skill/
-
-# Update after changes
+# Scan and back up many skills at once
 clawhub sync --all
+clawhub sync --dry-run        # preview without uploading
+clawhub sync --bump patch     # auto-bump version on updates
+```
+
+Publishing a plugin from GitHub:
+```bash
+clawhub package publish your-org/your-plugin --dry-run
+clawhub package publish your-org/your-plugin
+clawhub package publish your-org/your-plugin@v1.0.0
+clawhub package publish https://github.com/your-org/your-plugin
+```
+
+Plugin `package.json` must include OpenClaw metadata:
+```json
+{
+  "name": "@myorg/openclaw-my-plugin",
+  "openclaw": {
+    "extensions": ["./index.ts"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2",
+      "minGatewayVersion": "2026.3.24-beta.2"
+    }
+  }
+}
 ```
 
 Skills must use the AgentSkills-compatible `SKILL.md` format with valid frontmatter.
 
 ---
 
-## Searching ClawHub from CLI
+## Searching and Installing from ClawHub
 
-As of v2026.4.5, ClawHub search, detail, and install flows are available directly in the **Control UI Skills panel** — no separate CLI command needed. Browse and install skills from the UI.
+As of v2026.4.5, ClawHub search, detail, and install flows are available directly in the **Control UI Skills panel** — no separate CLI needed.
 
-From the CLI, use the standard install flow:
-
+Native `openclaw` commands (preferred):
 ```bash
-# Install a known skill by slug
-openclaw skills install github
+# Search for skills
+openclaw skills search "calendar"
 
-# Browse skills on clawhub.ai (web)
-# Visit: https://clawhub.ai
+# Install a skill
+openclaw skills install <skill-slug>
+
+# Update all skills
+openclaw skills update --all
+
+# Install plugins from ClawHub
+openclaw plugins install clawhub:<package>
+openclaw plugins update --all
+
+# Bare npm-safe plugin specs also try ClawHub first
+openclaw plugins install openclaw-codex-app-server
 ```
 
-For programmatic use with the `clawhub` CLI (may vary — verify against current clawhub.ai docs):
-
+With the `clawhub` CLI:
 ```bash
-clawhub search "home automation"
-clawhub list --category development
+clawhub search "postgres backups"
+clawhub install my-skill-pack
+clawhub update --all
+clawhub list              # reads .clawhub/lock.json
+clawhub update <slug> --version 2.0.0
 ```
+
+### ClawHub Security and Moderation
+
+- A GitHub account must be **at least one week old** to publish (anti-abuse)
+- Any signed-in user can report a skill (max 20 active reports per user)
+- Skills with more than **3 unique reports** are auto-hidden
+- Moderators can view, unhide, delete, or ban; contact moderators in the Discord
+
+### Lockfile and Telemetry
+
+- Installed skills tracked in `.clawhub/lock.json` under your workdir
+- `clawhub sync` while logged in sends a minimal install-count snapshot
+- Opt out: `export CLAWHUB_DISABLE_TELEMETRY=1`
+
+### ClawHub Environment Variables
+
+| Variable | Purpose |
+|----------|---------|
+| `CLAWHUB_SITE` | Override site URL |
+| `CLAWHUB_REGISTRY` | Override registry API URL |
+| `CLAWHUB_CONFIG_PATH` | Override CLI token/config storage |
+| `CLAWHUB_WORKDIR` | Override default workdir |
+| `CLAWHUB_DISABLE_TELEMETRY=1` | Disable install-count telemetry |
 
 ---
 

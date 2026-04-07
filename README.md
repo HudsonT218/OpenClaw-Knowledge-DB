@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 6 — 4 new docs, 2 docs updated with official session/compaction data)
+**Last Updated**: 2026-04-07 (Session 7 — 5 new docs, 3 docs updated with official exec/approvals, dreaming, ACP, media, thinking levels data)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -67,6 +67,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [openshell-backend.md](04-security/openshell-backend.md) | OpenShell managed sandbox: mirror vs remote modes, config reference, lifecycle commands | Verified |
 | [prompt-injection-defense.md](04-security/prompt-injection-defense.md) | Prompt injection attack vectors and defenses | Verified |
 | [elevated-mode.md](04-security/elevated-mode.md) | Elevated mode: sandbox escape with allowlists, directives, resolution order, what it doesn't control | Verified |
+| [exec-tool-and-approvals.md](04-security/exec-tool-and-approvals.md) | Exec tool (host routing, parameters, PATH, apply_patch) + Exec approvals (YOLO mode, allowlist, safe bins, approval flow, chat forwarding) | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -75,6 +76,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [caching-strategies.md](05-memory-optimization/caching-strategies.md) | Session caching and prompt caching | Complete |
 | [resource-monitoring.md](05-memory-optimization/resource-monitoring.md) | Monitoring resource usage | Complete |
 | [session-history-management.md](05-memory-optimization/session-history-management.md) | Session lifecycle, reset options (daily/idle/manual), dmScope isolation, identityLinks, maintenance mode, cross-agent search | Verified |
+| [dreaming.md](05-memory-optimization/dreaming.md) | Dreaming (experimental): background memory consolidation, 3-phase model (light/deep/REM), ranking signals, Dreams UI, CLI workflow | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -88,6 +90,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [multi-agent-patterns.md](06-models/multi-agent-patterns.md) | 6 named multi-agent patterns: work/personal split, specialist agents, monitoring stack, subagents | Verified + Community |
 | [subagents-guide.md](06-models/subagents-guide.md) | Sub-agents deep dive: spawn, thread-bound sessions (Discord), nesting/orchestrator pattern, concurrency, announce chain | Verified |
 | [provider-authentication.md](06-models/provider-authentication.md) | All auth types: API key, OAuth, subscription tokens; cooldowns; error reference | Verified |
+| [acp-agents.md](06-models/acp-agents.md) | ACP agent harness sessions: running Codex/Claude Code/Gemini CLI through OpenClaw, bound sessions, thread bindings, `/acp` commands | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
@@ -107,6 +110,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [home-automation.md](08-creative-use-cases/home-automation.md) | Home automation integrations | Complete |
 | [community-showcase.md](08-creative-use-cases/community-showcase.md) | Notable community use case examples | Complete |
 | [personal-finance.md](08-creative-use-cases/personal-finance.md) | Finance/business automation — autonomous dispute resolution, etc. | Community-reported |
+| [media-generation.md](08-creative-use-cases/media-generation.md) | Image/video/music generation and TTS: all providers, async flow, ComfyUI local hosting | Verified |
 
 ### 09 - FAQ
 | File | Description | Status |

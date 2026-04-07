@@ -1,12 +1,13 @@
 # Hidden Features
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-07 (Session 7 — added thinking levels, fast mode, verbose/reasoning directives)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/help/faq
 - https://docs.openclaw.ai/concepts/models
 - https://docs.openclaw.ai/tools/skills
 - https://docs.openclaw.ai/gateway/configuration
+- https://docs.openclaw.ai/tools/thinking
 
 ## Overview
 
@@ -203,6 +204,78 @@ OPENCLAW_PROFILE=personal openclaw dashboard  # personal workspace
 ```
 
 Workspaces land at `~/.openclaw/workspace-<profile>`.
+
+---
+
+---
+
+## 14. Thinking Levels (`/think` Directives)
+
+OpenClaw can tune how much reasoning effort the model applies, using thinking levels:
+
+```
+/t medium           # or /think:medium or /thinking medium
+/t high             # "ultrathink" — max budget
+/t adaptive         # provider-managed (default for Claude 4.6)
+/t off              # disable thinking
+/think              # show current level
+```
+
+Levels: `off | minimal | low | medium | high | xhigh | adaptive`
+
+- `high` = "ultrathink" (max budget)
+- `xhigh` = "ultrathink+" (GPT-5.2 + Codex models only)
+- `adaptive` = provider-managed budget (Anthropic Claude 4.6 default)
+- Inline: `/t high Can you figure out why this test is flaky?` (applies once only)
+- Session: send directive-only message to stick for the session
+
+Resolution order: inline → session override → per-agent config → global default → fallback
+
+Configure a permanent per-agent default:
+```json5
+{
+  agents: {
+    list: [{ thinkingDefault: "medium" }],
+    defaults: { thinkingDefault: "low" }
+  }
+}
+```
+
+---
+
+## 15. Fast Mode (`/fast`)
+
+Enables provider-level priority processing for faster responses:
+
+```
+/fast on       # enable (slower reply routing → faster priority lanes)
+/fast off
+/fast          # show current state
+```
+
+Provider behavior:
+- **Anthropic**: maps to `service_tier=auto` (on) vs `service_tier=standard_only` (off)
+- **OpenAI / Codex**: sends `service_tier=priority` on Responses API
+- **MiniMax M2.7**: rewrites model to `MiniMax-M2.7-highspeed` when fast on
+
+---
+
+## 16. Verbose and Reasoning Visibility
+
+```
+/verbose on    # show tool call summaries as separate messages
+/verbose full  # also show tool outputs (truncated)
+/verbose off
+
+/reasoning on    # show reasoning as separate "Reasoning:" messages
+/reasoning stream # Telegram only: stream reasoning into draft bubble
+/reasoning off
+```
+
+These are session-level toggles that persist until reset:
+- `/verbose off` stores an explicit override (clear it in Sessions UI by choosing "inherit")
+- `/reasoning on` sends each thinking block as a separate message before the reply
+- `/reason` is an alias for `/reasoning`
 
 ---
 
