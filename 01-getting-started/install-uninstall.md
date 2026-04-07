@@ -1,9 +1,10 @@
 # Uninstalling OpenClaw
 
-**Last Updated**: 2026-04-07 (Session 29 — new doc from official uninstall guide)
+**Last Updated**: 2026-04-07 (Session 34 — added scoped flags from cli/uninstall.md)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/install/uninstall.md
+- https://docs.openclaw.ai/cli/uninstall.md
 
 ## Overview
 
@@ -22,10 +23,40 @@ This command:
 2. Uninstalls the OS service (launchd/systemd/Task Scheduler)
 3. Removes the CLI binary
 
-For fully non-interactive removal:
+### Flags
+
+| Flag | Description |
+|------|-------------|
+| `--service` | Remove the gateway service only |
+| `--state` | Remove state and config only |
+| `--workspace` | Remove workspace directories only |
+| `--app` | Remove the macOS app only |
+| `--all` | Remove service, state, workspace, and app together |
+| `--yes` | Skip confirmation prompts |
+| `--non-interactive` | Disable prompts (requires `--yes`) |
+| `--dry-run` | Print actions without removing files |
+
+### Examples
+
 ```bash
+# Preview what will be removed (no changes)
+openclaw uninstall --dry-run
+
+# Remove only the gateway service
+openclaw uninstall --service --yes --non-interactive
+
+# Remove state and workspace only (keep CLI and app)
+openclaw uninstall --state --workspace --yes --non-interactive
+
+# Full removal (recommended to run backup first)
+openclaw backup create
+openclaw uninstall --all --yes
+
+# Non-interactive full removal (e.g., CI/automation)
 openclaw uninstall --all --yes --non-interactive
 ```
+
+> **Tip:** Run `openclaw backup create` before removing state or workspaces if you want a restorable snapshot.
 
 ---
 

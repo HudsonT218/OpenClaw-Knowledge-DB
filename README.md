@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 32 — 16 new docs: CLI reference pages (gateway, agents, security-secrets, plugins-hooks, maintenance/backup/reset/health/status/logs/update, browser/mcp/acp, setup/misc), macOS subpages (canvas, gateway-lifecycle, icon, skills, voice-wake))
+**Last Updated**: 2026-04-07 (Session 34 — 1 new doc: cli-node.md for `openclaw node` headless node host CLI; updated install-uninstall.md with scoped flags)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -235,6 +235,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [cli-setup-misc.md](03-optimal-setups/cli-setup-misc.md) | Setup + misc CLI: config/setup/onboard/pairing/memory/system/directory/dns/completion/webhooks/voicecall/tui/sandbox | Verified |
 | [cli-qr-message.md](03-optimal-setups/cli-qr-message.md) | QR CLI: setup codes, bootstrap tokens, flags; Message CLI: send/react/edit/delete/pin/thread/emoji/role, platform targets, broadcast | Verified |
 | [cli-configure-docs-skills.md](03-optimal-setups/cli-configure-docs-skills.md) | Configure wizard (9 sections, provider prefs, SecretRef); Docs CLI (live search); Skills CLI (list/search/install/update, ClawHub) | Verified |
+| [cli-node.md](03-optimal-setups/cli-node.md) | `openclaw node` CLI: run/install headless node host, browser proxy, gateway auth resolution, pairing, exec approval canonicalization | Verified |
 
 ### 04 - Security
 | File | Description | Status |

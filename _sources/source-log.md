@@ -4,6 +4,47 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 34 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai
+**Research method**: Re-fetched full llms.txt (now 450+ URLs); cross-referenced all entries against existing ~350 KB files; identified 1 new CLI page not yet documented (cli/node.md — singular node host command, distinct from cli/nodes.md); fetched 4 pages to verify coverage and create/update docs
+**Focus areas**: `openclaw node` headless node host CLI (new), `openclaw uninstall` scoped flags (update), verify remaining gap candidates (delegate-architecture, streaming, typing-indicators, timezone, markdown-formatting, command-queue — all confirmed already covered)
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — 450+ URLs; confirmed all major pages still covered; identified cli/node.md as newly-live and not yet in KB |
+| https://docs.openclaw.ai/cli/node.md | 2026-04-07 | Node host CLI: `openclaw node run/install/status/stop/restart/uninstall`; browser proxy auto-advertise (nodeHost.browserProxy); gateway auth resolution rules (OPENCLAW_GATEWAY_TOKEN, fail-closed SecretRef); pairing via `openclaw devices list/approve`; canonical systemRunPlan for exec approvals |
+| https://docs.openclaw.ai/cli/uninstall.md | 2026-04-07 | Uninstall CLI flags: --service/--state/--workspace/--app/--all/--yes/--non-interactive/--dry-run — existing install-uninstall.md had --all/--yes but not scoped flags |
+| https://docs.openclaw.ai/concepts/delegate-architecture.md | 2026-04-07 | Confirmed existing delegate-architecture.md in 06-models/ is comprehensive |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/cli-node.md | `openclaw node` CLI: run/install headless node host, browser proxy, gateway auth, pairing, exec approval canonicalization |
+
+**Documents updated**:
+
+| File | What Changed |
+|------|-------------|
+| 01-getting-started/install-uninstall.md | Added scoped flags table (--service/--state/--workspace/--app) and examples from cli/uninstall.md |
+
+**Total files after Session 34**: ~351 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ `openclaw node` headless node host CLI (run/install/status/stop/restart/uninstall)
+- ✅ Browser proxy auto-advertising on node hosts (nodeHost.browserProxy)
+- ✅ Gateway auth resolution for node hosts (fail-closed SecretRef behavior)
+- ✅ Node pairing flow via `openclaw devices list/approve` (distinct from `openclaw nodes`)
+- ✅ Canonical systemRunPlan for exec approvals (prevents post-approval command injection)
+- ✅ `openclaw uninstall` scoped flags (--service/--state/--workspace/--app/--dry-run)
+
+---
+
 ## Session 33 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai
