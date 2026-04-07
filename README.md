@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 19 — 20 new docs: install guides (Raspberry Pi/Hetzner/GCP/Azure/Fly.io), Anthropic/OpenAI provider pages, 6 CLI subcommand pages, 4 plugin SDK guides, onboarding CLI, bootstrapping, config reference)
+**Last Updated**: 2026-04-07 (Session 20 — 14 new docs: 5 provider pages (xAI/Groq/Ollama/GitHub Copilot/MiniMax), 3 channel pages (iMessage legacy/BlueBubbles/Google Chat), 3 plugin SDK pages (runtime/bundles/testing), lore, onboarding overview, Northflank install)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -72,6 +72,12 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [install-fly.md](01-getting-started/install-fly.md) | Fly.io deployment: persistent volume, fly.toml config, secrets setup, private hardened deployment option | Verified |
 | [onboarding-cli.md](01-getting-started/onboarding-cli.md) | CLI onboarding: QuickStart vs Advanced mode, all 7 steps, remote mode, re-run behavior, non-interactive flags | Verified |
 | [bootstrapping.md](01-getting-started/bootstrapping.md) | Agent bootstrapping: first-run workspace seeding, Q&A ritual, AGENTS.md/SOUL.md/USER.md creation | Verified |
+| [lore.md](01-getting-started/lore.md) | OpenClaw lore: project history, name evolution (Clawd→Molty→OpenClaw), The Great Molt, key figures, community philosophy | Verified |
+| [onboarding-overview.md](01-getting-started/onboarding-overview.md) | Onboarding overview: CLI vs macOS App paths, what gets configured, custom providers, next steps | Verified |
+| [channel-imessage.md](01-getting-started/channel-imessage.md) | iMessage channel (legacy): imsg JSON-RPC integration, local and remote Mac setup, access control, pairing | Verified |
+| [channel-bluebubbles.md](01-getting-started/channel-bluebubbles.md) | BlueBubbles channel (recommended iMessage): HTTP server setup, webhook auth, full feature matrix, Tailscale setup | Verified |
+| [channel-googlechat.md](01-getting-started/channel-googlechat.md) | Google Chat channel: service account setup, webhook exposure (Tailscale/Caddy/Cloudflare), session routing, troubleshooting | Verified |
+| [install-northflank.md](01-getting-started/install-northflank.md) | Northflank deployment: one-click template, persistent volume, Control UI access, comparison with other cloud platforms | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -199,6 +205,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [delegate-architecture.md](06-models/delegate-architecture.md) | Delegate architecture: capability tiers (read-only/send-on-behalf/proactive), hardening prerequisites, Microsoft 365 + Google Workspace setup | Verified |
 | [provider-anthropic.md](06-models/provider-anthropic.md) | Anthropic provider: API key + Claude CLI auth, adaptive thinking, fast mode, prompt caching (short/long), 1M context beta | Verified |
 | [provider-openai.md](06-models/provider-openai.md) | OpenAI provider: API key + Codex OAuth routes, personality overlay, image/video generation, WebSocket transport, priority processing | Verified |
+| [provider-xai.md](06-models/provider-xai.md) | xAI/Grok provider: API key auth, Grok model family, web search, image/video gen, fast-mode variants, tool_stream | Verified |
+| [provider-groq.md](06-models/provider-groq.md) | Groq provider: LPU inference, API key auth, Llama/Gemma/Mixtral models, Whisper audio transcription | Verified |
+| [provider-ollama.md](06-models/provider-ollama.md) | Ollama provider: local LLM, native API (not /v1), auto-discovery, reasoning model support, remote Ollama | Verified |
+| [provider-github-copilot.md](06-models/provider-github-copilot.md) | GitHub Copilot provider: device OAuth login, model availability by tier, VS Code proxy option | Verified |
+| [provider-minimax.md](06-models/provider-minimax.md) | MiniMax provider: M2.7 reasoning model, image/TTS/music/video gen, OAuth + API key, regional endpoints | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
@@ -216,6 +227,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [plugin-sdk-entrypoints.md](07-skills/plugin-sdk-entrypoints.md) | Plugin SDK entry points: definePluginEntry/defineChannelPluginEntry/defineSetupPluginEntry, registration modes, CLI best practices | Verified |
 | [plugin-sdk-channel-plugins.md](07-skills/plugin-sdk-channel-plugins.md) | Channel plugin SDK: channel plugin anatomy (config/security/pairing/outbound/threading), approvals, narrow SDK subpaths | Verified |
 | [plugin-sdk-provider-plugins.md](07-skills/plugin-sdk-provider-plugins.md) | Provider plugin SDK: full walkthrough, manifest fields, API registration, defineSingleProviderPluginEntry, model metadata | Verified |
+| [plugin-sdk-runtime.md](07-skills/plugin-sdk-runtime.md) | Plugin SDK runtime helpers: api.runtime namespaces (agents/subagents/taskflows/media/search/config), createPluginRuntimeStore | Verified |
+| [plugin-bundles.md](07-skills/plugin-bundles.md) | Plugin bundles: external format mapping (Codex/Claude/Cursor), supported mappings, security model, install workflow | Verified |
+| [plugin-sdk-testing.md](07-skills/plugin-sdk-testing.md) | Plugin SDK testing: Vitest utilities, installCommonResolveTargetErrorCases, channel/provider testing patterns, linting rules | Verified |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |

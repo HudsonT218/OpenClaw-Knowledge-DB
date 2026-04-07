@@ -4,6 +4,72 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 20 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/providers/xai.md | 2026-04-07 | xAI provider: API-key-only auth, Grok model family (grok-3/grok-4/grok-4-fast/grok-code-fast-1), web search (x_search), image/video gen (grok-imagine-video), remote code execution, tool_stream default, multi-agent experimental model NOT supported |
+| https://docs.openclaw.ai/providers/groq.md | 2026-04-07 | Groq: LPU hardware, OpenAI-compatible API, API key auth, Llama/Gemma/Mixtral/Whisper models, audio transcription (whisper-large-v3-turbo), daemon env file placement, catalog updates frequently |
+| https://docs.openclaw.ai/providers/ollama.md | 2026-04-07 | Ollama: native API only (NOT /v1 — breaks tool calling), OLLAMA_API_KEY, auto-discovery via /api/tags, reasoning model detection (r1/reasoning/think), remote Ollama support, OLLAMA_HOST=0.0.0.0 for network exposure |
+| https://docs.openclaw.ai/providers/github-copilot.md | 2026-04-07 | GitHub Copilot: device OAuth login (openclaw models auth login-github-copilot), interactive terminal required, model availability varies by subscription tier, VS Code Copilot Proxy extension alternative |
+| https://docs.openclaw.ai/providers/minimax.md | 2026-04-07 | MiniMax: M2.7 reasoning (204k context), highspeed variant, image-01 (text-to-image + editing, up to 9 images), T2A v2 TTS, music-2.5+, VL-01 vision, web search, OAuth (Coding Plan) + API key auth, international/China regional endpoints, thinking disabled on Anthropic-compat paths |
+| https://docs.openclaw.ai/channels/imessage.md | 2026-04-07 | iMessage (legacy): imsg binary + JSON-RPC over stdio, macOS Full Disk Access + Automation permissions, QR/SSH remote setup, SCP attachment fetching (remoteHost), access control (pairing/allowlist/open/disabled), marked legacy — BlueBubbles recommended |
+| https://docs.openclaw.ai/channels/bluebubbles.md | 2026-04-07 | BlueBubbles (recommended iMessage): REST API + webhooks, BlueBubbles macOS server required, Sequoia 15+ recommended, webhook auth always required (password/GUID), pairing codes expire 1h, full feature set (edit/unsend/thread/tapback/voice memo/participant mgmt) |
+| https://docs.openclaw.ai/channels/googlechat.md | 2026-04-07 | Google Chat: service account JSON, Chat API 9-step setup, bearer token webhook verification, Tailscale Funnel/Caddy/Cloudflare webhook exposure options, DM/group space session routing, 405 troubleshooting |
+| https://docs.openclaw.ai/start/lore.md | 2026-04-07 | OpenClaw lore: Clawd→Molty→OpenClaw name evolution (Jan 2026), Great Molt chaos (3h migration), Molty (they/them) + Peter as key figures, "molting is growth" philosophy, "The claw is the law" catchphrase, Moltiverse concept |
+| https://docs.openclaw.ai/start/onboarding-overview.md | 2026-04-07 | Onboarding overview: CLI vs macOS App paths, 5 config areas (auth/workspace/gateway/channels/daemon), custom provider option, multiple endpoints per install |
+| https://docs.openclaw.ai/plugins/sdk-runtime.md | 2026-04-07 | Plugin SDK runtime: api.runtime namespaces (agents/subagents/taskflows/media/search/images/config/log), createPluginRuntimeStore pattern (getRuntime/tryGetRuntime), api object fields (id/config/log/resolvePath/register*) |
+| https://docs.openclaw.ai/plugins/bundles.md | 2026-04-07 | Plugin bundles: external format mapping (Codex/Claude/Cursor), supported mappings (skills/MCP/LSP/hooks), narrower trust boundary (no runtime module loading), unsupported (Claude agents/hooks.json/Cursor rules), install via openclaw plugins install |
+| https://docs.openclaw.ai/plugins/sdk-testing.md | 2026-04-07 | Plugin SDK testing: openclaw/plugin-sdk/testing subpath, installCommonResolveTargetErrorCases, shouldAckReaction, removeAckReactionAfterReply, Vitest + coverage thresholds, 3 linting rules (no root imports/no src imports/no self-imports), contract tests (registration ownership + runtime contract) |
+| https://docs.openclaw.ai/install/northflank.md | 2026-04-07 | Northflank: one-click Deploy OpenClaw template, OPENCLAW_GATEWAY_TOKEN env var, persistent /data volume, no terminal required, Control UI at /openclaw, fastest "no admin" cloud path |
+
+---
+
+## Session 20 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: 14 gap areas from Session 19 remaining gaps list — provider pages (xAI/Groq/Ollama/GitHub Copilot/MiniMax), channel pages (iMessage/BlueBubbles/Google Chat), Plugin SDK runtime/bundles/testing, lore, onboarding overview, Northflank install
+
+**Attempts with 404 results** (pages not yet published or different URL):
+- `https://docs.openclaw.ai/providers/gemini.md` — 404
+- `https://docs.openclaw.ai/start/features.md` — 404
+- `https://docs.openclaw.ai/install/oracle-cloud.md` — 404
+- `https://docs.openclaw.ai/channels/blububbles.md` (typo) — 404
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 06-models/provider-xai.md | xAI/Grok provider: API key, Grok model family, web search, image/video gen, fast-mode |
+| 06-models/provider-groq.md | Groq provider: LPU inference, API key, Llama/Whisper models, audio transcription |
+| 06-models/provider-ollama.md | Ollama: local LLM, native API only (critical: not /v1), auto-discovery, remote setup |
+| 06-models/provider-github-copilot.md | GitHub Copilot: device OAuth, model tiers, VS Code proxy option |
+| 06-models/provider-minimax.md | MiniMax: M2.7 reasoning, image/TTS/music gen, OAuth + API key, regional endpoints |
+| 01-getting-started/channel-imessage.md | iMessage legacy channel: imsg RPC, macOS permissions, remote setup |
+| 01-getting-started/channel-bluebubbles.md | BlueBubbles iMessage (recommended): server setup, webhook auth, full feature matrix |
+| 01-getting-started/channel-googlechat.md | Google Chat: service account, webhook exposure options, session routing |
+| 01-getting-started/lore.md | OpenClaw lore: name history, Great Molt, Molty + Peter, community philosophy |
+| 01-getting-started/onboarding-overview.md | Onboarding overview: CLI vs App paths, what gets configured, next steps |
+| 07-skills/plugin-sdk-runtime.md | Plugin SDK runtime: api.runtime namespaces, createPluginRuntimeStore |
+| 07-skills/plugin-bundles.md | Plugin bundles: external format mapping, trust boundary, install workflow |
+| 07-skills/plugin-sdk-testing.md | Plugin SDK testing: Vitest utilities, linting rules, contract tests |
+| 01-getting-started/install-northflank.md | Northflank: one-click deploy, persistent volume, no-terminal setup |
+
+**Total files after Session 20**: 207 files
+
+**Key uncovered areas still remaining** (updated):
+- Channel-specific docs: Tlon, QQ Bot — 404 on docs fetch
+- Provider pages: Gemini (404), z.ai, Xiaomi, individual Bedrock page
+- Install guides: Oracle Cloud (404), Ansible, Bun, exe.dev, macOS VMs
+- Concepts: typebox.md (schema validation), features.md (404 — may not exist yet)
+- Reference templates: AGENTS.md, BOOT.md, BOOTSTRAP.md, HEARTBEAT.md, SOUL.md, TOOLS.md, USER.md template format docs
+- Gateway: background-process.md (returned exec tool content — may be same page)
+- Start section: docs-directory.md (returned index), hubs.md (returned index)
+- RAM management deep dive, secretref-credential-surface, session-management-compaction
+
+---
+
 ## Session 19 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
