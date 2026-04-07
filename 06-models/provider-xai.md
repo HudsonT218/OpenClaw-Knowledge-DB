@@ -1,6 +1,6 @@
 # xAI Provider
 
-**Last Updated**: 2026-04-07 (Session 43 — model catalog updated)
+**Last Updated**: 2026-04-07 (Session 47 — image-capable models noted; added known limits)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/xai.md (2026-04-07)
@@ -20,6 +20,8 @@ xAI builds the **Grok** model family. OpenClaw includes a bundled xAI provider p
 - `xai/grok-code-fast-1`
 
 The plugin also forward-resolves newer `grok-4*` and `grok-code-fast*` IDs when they follow the same API shape.
+
+**Image-capable models:** `grok-4-fast`, `grok-4-1-fast`, and the `grok-4.20-beta-*` variants are the current image-capable Grok refs in the bundled catalog.
 
 ---
 
@@ -115,6 +117,13 @@ To set xAI as the default video provider:
 - Defaults to `tool_stream: true` for native requests. Can be disabled via plugin config if needed.
 - If you store an xAI key under `plugins.entries.xai.config.webSearch.apiKey`, the bundled xAI model provider reuses it as a fallback.
 - `code_execution` tuning lives under `plugins.entries.xai.config.codeExecution`.
+
+---
+
+## Known Limits
+
+- Auth is API-key only. There is no xAI OAuth/device-code flow in OpenClaw yet.
+- `grok-4.20-multi-agent-experimental-beta-0304` is **not supported** on the normal xAI provider path — it requires a different upstream API surface than the standard OpenClaw xAI transport.
 
 ---
 

@@ -1,6 +1,6 @@
 # Groq Provider
 
-**Last Updated**: 2026-04-07 (Session 20)
+**Last Updated**: 2026-04-07 (Session 48 — fixed audio config path to tools.media.audio.models)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/groq.md (2026-04-07)
@@ -66,15 +66,13 @@ The audio transcription endpoint follows the OpenAI `/audio/transcriptions` stan
 
 ```json5
 {
-  plugins: {
-    entries: {
-      groq: {
-        config: {
-          audioProvider: true,  // enable Groq for voice message transcription
-        }
-      }
-    }
-  }
+  tools: {
+    media: {
+      audio: {
+        models: [{ provider: "groq" }],
+      },
+    },
+  },
 }
 ```
 
@@ -106,4 +104,4 @@ GROQ_API_KEY=gsk_...
 | 401 / authentication failed | Verify `GROQ_API_KEY` is set correctly. Run `openclaw models status` to check auth profile. |
 | Model not found | Run `openclaw models list groq/` — Groq's catalog changes frequently. |
 | Rate limit exceeded | Check your plan limits at console.groq.com. Consider adding a fallback model. |
-| Audio transcription not working | Confirm `audioProvider: true` is set in plugin config. Check that the whisper model is listed in `openclaw models list groq/`. |
+| Audio transcription not working | Confirm `tools.media.audio.models` includes `{ provider: "groq" }`. Check that the whisper model is listed in `openclaw models list groq/`. |

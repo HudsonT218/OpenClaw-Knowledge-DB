@@ -1,6 +1,6 @@
 # Together AI Provider
 
-**Last Updated**: 2026-04-07 (Session 21)
+**Last Updated**: 2026-04-07 (Session 49 — corrected context windows to exact values for Llama 3.3 and DeepSeek V3.1)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/together.md (2026-04-07)
@@ -19,7 +19,13 @@
 # Interactive
 openclaw onboard --auth-choice together-api-key
 
-# Manual
+# Non-interactive
+openclaw onboard --non-interactive \
+  --mode local \
+  --auth-choice together-api-key \
+  --together-api-key "$TOGETHER_API_KEY"
+
+# Manual env var
 export TOGETHER_API_KEY="..."
 ```
 
@@ -51,10 +57,11 @@ For daemon deployments, add `TOGETHER_API_KEY` to `~/.openclaw/.env`.
 | `together/moonshotai/Kimi-K2.5` | 262,144 | text + image | Default — reasoning enabled |
 | `together/deepseek-ai/DeepSeek-R1` | 131,072 | text | Reasoning model |
 | `together/meta-llama/Llama-4-Scout-17B-16E-Instruct` | 10M | text + image | Ultra-high context |
-| `together/meta-llama/Llama-4-Maverick-17B-128E-Instruct` | 20M | text + image | Largest context |
-| `together/THUDM/GLM-4-7B` | 128K | text | GLM model |
-| `together/meta-llama/Llama-3.3-70B-Instruct-Turbo` | 128K | text | Llama 3.3 |
-| `together/deepseek-ai/DeepSeek-V3.1` | 128K | text | DeepSeek V3.1 |
+| `together/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8` | 20,000,000 | text + image | Largest context |
+| `together/zai-org/GLM-4.7` | 202,752 | text | GLM 4.7 Fp8 |
+| `together/moonshotai/Kimi-K2-Instruct-0905` | 262,144 | text | Secondary Kimi text model |
+| `together/meta-llama/Llama-3.3-70B-Instruct-Turbo` | 131,072 | text | Llama 3.3 |
+| `together/deepseek-ai/DeepSeek-V3.1` | 131,072 | text | DeepSeek V3.1 |
 
 ### Video Generation
 

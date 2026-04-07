@@ -1,6 +1,6 @@
 # Google (Gemini) Provider
 
-**Last Updated**: 2026-04-07 (Session 45)
+**Last Updated**: 2026-04-07 (Session 47)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/google.md (2026-04-07)
@@ -87,10 +87,11 @@ Uses PKCE flow via the local Gemini CLI installation.
 | Model Ref | Description |
 |-----------|-------------|
 | `google/gemini-3.1-pro-preview` | Default text model |
-| `google/gemini-3.1-flash-image-preview` | Image generation |
-| `google/veo-3.1-fast-generate-preview` | Video generation |
-| `google/lyria-3-clip-preview` | Music generation (clip) |
-| `google/lyria-3-pro-preview` | Music generation (pro) |
+| `google/gemini-3.1-flash-image-preview` | Image generation (default) |
+| `google/gemini-3-pro-image-preview` | Image generation (pro) |
+| `google/veo-3.1-fast-generate-preview` | Video generation (default) |
+| `google/lyria-3-clip-preview` | Music generation (clip, default) |
+| `google/lyria-3-pro-preview` | Music generation (pro, wav output supported) |
 
 ### Manual Config Example
 
@@ -113,7 +114,7 @@ Uses PKCE flow via the local Gemini CLI installation.
 |---------|-----------|
 | Chat / text generation | Yes |
 | Image generation (up to 4 per request) | Yes |
-| Image editing | Yes (single reference image) |
+| Image editing (up to 5 input images) | Yes |
 | Video generation (text-to-video / image-to-video) | Yes — 4–8 sec |
 | Music generation with lyrics/instrumental controls | Yes |
 | Image understanding | Yes |
@@ -128,9 +129,35 @@ Uses PKCE flow via the local Gemini CLI installation.
 
 ## Advanced Features
 
-### Prompt Cache Reuse
+### google-gemini-cli is Text-Only
 
-Gemini supports `cachedContent` for cost optimization. When the model returns a cache hit, OpenClaw normalizes usage to the `cacheRead` metric for consistent cost tracking.
+The `google-gemini-cli` provider is a separate text-inference surface only. Image generation, media understanding (image/audio/video), and Gemini Grounding stay on the `google` provider ID, not `google-gemini-cli`.
+
+---
+
+### Prompt Cache Reuse (Direct Gemini Cache)
+
+For direct Gemini API runs (`api: "google-generative-ai"`), OpenClaw forwards a configured `cachedContent` handle to Gemini requests. Both `cachedContent` and legacy `cached_content` are accepted; `cachedContent` wins when both are present.
+
+Configure per-model:
+
+```json5
+{
+  agents: {
+    defaults: {
+      models: {
+        "google/gemini-2.5-pro": {
+          params: {
+            cachedContent: "cachedContents/prebuilt-context",
+          },
+        },
+      },
+    },
+  },
+}
+```
+
+Gemini cache-hit usage is normalized into OpenClaw `cacheRead` from upstream `cachedContentTokenCount`.
 
 ### Thinking Levels
 

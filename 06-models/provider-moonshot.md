@@ -1,6 +1,6 @@
 # Moonshot AI (Kimi) Provider
 
-**Last Updated**: 2026-04-07 (Session 21)
+**Last Updated**: 2026-04-07 (Session 48 — corrected Kimi web search config path; added config aliases)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/moonshot.md (2026-04-07)
@@ -57,7 +57,7 @@ Specialized for code generation tasks. Separate API key required.
 {
   agents: {
     defaults: {
-      model: { primary: "kimi/kimi-code-latest" },
+      model: { primary: "kimi/kimi-code" },
     },
   },
 }
@@ -83,21 +83,39 @@ Moonshot supports binary thinking settings (`enabled`/`disabled`) per model. The
 
 ### Web Search (Kimi)
 
-Kimi web search requires separate configuration with its own API credentials:
+Kimi web search uses the Moonshot plugin. Configure via wizard:
+
+```bash
+openclaw configure --section web
+# Choose "Kimi" in the web-search section
+```
+
+Or set manually:
 
 ```json5
 {
-  tools: {
-    webSearch: {
-      providers: {
-        kimi: {
-          apiKey: "your-kimi-search-key",
+  plugins: {
+    entries: {
+      moonshot: {
+        config: {
+          webSearch: {
+            apiKey: "sk-...",
+            baseUrl: "https://api.moonshot.ai/v1",  // optional; defaults to configured model baseUrl
+            model: "kimi-k2.5",                      // optional
+          },
         },
       },
     },
   },
+  tools: {
+    web: {
+      search: { provider: "kimi" },
+    },
+  },
 }
 ```
+
+**China API note:** If you use the China API host for chat, OpenClaw reuses that host for Kimi web search when `webSearch.baseUrl` is omitted. This prevents keys from `platform.moonshot.cn` from accidentally hitting the international endpoint (HTTP 401).
 
 ---
 
@@ -113,7 +131,7 @@ Kimi web search requires separate configuration with its own API credentials:
 // Kimi Coding
 {
   env: { KIMI_API_KEY: "..." },
-  agents: { defaults: { model: { primary: "kimi/kimi-code-latest" } } },
+  agents: { defaults: { model: { primary: "kimi/kimi-code" } } },
 }
 ```
 

@@ -1,6 +1,6 @@
 # Qwen Provider (Alibaba)
 
-**Last Updated**: 2026-04-07 (Session 25)
+**Last Updated**: 2026-04-07 (Session 49 — added context windows for coder models; added plan types/endpoints table with global/intl endpoint)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/qwen.md (2026-04-07)
@@ -22,7 +22,17 @@ Qwen is Alibaba's first-class bundled provider (`qwen`) exposing the Qwen3 text 
 | Provider prefix | `qwen` |
 | Auth env var | `QWEN_API_KEY` (also: `MODELSTUDIO_API_KEY`, `DASHSCOPE_API_KEY`) |
 | API style | OpenAI-compatible |
-| Base URL | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
+
+### Plan Types and Endpoints
+
+| Plan | Region | Auth choice | Endpoint |
+|------|--------|-------------|----------|
+| Standard (pay-as-you-go) | China | `qwen-standard-api-key-cn` | `dashscope.aliyuncs.com/compatible-mode/v1` |
+| Standard (pay-as-you-go) | Global | `qwen-standard-api-key` | `dashscope-intl.aliyuncs.com/compatible-mode/v1` |
+| Coding Plan (subscription) | China | `qwen-api-key-cn` | `coding.dashscope.aliyuncs.com/v1` |
+| Coding Plan (subscription) | Global | `qwen-api-key` | `coding-intl.dashscope.aliyuncs.com/v1` |
+
+The provider auto-selects the endpoint based on your auth choice. If you want `qwen3.6-plus`, prefer the **Standard (pay-as-you-go)** endpoint — Coding Plan support can lag behind the public catalog.
 
 ---
 
@@ -73,11 +83,12 @@ openclaw models set qwen/qwen3.5-plus
 | `qwen/qwen3.5-plus` | 1,000,000 | Default; global endpoint |
 | `qwen/qwen3.6-plus` | 1,000,000 | Standard endpoints only |
 | `qwen/qwen3-max-2026-01-23` | 262,144 | — |
-| `qwen/qwen3-coder-plus` | — | Coding-optimized |
-| `qwen/qwen3-coder-next` | — | Next-gen coder |
-| `qwen/glm-5` | — | Partner model (via DashScope) |
-| `qwen/kimi-k2.5` | — | Partner model (via DashScope) |
-| `qwen/minimax-m2.5` | — | Partner model (via DashScope) |
+| `qwen/qwen3-coder-plus` | 1,000,000 | Coding-optimized |
+| `qwen/qwen3-coder-next` | 262,144 | Next-gen coder |
+| `qwen/glm-4.7` | 202,752 | Partner model via DashScope |
+| `qwen/glm-5` | 202,752 | Partner model via DashScope |
+| `qwen/kimi-k2.5` | 262,144 | Partner model via DashScope (text + image) |
+| `qwen/MiniMax-M2.5` | 1,000,000 | Partner model via DashScope — reasoning enabled |
 
 ---
 
@@ -97,7 +108,24 @@ Qwen also supports Wan video generation via DashScope:
 }
 ```
 
-Available Wan models: `wan2.6-t2v`, `wan2.6-i2v`, `wan2.6-r2v`, and variants. Max 10 seconds, single output video per request.
+Available Wan video models:
+
+| Model | Type |
+|-------|------|
+| `qwen/wan2.6-t2v` | Text-to-video (default) |
+| `qwen/wan2.6-i2v` | Image-to-video |
+| `qwen/wan2.6-r2v` | Reference video |
+| `qwen/wan2.6-r2v-flash` | Reference video (fast) |
+| `qwen/wan2.7-r2v` | Reference video v2.7 |
+
+Video generation limits:
+- Up to **1** output video per request
+- Up to **1** input image; up to **4** input videos
+- Max **10 seconds** duration
+- Supports `size`, `aspectRatio`, `resolution`, `audio`, `watermark`
+- Reference image/video mode requires **remote `http(s)` URLs** — local file paths are rejected
+
+**Note:** Multimodal surfaces (video gen, video understanding via `qwen-vl-max-latest`) use **Standard DashScope endpoints**, not Coding Plan endpoints. OpenClaw auto-maps the configured Qwen region to the correct DashScope AIGC host for video submissions.
 
 ---
 

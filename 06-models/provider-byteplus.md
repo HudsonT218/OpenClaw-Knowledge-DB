@@ -1,6 +1,6 @@
 # BytePlus Provider (International)
 
-**Last Updated**: 2026-04-07 (Session 45)
+**Last Updated**: 2026-04-07 (Session 49 — added Seedance video generation model details)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/concepts/model-providers (2026-04-07)
@@ -86,10 +86,31 @@ openclaw onboard --non-interactive \
 
 ---
 
+## Video Generation
+
+BytePlus provides Seedance video generation via the shared `video_generate` tool.
+
+- Default video model: `byteplus/seedance-1-0-lite-t2v-250428`
+- Modes: text-to-video and image-to-video (single image reference)
+- Video-to-video is **not** supported
+
+```json5
+{
+  agents: {
+    defaults: {
+      videoGenerationModel: {
+        primary: "byteplus/seedance-1-0-lite-t2v-250428",
+      },
+    },
+  },
+}
+```
+
+---
+
 ## Notes
 
 - In onboarding/configure model pickers, the BytePlus auth choice prefers both `byteplus/*` and `byteplus-plan/*` rows. If those models are not yet loaded, OpenClaw falls back to the unfiltered catalog instead of showing an empty picker.
-- BytePlus plugin owns video-generation provider registration for **Seedance** text-to-video and image-to-video models.
 - The `byteplus` plugin is bundled with OpenClaw — no separate install needed.
 
 ---

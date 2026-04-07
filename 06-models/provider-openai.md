@@ -1,6 +1,6 @@
 # OpenAI Provider
 
-**Last Updated**: 2026-04-07 (Session 19)
+**Last Updated**: 2026-04-07 (Session 47)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/openai.md
@@ -207,9 +207,42 @@ OpenClaw enables WebSocket warm-up by default for `openai/*` to reduce first-tur
 
 ---
 
+## Fast Mode
+
+OpenClaw's shared `/fast` toggle maps to OpenAI priority processing for both `openai/*` and `openai-codex/*`:
+
+- `/fast on` → `service_tier: "priority"` for direct openai/* and openai-codex/*
+- `/fast off` → restores `service_tier` to default
+
+```json5
+{
+  agents: {
+    defaults: {
+      models: {
+        "openai/gpt-5.4": {
+          params: { fastMode: true },
+        },
+        "openai-codex/gpt-5.4": {
+          params: { fastMode: true },
+        },
+      },
+    },
+  },
+}
+```
+
+Fast mode does not rewrite `reasoning` or `text.verbosity`. Session overrides win over config; clearing the session override returns to the configured default.
+
+**Limits:**
+- Direct `openai/*` must target `api.openai.com`
+- `openai-codex/*` must target `chatgpt.com/backend-api`
+- Routing through a proxy leaves `service_tier` untouched
+
+---
+
 ## Priority Processing
 
-OpenAI's `service_tier=priority` is supported:
+OpenAI's `service_tier=priority` can also be set directly (this is what `/fast on` sends under the hood):
 
 ```json5
 {
@@ -227,3 +260,70 @@ OpenAI's `service_tier=priority` is supported:
   }
 }
 ```
+
+---
+
+## OpenAI Responses Server-Side Compaction
+
+For direct OpenAI Responses models (`openai/*` using `api: "openai-responses"` with `baseUrl` on `api.openai.com`), OpenClaw auto-enables server-side compaction payload hints:
+
+- Forces `store: true` (unless model compat sets `supportsStore: false`)
+- Injects `context_management: [{ type: "compaction", compact_threshold: ... }]`
+- Default `compact_threshold`: 70% of model `contextWindow` (or 80,000 when unavailable)
+
+### Explicit enable (e.g. for Azure OpenAI Responses)
+
+```json5
+{
+  agents: {
+    defaults: {
+      models: {
+        "azure-openai-responses/gpt-5.4": {
+          params: {
+            responsesServerCompaction: true,
+          },
+        },
+      },
+    },
+  },
+}
+```
+
+### Custom threshold
+
+```json5
+{
+  agents: {
+    defaults: {
+      models: {
+        "openai/gpt-5.4": {
+          params: {
+            responsesServerCompaction: true,
+            responsesCompactThreshold: 120000,
+          },
+        },
+      },
+    },
+  },
+}
+```
+
+### Disable
+
+```json5
+{
+  agents: {
+    defaults: {
+      models: {
+        "openai/gpt-5.4": {
+          params: {
+            responsesServerCompaction: false,
+          },
+        },
+      },
+    },
+  },
+}
+```
+
+Note: `responsesServerCompaction` only controls `context_management` injection. Direct OpenAI Responses models still force `store: true` unless compat sets `supportsStore: false`.

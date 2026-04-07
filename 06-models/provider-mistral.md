@@ -1,6 +1,6 @@
 # Mistral Provider
 
-**Last Updated**: 2026-04-07 (Session 21)
+**Last Updated**: 2026-04-07 (Session 48 — added adjustable reasoning for mistral-small-latest; added non-interactive setup example)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/mistral.md (2026-04-07)
@@ -19,7 +19,13 @@ Mistral AI provides a range of models including general-purpose multimodal model
 # Interactive
 openclaw onboard --auth-choice mistral-api-key
 
-# Manual
+# Non-interactive
+openclaw onboard --non-interactive \
+  --mode local \
+  --auth-choice mistral-api-key \
+  --mistral-api-key "$MISTRAL_API_KEY"
+
+# Manual env var
 export MISTRAL_API_KEY="..."
 ```
 
@@ -56,6 +62,21 @@ export MISTRAL_API_KEY="..."
 |-----------|---------|------------|-------|
 | `mistral/codestral-latest` | 256K | 4K | Code specialization |
 | `mistral/devstral-medium-latest` | 262K | 32K | Development-oriented |
+
+---
+
+## Adjustable Reasoning (`mistral-small-latest`)
+
+`mistral/mistral-small-latest` maps to **Mistral Small 4** and supports adjustable reasoning via the `reasoning_effort` parameter (`none` minimizes extra thinking in the output; `high` surfaces full thinking traces before the final answer).
+
+OpenClaw maps the session **thinking level** to Mistral's API:
+
+| Thinking level | `reasoning_effort` sent |
+|---------------|------------------------|
+| `off` / `minimal` | `none` |
+| `low` / `medium` / `high` / `xhigh` / `adaptive` | `high` |
+
+Other bundled Mistral catalog models do not use this parameter. Use `magistral-*` models when you want Mistral's native reasoning-first behavior.
 
 ---
 

@@ -1,6 +1,6 @@
 # DeepSeek Provider
 
-**Last Updated**: 2026-04-07 (Session 21)
+**Last Updated**: 2026-04-07 (Session 48 — added non-interactive setup; updated model descriptions to V3.2)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/deepseek.md (2026-04-07)
@@ -19,7 +19,15 @@ DeepSeek provides powerful AI models with an OpenAI-compatible API. The `deepsee
 # Interactive
 openclaw onboard --auth-choice deepseek-api-key
 
-# Manual
+# Non-interactive
+openclaw onboard --non-interactive \
+  --mode local \
+  --auth-choice deepseek-api-key \
+  --deepseek-api-key "$DEEPSEEK_API_KEY" \
+  --skip-health \
+  --accept-risk
+
+# Manual env var
 export DEEPSEEK_API_KEY="sk-..."
 ```
 
@@ -47,8 +55,8 @@ For daemon deployments, ensure `DEEPSEEK_API_KEY` is in `~/.openclaw/.env`.
 
 | Model Ref | Context | Max Output | Notes |
 |-----------|---------|------------|-------|
-| `deepseek/deepseek-chat` | 131,072 tokens | 8,192 tokens | Default — standard chat model |
-| `deepseek/deepseek-reasoner` | 131,072 tokens | 65,536 tokens | Reasoning model (chain-of-thought) |
+| `deepseek/deepseek-chat` | 131,072 tokens | 8,192 tokens | Default — DeepSeek V3.2 non-thinking surface |
+| `deepseek/deepseek-reasoner` | 131,072 tokens | 65,536 tokens | Reasoning-enabled V3.2 surface (chain-of-thought) |
 
 Both models:
 - Support streaming

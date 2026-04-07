@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 46 — corrected Cloudflare AI Gateway non-interactive flags; corrected Vercel AI Gateway auth-choice; expanded tui-guide.md with full slash commands, all CLI options, terminal colors, and connection details)
+**Last Updated**: 2026-04-07 (Session 49 — Qwen plan endpoints table (4 endpoints incl. intl) + coder model context windows; BytePlus Seedance video gen model ID; Together exact context windows; prior Session 48 updates: Anthropic fast-mode override note + service_tier response field + 1M context beta header/legacy auth warning; DeepSeek non-interactive setup + V3.2 model desc; Groq audio config path fix; Mistral adjustable reasoning for mistral-small-latest + non-interactive; Moonshot web search config path fix + config aliases; Qwen wan2.7-r2v + video limits + multimodal note; Together non-interactive example)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -354,7 +354,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-fireworks.md](06-models/provider-fireworks.md) | Fireworks AI provider: OpenAI-compat API, Kimi K2.5 Turbo (Fire Pass) default router, 256K context, custom model IDs | Verified |
 | [provider-nvidia.md](06-models/provider-nvidia.md) | NVIDIA provider: NGC API key, Nemotron/NeMo models, OpenAI-compat, Llama 3.1/3.3 and Mistral NeMo catalog | Verified |
 | [provider-huggingface.md](06-models/provider-huggingface.md) | Hugging Face Inference provider: HF_TOKEN auth, 100+ models via router API, live model discovery, :fastest/:cheapest suffixes | Verified |
-| [provider-qwen.md](06-models/provider-qwen.md) | Qwen provider (Alibaba): Qwen3 family, 1M context, DashScope endpoints, Coding Plan variants, Wan video generation | Verified |
+| [provider-qwen.md](06-models/provider-qwen.md) | Qwen provider (Alibaba): Qwen3 family, 1M context, 4-endpoint plan table (Standard/Coding × China/Global), Coding Plan variants, Wan video generation | Verified |
 | [provider-alibaba.md](06-models/provider-alibaba.md) | Alibaba provider: Wan2.6/2.7 video generation models (t2v/i2v/r2v), 10s max, single key shared with Qwen | Verified |
 | [provider-perplexity.md](06-models/provider-perplexity.md) | Perplexity web search provider: native API (pplx-) vs OpenRouter (sk-or-) auto-selection, domain/language/date filters | Verified |
 | [provider-cloudflare.md](06-models/provider-cloudflare.md) | Cloudflare AI Gateway provider: analytics/caching proxy, Anthropic-compatible endpoint, authenticated gateway support | Verified |
@@ -378,7 +378,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-local-models.md](06-models/provider-local-models.md) | Local models guide: LM Studio recommended setup, hybrid hosted+local config, proxy-style limitations | Verified |
 | [provider-synthetic.md](06-models/provider-synthetic.md) | Synthetic provider: Anthropic-compat API, 21 models (Kimi/GLM/Qwen/Llama/DeepSeek), zero-cost, 524K+ context options | Verified |
 | [provider-opencode-go.md](06-models/provider-opencode-go.md) | OpenCode Go: Go catalog (opencode-go/ prefix), kimi-k2.5/glm-5/minimax-m2.5, shares OPENCODE_API_KEY with Zen catalog | Verified |
-| [provider-byteplus.md](06-models/provider-byteplus.md) | BytePlus International: ARK-based provider for international users, byteplus/byteplus-plan prefixes, Seed/Kimi/GLM catalog, Seedance video gen | Verified |
+| [provider-byteplus.md](06-models/provider-byteplus.md) | BytePlus International: ARK-based provider for international users, byteplus/byteplus-plan prefixes, Seed/Kimi/GLM catalog, Seedance video gen (seedance-1-0-lite-t2v-250428) | Verified |
 | [session-tools-reference.md](06-models/session-tools-reference.md) | Session tools reference: 7 tools (sessions_list/history/send/spawn/yield/subagents/session_status), visibility scoping, orchestration hierarchy | Verified |
 
 ### 07 - Skills

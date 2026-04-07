@@ -1,6 +1,6 @@
 # Anthropic Provider
 
-**Last Updated**: 2026-04-07 (Session 19)
+**Last Updated**: 2026-04-07 (Session 48 — fast mode: added explicit override note + usage.service_tier response field; 1M context: added beta header value + legacy token auth warning)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/anthropic.md
@@ -99,7 +99,10 @@ Config default:
 }
 ```
 
-**Limit:** Only injects service tiers for direct `api.anthropic.com` requests. Proxy routes leave `service_tier` untouched.
+**Limits:**
+- Only injects service tiers for direct `api.anthropic.com` requests. Proxy routes leave `service_tier` untouched.
+- Explicit `serviceTier` or `service_tier` model params override the `/fast` default when both are set.
+- Anthropic reports the effective tier on the response under `usage.service_tier`. On accounts without Priority Tier capacity, `service_tier: "auto"` may still resolve to `standard`.
 
 ---
 
@@ -179,7 +182,7 @@ Anthropic's 1M context window is beta-gated. Enable per model with `params.conte
 
 Maps to `anthropic-beta: context-1m-2025-08-07` on requests. Requires Anthropic to allow long-context on that credential.
 
-**Note:** Anthropic rejects `context-1m-*` beta requests when using legacy token auth (`sk-ant-oat-*`). OpenClaw logs a warning and falls back to standard context window in that case.
+**Note:** Anthropic rejects `context-1m-*` beta requests when using legacy token auth (`sk-ant-oat-*`). If `context1m: true` is set with legacy auth, OpenClaw logs a warning and falls back to the standard context window by skipping the `context1m` beta header while keeping the required OAuth betas.
 
 ---
 

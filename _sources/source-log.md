@@ -4,6 +4,44 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 49 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched llms.txt (384 URLs); compared provider and tool docs against existing KB; identified 3 accuracy/completeness gaps in provider docs
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — 384 URLs; KB comprehensive at ~381 files |
+| https://docs.openclaw.ai/providers/qwen.md | 2026-04-07 | Plan types/endpoints table with 4 endpoints (Standard/Coding × China/Global); qwen3-coder-next context 262,144; qwen3-coder-plus context 1,000,000; global endpoint `dashscope-intl.aliyuncs.com` not previously documented |
+| https://docs.openclaw.ai/tools/video-generation.md | 2026-04-07 | BytePlus default video model: `seedance-1-0-lite-t2v-250428`; full 12-provider capability matrix (generate/imageToVideo/videoToVideo); provider notes table |
+| https://docs.openclaw.ai/providers/together.md | 2026-04-07 | Confirmed Llama 3.3 and DeepSeek V3.1 context windows are 131,072 (KB had "128K") |
+| https://docs.openclaw.ai/providers/anthropic.md | 2026-04-07 | Verified Session 48 changes accurate: service_tier, context1m beta header, legacy token auth warning |
+| https://docs.openclaw.ai/providers/mistral.md | 2026-04-07 | Verified adjustable reasoning section matches KB |
+| https://docs.openclaw.ai/providers/deepseek.md | 2026-04-07 | Verified non-interactive setup and V3.2 model descriptions |
+| https://docs.openclaw.ai/providers/perplexity-provider.md | 2026-04-07 | Verified KB provider-perplexity.md is accurate — no updates needed |
+
+**Documents updated** (accuracy corrections + expansions):
+
+| File | What Changed |
+|------|-------------|
+| 06-models/provider-qwen.md | Added plan types/endpoints table (4 endpoints); filled in context windows for qwen3-coder-plus (1,000,000) and qwen3-coder-next (262,144) |
+| 06-models/provider-byteplus.md | Added Video Generation section with Seedance model ID (`seedance-1-0-lite-t2v-250428`), modes, and config example |
+| 06-models/provider-together.md | Corrected context windows from "128K" to "131,072" for Llama 3.3 and DeepSeek V3.1 |
+
+**Total files after Session 49**: ~381 files (0 new, 3 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+- BytePlus: `/providers/byteplus.md` still 404 — documented via concepts/model-providers only
+
+**Key areas now RESOLVED**:
+- ✅ provider-qwen.md — plan types/endpoints table added, coder model context windows filled in
+- ✅ provider-byteplus.md — Seedance video generation section added with model ID
+- ✅ provider-together.md — precise context windows (131,072) replacing "128K" shorthands
+
+---
+
 ## Session 46 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
