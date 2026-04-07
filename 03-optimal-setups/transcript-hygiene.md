@@ -1,6 +1,6 @@
 # Transcript Hygiene
 
-**Last Updated**: 2026-04-07 (Session 28)
+**Last Updated**: 2026-04-07 (Session 36 — added historical behavior section)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/reference/transcript-hygiene.md
@@ -87,6 +87,23 @@ Before loading a session, OpenClaw runs `repairSessionFileIfNeeded` to fix any s
 - All hygiene is **in-memory only** — stored JSONL is never modified by runtime hygiene
 - File repair (`repairSessionFileIfNeeded`) may write to disk but only to fix structural corruption
 - Hygiene runs before every LLM call, not just on first load
+
+---
+
+## Historical Behavior (Pre-2026.1.22)
+
+Before the 2026.1.22 release, OpenClaw applied multiple layers of transcript hygiene:
+
+- A **transcript-sanitize extension** ran on every context build and could:
+  - Repair tool use/result pairing
+  - Sanitize tool call IDs (including a non-strict mode that preserved `_`/`-`)
+- The runner also performed provider-specific sanitization, which duplicated work
+- Additional mutations occurred outside the provider policy, including:
+  - Stripping `<final>` tags from assistant text before persistence
+  - Dropping empty assistant error turns
+  - Trimming assistant content after tool calls
+
+This complexity caused cross-provider regressions (notably `openai-responses` `call_id|fc_id` pairing). The 2026.1.22 cleanup removed the extension, centralized logic in the runner, and made OpenAI **no-touch** beyond image sanitization.
 
 ---
 

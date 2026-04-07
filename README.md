@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 35 — 10 new docs: gateway-security-guide.md, macos-menu-bar.md, browser-login-guide.md, personal-assistant-quickstart.md, developer-testing-guide.md, secrets-plan-contract.md, rpc-adapters.md, macos-dev-setup.md, pi-dev-workflow.md, onboarding-wizard-reference.md)
+**Last Updated**: 2026-04-07 (Session 36 — 16 new docs: soul-md-guide.md, features-overview.md, installer-internals.md, updating-guide.md, matrix-migration.md, workspace-templates-reference.md, media-overview.md, remote-gateway-setup.md, search-brave.md, search-duckduckgo.md, search-exa.md, search-gemini.md, search-grok.md, search-kimi.md, search-ollama.md, search-searxng.md; updated transcript-hygiene.md)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -128,6 +128,12 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [macos-menu-bar.md](01-getting-started/macos-menu-bar.md) | macOS menu bar status logic: session priority model, IconState enum, glyph mapping, activity types, debug override | Verified |
 | [macos-dev-setup.md](01-getting-started/macos-dev-setup.md) | macOS developer setup from source: Xcode 26.2+ prereqs, build steps, ad-hoc signing, permission crash fix | Verified |
 | [pi-dev-workflow.md](01-getting-started/pi-dev-workflow.md) | Pi integration development: quality gates, test patterns, live provider testing, interactive dev tools, state directory | Verified |
+| [features-overview.md](01-getting-started/features-overview.md) | Full feature list: channels (built-in + bundled plugins), agent, providers, media generation matrix, apps, tools | Verified |
+| [soul-md-guide.md](01-getting-started/soul-md-guide.md) | SOUL.md personality guide: what belongs, the Molty prompt, good vs bad rules, one warning | Verified |
+| [installer-internals.md](01-getting-started/installer-internals.md) | Installer scripts: install.sh/install-cli.sh/install.ps1 — full flow, all flags, env vars, CI usage, troubleshooting | Verified |
+| [updating-guide.md](01-getting-started/updating-guide.md) | Updating guide: openclaw update command, channel flags, auto-updater config, post-update steps, rollback | Verified |
+| [matrix-migration.md](01-getting-started/matrix-migration.md) | Matrix migration full reference: auto migration, encrypted state recovery, complete error message catalog, starting fresh | Verified |
+| [workspace-templates-reference.md](01-getting-started/workspace-templates-reference.md) | Workspace templates reference: full default template content for AGENTS/BOOT/BOOTSTRAP/HEARTBEAT/IDENTITY/SOUL/TOOLS/USER | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -244,6 +250,16 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [browser-login-guide.md](03-optimal-setups/browser-login-guide.md) | Browser login: isolated Chrome profile architecture, manual login workflow, X/Twitter bot-detection avoidance, sandboxed agent browser access | Verified |
 | [developer-testing-guide.md](03-optimal-setups/developer-testing-guide.md) | Developer testing: 3 Vitest suites, Docker runners, live provider layers (direct model/gateway smoke/Android/ACP/CLI/media), perf profiling | Verified |
 | [rpc-adapters.md](03-optimal-setups/rpc-adapters.md) | RPC adapters: HTTP daemon (signal-cli), stdio child process (legacy iMessage imsg), general adapter principles | Verified |
+| [media-overview.md](03-optimal-setups/media-overview.md) | Media overview: full provider capability matrix (image/video/music/TTS/STT), async generation flow, configuration | Verified |
+| [remote-gateway-setup.md](03-optimal-setups/remote-gateway-setup.md) | Remote gateway SSH tunnel: quick setup, SSH config, macOS LaunchAgent for persistent tunnel, troubleshooting | Verified |
+| [search-brave.md](03-optimal-setups/search-brave.md) | Brave Search: API key setup, config (web/llm-context modes), all tool parameters, pricing notes | Verified |
+| [search-duckduckgo.md](03-optimal-setups/search-duckduckgo.md) | DuckDuckGo Search: key-free setup, config, region/SafeSearch params, auto-detection order, limitations | Verified |
+| [search-exa.md](03-optimal-setups/search-exa.md) | Exa Search: neural/keyword/hybrid modes, content extraction (text/highlights/summary), all search modes and parameters | Verified |
+| [search-gemini.md](03-optimal-setups/search-gemini.md) | Gemini Search: Google Search grounding, AI-synthesized answers with citations, SSRF-safe redirect resolution | Verified |
+| [search-grok.md](03-optimal-setups/search-grok.md) | Grok Search: xAI web-grounded answers, x_search integration for Twitter/X posts, XAI_API_KEY setup | Verified |
+| [search-kimi.md](03-optimal-setups/search-kimi.md) | Kimi Search: Moonshot web search, China/international region setup, kimi-k2.5 model, baseUrl inheritance | Verified |
+| [search-ollama.md](03-optimal-setups/search-ollama.md) | Ollama Web Search: key-free setup, ollama signin requirement, experimental endpoint, host config reuse | Verified |
+| [search-searxng.md](03-optimal-setups/search-searxng.md) | SearXNG Search: self-hosted key-free provider, Docker setup, categories/language config, auto-detection last | Verified |
 
 ### 04 - Security
 | File | Description | Status |

@@ -4,6 +4,86 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 36 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched full llms.txt; compared all 415+ URLs against existing 361 KB files; identified 16 new or significantly under-documented pages; fetched each page directly and wrote full docs
+**Focus areas**: SOUL.md personality guide, installer internals, updating guide, Matrix migration full reference, workspace templates content, media overview, remote gateway SSH setup, 8 search provider tools (Brave/DuckDuckGo/Exa/Gemini/Grok/Kimi/Ollama/SearXNG), transcript hygiene historical behavior
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — 415 URLs; identified 16+ pages not yet documented or needing richer content |
+| https://docs.openclaw.ai/concepts/soul.md | 2026-04-07 | SOUL.md personality guide: what belongs, Molty prompt for rewriting, good vs bad rules, warning about sloppy tone vs sharp personality |
+| https://docs.openclaw.ai/concepts/features.md | 2026-04-07 | Features overview: channels (built-in + bundled plugins + optional), agent, auth/providers, media generation matrix, tools and automation |
+| https://docs.openclaw.ai/install/installer.md | 2026-04-07 | Installer internals: 3 installer scripts (install.sh/install-cli.sh/install.ps1), full flow for each, all flags, env vars, CI usage patterns, troubleshooting |
+| https://docs.openclaw.ai/install/updating.md | 2026-04-07 | Updating guide: openclaw update command, --channel/--tag/--dry-run flags, auto-updater config, post-update steps (doctor/restart/health), rollback |
+| https://docs.openclaw.ai/install/migrating-matrix.md | 2026-04-07 | Matrix migration full reference: complete error message catalog (25+ messages), encrypted state recovery, how encrypted migration works, multi-account limitations, starting fresh steps |
+| https://docs.openclaw.ai/reference/templates/AGENTS.md | 2026-04-07 | AGENTS.md template: full default content including memory architecture, session startup ritual, red lines, group chat guidance, heartbeat batching guidance |
+| https://docs.openclaw.ai/reference/templates/BOOT.md | 2026-04-07 | BOOT.md template: startup hook instructions |
+| https://docs.openclaw.ai/reference/templates/BOOTSTRAP.md | 2026-04-07 | BOOTSTRAP.md template: first-run Q&A script for establishing agent identity, IDENTITY.md/USER.md update ritual |
+| https://docs.openclaw.ai/reference/templates/HEARTBEAT.md | 2026-04-07 | HEARTBEAT.md template: empty default, guidance on heartbeat vs cron distinction |
+| https://docs.openclaw.ai/reference/templates/IDENTITY.md | 2026-04-07 | IDENTITY.md template: name/creature/vibe/emoji/avatar fields |
+| https://docs.openclaw.ai/reference/templates/SOUL.md | 2026-04-07 | SOUL.md template: default personality rules (genuine helpfulness, opinions, resourcefulness, trust via competence) |
+| https://docs.openclaw.ai/reference/templates/TOOLS.md | 2026-04-07 | TOOLS.md template: local environment notes (camera names, SSH hosts, TTS preferences) |
+| https://docs.openclaw.ai/reference/templates/USER.md | 2026-04-07 | USER.md template: human context fields (name, pronouns, timezone, notes) |
+| https://docs.openclaw.ai/tools/media-overview.md | 2026-04-07 | Media overview: full provider capability matrix across image/video/music/TTS/STT, async generation flow for video/music, synchronous for images/TTS |
+| https://docs.openclaw.ai/gateway/remote-gateway-readme.md | 2026-04-07 | Remote gateway SSH tunnel setup: quick setup steps, SSH config, macOS LaunchAgent for persistent tunnel, troubleshooting commands |
+| https://docs.openclaw.ai/tools/brave-search.md | 2026-04-07 | Brave Search: web/llm-context modes, all tool parameters (country/language/freshness/date filters), pricing (5 USD/month credit = 1k queries), official API |
+| https://docs.openclaw.ai/tools/duckduckgo-search.md | 2026-04-07 | DuckDuckGo Search: key-free experimental provider, HTML scraping limitations, region/SafeSearch config, auto-detection order 100 |
+| https://docs.openclaw.ai/tools/exa-search.md | 2026-04-07 | Exa Search: neural/fast/deep/deep-reasoning/instant modes, content extraction (text/highlights/summary), up to 100 results, caching 15min |
+| https://docs.openclaw.ai/tools/gemini-search.md | 2026-04-07 | Gemini Search: Google Search grounding, AI-synthesized answers with citations, SSRF-safe redirect resolution, model selection |
+| https://docs.openclaw.ai/tools/grok-search.md | 2026-04-07 | Grok Search: xAI web-grounded answers, x_search integration for X posts, shared XAI_API_KEY across web search + model provider |
+| https://docs.openclaw.ai/tools/kimi-search.md | 2026-04-07 | Kimi Search: Moonshot web search, China/international base URL setup, kimi-k2.5 default model, baseUrl inheritance from model provider config |
+| https://docs.openclaw.ai/tools/ollama-search.md | 2026-04-07 | Ollama Web Search: key-free (requires ollama signin), experimental endpoint, host config reuse from model provider, auto-detection order 110 |
+| https://docs.openclaw.ai/tools/searxng-search.md | 2026-04-07 | SearXNG Search: self-hosted Docker deployment, JSON API, categories/language config, SSRF transport rules (http/https), auto-detection order 200 (lowest priority) |
+| https://docs.openclaw.ai/reference/transcript-hygiene.md | 2026-04-07 | Transcript hygiene historical behavior: pre-2026.1.22 legacy approach (transcript-sanitize extension), centralization in 2026.1.22 making OpenAI no-touch beyond image sanitization |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/features-overview.md | Full feature list: channels (built-in + bundled plugins + optional), agent, providers, media generation matrix, tools |
+| 01-getting-started/soul-md-guide.md | SOUL.md personality guide: what belongs, Molty prompt, good vs bad rules, warning |
+| 01-getting-started/installer-internals.md | Installer scripts: install.sh/install-cli.sh/install.ps1 — full flow, all flags, env vars, CI usage |
+| 01-getting-started/updating-guide.md | Updating: openclaw update, auto-updater config, post-update steps, rollback |
+| 01-getting-started/matrix-migration.md | Matrix migration full reference: complete error message catalog, encrypted state recovery |
+| 01-getting-started/workspace-templates-reference.md | Workspace templates reference: full default content for all 8 templates |
+| 03-optimal-setups/media-overview.md | Media overview: provider capability matrix, async vs sync generation |
+| 03-optimal-setups/remote-gateway-setup.md | Remote gateway SSH tunnel: SSH config, LaunchAgent, troubleshooting |
+| 03-optimal-setups/search-brave.md | Brave Search: modes, parameters, pricing |
+| 03-optimal-setups/search-duckduckgo.md | DuckDuckGo Search: key-free, experimental HTML scraping |
+| 03-optimal-setups/search-exa.md | Exa Search: neural search modes, content extraction |
+| 03-optimal-setups/search-gemini.md | Gemini Search: Google Search grounding |
+| 03-optimal-setups/search-grok.md | Grok Search: xAI grounding + x_search |
+| 03-optimal-setups/search-kimi.md | Kimi Search: Moonshot web search |
+| 03-optimal-setups/search-ollama.md | Ollama Web Search: key-free, experimental endpoint |
+| 03-optimal-setups/search-searxng.md | SearXNG Search: self-hosted, lowest auto-detect priority |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/transcript-hygiene.md | Added historical behavior section: pre-2026.1.22 transcript-sanitize extension, why it was removed, what changed in 2026.1.22 |
+
+**Total files after Session 36**: ~377 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ SOUL.md personality guide (official doc with Molty prompt)
+- ✅ Installer internals (all 3 scripts with full flag/env var reference)
+- ✅ Updating guide (update command, auto-updater config, rollback)
+- ✅ Matrix migration comprehensive reference (25+ error messages explained)
+- ✅ Workspace templates with actual default template content
+- ✅ Media overview with full provider capability matrix
+- ✅ Remote gateway SSH tunnel setup guide
+- ✅ All 8 search providers documented individually (Brave/DuckDuckGo/Exa/Gemini/Grok/Kimi/Ollama/SearXNG)
+- ✅ Transcript hygiene historical behavior (pre/post 2026.1.22)
+
+---
+
 ## Session 35 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai
