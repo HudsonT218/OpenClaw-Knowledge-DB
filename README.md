@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 25 — 20 new docs: Oracle Cloud install, Synology Chat, location handling, 13 new providers (Qwen/Alibaba/Perplexity/Cloudflare/Volcengine/Runway/Venice/Chutes/Arcee/StepFun/Vercel/SGLang/Qianfan), SecretRef surface, automation hooks/standing-orders/taskflow, Peekaboo Bridge, Zalouser plugin, ClawDock, session store reference)
+**Last Updated**: 2026-04-07 (Session 26 — 17 new docs: memory system (overview/builtin/honcho/qmd/search), 9 new providers (Bedrock Mantle/Claude Max Proxy/Deepgram/GLM/KiloCode/OpenCode/Vydra/ComfyUI/LocalModels), background-tasks-reference, cron-scheduled-tasks, webhooks-plugin; updated OpenShell config)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -176,6 +176,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [dashboard-guide.md](03-optimal-setups/dashboard-guide.md) | Dashboard access: auth methods (token/password/Tailscale/trusted-proxy), unauthorized/1008 troubleshooting, token drift, language picker | Verified |
 | [gateway-presence.md](03-optimal-setups/gateway-presence.md) | Presence system: presence data fields, producers, TTL/capacity limits, query method, connection modes | Verified |
 | [gateway-typebox-protocol.md](03-optimal-setups/gateway-typebox-protocol.md) | TypeBox protocol schema: frame types, schema source locations, core methods/events, versioning, generation pipeline | Verified |
+| [background-tasks-reference.md](03-optimal-setups/background-tasks-reference.md) | Background Tasks: activity ledger, task lifecycle (queued→running→terminal), push notifications, /tasks chat board, 7-day retention | Verified |
+| [cron-scheduled-tasks.md](03-optimal-setups/cron-scheduled-tasks.md) | Cron scheduled tasks: schedule types (at/every/cron), execution styles (main/isolated/custom), delivery, Gmail PubSub, webhooks | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -213,6 +215,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [session-pruning.md](05-memory-optimization/session-pruning.md) | Session pruning: in-memory tool result trimming, cache TTL mode, legacy image cleanup, comparison with compaction | Verified |
 | [compaction-guide.md](05-memory-optimization/compaction-guide.md) | Compaction deep dive: triggers (auto/error/manual), config (model/notifyUser), memory integration, plugin hooks, disk persistence | Verified |
 | [session-store-reference.md](05-memory-optimization/session-store-reference.md) | Session store architecture: sessions.json structure, key patterns, store maintenance (pruning/caps/rotation), NO_REPLY token, transcript entry types | Verified |
+| [memory-overview.md](05-memory-optimization/memory-overview.md) | Memory overview: 3 file types (MEMORY.md/daily/DREAMS.md), memory_search+memory_get tools, auto flush, dreaming opt-in | Verified |
+| [memory-builtin-engine.md](05-memory-optimization/memory-builtin-engine.md) | Builtin SQLite memory engine: FTS5+vector hybrid search, 6 embedding providers, auto-detect, sqlite-vec, extra paths | Verified |
+| [memory-honcho.md](05-memory-optimization/memory-honcho.md) | Honcho AI-native memory: cross-session, user modeling, 5 tools, plugin install, self-hosted option, migration | Verified |
+| [memory-qmd-engine.md](05-memory-optimization/memory-qmd-engine.md) | QMD local-first sidecar: reranking+query expansion, extra path/session indexing, search scope, GGUF auto-download | Verified |
+| [memory-search.md](05-memory-optimization/memory-search.md) | Memory search: hybrid vector+BM25, 7 providers, temporal decay (30d half-life), MMR diversity, multimodal memory | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -265,6 +272,15 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-vercel.md](06-models/provider-vercel.md) | Vercel AI Gateway provider: unified endpoint, auto model discovery, shorthand normalization, Anthropic-compatible | Verified |
 | [provider-sglang.md](06-models/provider-sglang.md) | SGLang provider: local inference, auto-discovery at :30000, manual config for custom host/port/context, limitations | Verified |
 | [provider-qianfan.md](06-models/provider-qianfan.md) | Qianfan provider (Baidu): bce-v3/ALTAK key format, DeepSeek V3.2 + ERNIE 5.0 Thinking, zero-cost preview pricing | Verified |
+| [provider-bedrock-mantle.md](06-models/provider-bedrock-mantle.md) | Amazon Bedrock Mantle: GPT-OSS/Qwen/Kimi/GLM via Mantle endpoint, auto-discovery, IAM or bearer token, 12 regions | Verified |
+| [provider-claude-max-api-proxy.md](06-models/provider-claude-max-api-proxy.md) | Claude Max API Proxy: community tool for Claude Max subscription, OpenAI-compat localhost:3456, LaunchAgent auto-start | Verified |
+| [provider-deepgram.md](06-models/provider-deepgram.md) | Deepgram: audio transcription provider, nova-3 model, DEEPGRAM_API_KEY, language detect/punctuate/smart_format options | Verified |
+| [provider-glm.md](06-models/provider-glm.md) | GLM Models: family via Z.AI platform, 13 bundled models (glm-5.1 down to glm-4.5), 5 onboard auth choices | Verified |
+| [provider-kilocode.md](06-models/provider-kilocode.md) | Kilo Gateway: unified multi-model API, kilocode/kilo/auto smart-routing, dynamic model discovery, 1M context | Verified |
+| [provider-opencode.md](06-models/provider-opencode.md) | OpenCode: Zen (opencode/) + Go (opencode-go/) catalogs, same API key, Kimi/GLM/MiniMax in Go catalog | Verified |
+| [provider-vydra.md](06-models/provider-vydra.md) | Vydra: image (grok-imagine), video (veo3 t2v + kling i2v), TTS (ElevenLabs), must use www.vydra.ai base URL | Verified |
+| [provider-comfy.md](06-models/provider-comfy.md) | ComfyUI: workflow-driven image/video/music gen, local+cloud modes, per-capability workflow JSON sections | Verified |
+| [provider-local-models.md](06-models/provider-local-models.md) | Local models guide: LM Studio recommended setup, hybrid hosted+local config, proxy-style limitations | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
@@ -288,6 +304,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [plugin-bundles.md](07-skills/plugin-bundles.md) | Plugin bundles: external format mapping (Codex/Claude/Cursor), supported mappings, security model, install workflow | Verified |
 | [plugin-sdk-testing.md](07-skills/plugin-sdk-testing.md) | Plugin SDK testing: Vitest utilities, installCommonResolveTargetErrorCases, channel/provider testing patterns, linting rules | Verified |
 | [zalouser-plugin.md](07-skills/zalouser-plugin.md) | Zalo Personal plugin: unofficial zca-js automation, npm install, login/logout, message/image/friend/group operations | Verified |
+| [webhooks-plugin.md](07-skills/webhooks-plugin.md) | Webhooks plugin: authenticated HTTP routes → TaskFlows, 13 actions (create_flow/run_task/etc.), SecretRef secrets | Verified |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |

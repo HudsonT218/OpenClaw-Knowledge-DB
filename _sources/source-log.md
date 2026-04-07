@@ -4,6 +4,105 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 26 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full doc index re-checked — identified ~40+ new/missing docs not yet covered |
+| https://docs.openclaw.ai/concepts/memory.md | 2026-04-07 | Memory overview: 3 file types (MEMORY.md/daily/DREAMS.md), memory_search/memory_get tools, automatic flush before compaction, dreaming opt-in |
+| https://docs.openclaw.ai/concepts/memory-builtin.md | 2026-04-07 | Builtin engine: SQLite FTS5+vector, 6 embedding providers (OpenAI/Gemini/Voyage/Mistral/Ollama/Local), auto-detect, index location, sqlite-vec |
+| https://docs.openclaw.ai/concepts/memory-honcho.md | 2026-04-07 | Honcho: AI-native cross-session memory, user modeling, 5 tools (honcho_context/search_conclusions/search_messages/session/ask), migration, self-hosted option |
+| https://docs.openclaw.ai/concepts/memory-qmd.md | 2026-04-07 | QMD: local-first sidecar, reranking+query expansion, extra path indexing, session transcript indexing, search scope, citations, GGUF model auto-download |
+| https://docs.openclaw.ai/concepts/memory-search.md | 2026-04-07 | Memory search: hybrid vector+BM25, 7 providers, temporal decay, MMR diversity, multimodal (Gemini), session memory search opt-in |
+| https://docs.openclaw.ai/providers/bedrock-mantle.md | 2026-04-07 | Bedrock Mantle: GPT-OSS/Qwen/Kimi/GLM via OpenAI-compat Mantle endpoint, auto-discovery, IAM or explicit bearer token, 12 regions |
+| https://docs.openclaw.ai/providers/claude-max-api-proxy.md | 2026-04-07 | Claude Max API Proxy: community tool, $200/mo flat via Claude Code CLI, localhost:3456, OpenAI-compat, LaunchAgent auto-start |
+| https://docs.openclaw.ai/providers/deepgram.md | 2026-04-07 | Deepgram: audio transcription provider (nova-3), DEEPGRAM_API_KEY, detect_language/punctuate/smart_format options |
+| https://docs.openclaw.ai/providers/glm.md | 2026-04-07 | GLM: model family via Z.AI platform, 13 bundled models (glm-5.1 down to glm-4.5), 5 onboard auth choices, default ref zai/glm-5 |
+| https://docs.openclaw.ai/providers/kilocode.md | 2026-04-07 | Kilo Gateway: unified multi-model API, kilocode/kilo/auto smart-routing default, dynamic discovery, 1M ctx/128K maxTokens, OpenRouter-compatible |
+| https://docs.openclaw.ai/providers/opencode.md | 2026-04-07 | OpenCode: Zen+Go catalogs (opencode/ and opencode-go/), same OPENCODE_API_KEY, Kimi/GLM/MiniMax in Go catalog |
+| https://docs.openclaw.ai/providers/vydra.md | 2026-04-07 | Vydra: image (grok-imagine t2i), video (veo3 t2v + kling i2v), TTS (ElevenLabs-backed), www.vydra.ai base URL required (redirect drops auth) |
+| https://docs.openclaw.ai/providers/comfy.md | 2026-04-07 | ComfyUI: workflow-driven image/video/music gen, local+cloud modes, per-capability workflow sections, backward compat with old top-level config |
+| https://docs.openclaw.ai/automation/tasks.md | 2026-04-07 | Background Tasks: activity ledger for ACP/subagent/cron/CLI runs, task lifecycle (queued→running→terminal), push-based notifications, /tasks chat board, SQLite storage, 7-day retention |
+| https://docs.openclaw.ai/automation/cron-jobs.md | 2026-04-07 | Cron jobs (authoritative): schedule types (at/every/cron), execution styles (main/isolated/current/custom), delivery modes (announce/webhook/none), Gmail PubSub integration, retry policy, session retention |
+| https://docs.openclaw.ai/gateway/local-models.md | 2026-04-07 | Local models: LM Studio recommended, 24GB min GPU, hybrid hosted+local config, proxy-style behavior (no native OpenAI shaping), regional routing |
+| https://docs.openclaw.ai/gateway/openshell.md | 2026-04-07 | OpenShell updated: full config reference (gatewayEndpoint/policy/providers/gpu/autoProviders/remoteWorkspaceDir/remoteAgentWorkspaceDir/timeoutSeconds), no sandbox browser support |
+| https://docs.openclaw.ai/tools/lobster.md | 2026-04-07 | Lobster: workflow shell, in-process embedded runner (no external CLI needed), approval gates, resume tokens, JSON-only LLM steps via llm-task, .lobster YAML workflow files |
+| https://docs.openclaw.ai/tools/llm-task.md | 2026-04-07 | LLM Task: optional plugin tool for JSON-only LLM steps, JSON Schema validation, allowedModels allowlist, works in Lobster pipelines |
+| https://docs.openclaw.ai/tools/subagents.md | 2026-04-07 | Sub-agents: sessions_spawn tool, thread-bound sessions (Discord), nested sub-agents up to depth 5, cascade stop, announce chain, auth by agent ID |
+| https://docs.openclaw.ai/tools/exec.md | 2026-04-07 | Exec tool: host routing (auto/sandbox/gateway/node), pty support, security modes, safeBins, pathPrepend, strictInlineEval, approvalRunningNoticeMs, per-session /exec overrides |
+| https://docs.openclaw.ai/concepts/agent.md | 2026-04-07 | Agent runtime: workspace/bootstrap files, skills load order, sessions at ~/.openclaw/agents/<id>/sessions/, steering while streaming (steer/followup/collect modes), block streaming |
+| https://docs.openclaw.ai/tools/image-generation.md | 2026-04-07 | Image generation tool: 6 providers (OpenAI/Google/fal/MiniMax/ComfyUI/Vydra), parameters (size/aspectRatio/resolution/count), fallback chain, geometry normalization |
+| https://docs.openclaw.ai/plugins/webhooks.md | 2026-04-07 | Webhooks plugin: authenticated HTTP routes → TaskFlows, 13 supported actions (create_flow/run_task/etc.), SecretRef secrets, rate limiting, session-bound access |
+
+---
+
+## Session 26 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai — highest confidence
+**Research method**: Full llms.txt cross-reference against existing KB files to identify gaps; fetched all high-priority missing docs
+**Focus areas**: Memory system (5 new docs: overview/builtin/honcho/qmd/search), new providers (9 new: bedrock-mantle/claude-max-api-proxy/deepgram/glm/kilocode/opencode/vydra/comfy/local-models), automation (new background-tasks-reference + cron-scheduled-tasks), webhooks plugin, updated OpenShell config table
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 05-memory-optimization/memory-overview.md | Memory overview: 3 file types, tools, flush, dreaming |
+| 05-memory-optimization/memory-builtin-engine.md | Builtin SQLite memory engine: 6 providers, FTS5, auto-detect |
+| 05-memory-optimization/memory-honcho.md | Honcho AI-native memory: user modeling, 5 tools, self-hosted |
+| 05-memory-optimization/memory-qmd-engine.md | QMD local-first sidecar: reranking, extra paths, session indexing |
+| 05-memory-optimization/memory-search.md | Memory search: hybrid vector+BM25, temporal decay, MMR |
+| 06-models/provider-bedrock-mantle.md | Amazon Bedrock Mantle: GPT-OSS/Qwen/Kimi via Mantle endpoint |
+| 06-models/provider-claude-max-api-proxy.md | Claude Max API Proxy: community tool for subscription usage |
+| 06-models/provider-deepgram.md | Deepgram: speech-to-text for audio transcription |
+| 06-models/provider-glm.md | GLM Models: 13 bundled models via Z.AI platform |
+| 06-models/provider-kilocode.md | Kilo Gateway: unified multi-model proxy |
+| 06-models/provider-opencode.md | OpenCode: Zen+Go catalogs (same API key) |
+| 06-models/provider-vydra.md | Vydra: image/video/TTS via ElevenLabs-backed provider |
+| 06-models/provider-comfy.md | ComfyUI: workflow-driven image/video/music generation |
+| 06-models/provider-local-models.md | Local models: LM Studio guide, hybrid config |
+| 03-optimal-setups/background-tasks-reference.md | Background Tasks: activity ledger, lifecycle, notifications |
+| 03-optimal-setups/cron-scheduled-tasks.md | Cron: authoritative reference with Gmail PubSub, webhooks |
+| 07-skills/webhooks-plugin.md | Webhooks plugin: TaskFlow-binding HTTP routes |
+
+**Documents updated** (existing):
+
+| File | Change |
+|------|--------|
+| 04-security/openshell-backend.md | Added full config table (gatewayEndpoint/policy/providers/gpu/autoProviders/remoteWorkspaceDir/remoteAgentWorkspaceDir/timeoutSeconds); corrected limitations (no sandbox browser) |
+
+**Total files after Session 26**: 282 files (265 after Session 25 + 17 new)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED (previously gaps)**:
+- ✅ Memory system (overview + builtin + honcho + qmd + search)
+- ✅ Bedrock Mantle provider
+- ✅ Claude Max API Proxy community tool
+- ✅ Deepgram audio transcription provider
+- ✅ GLM model family via Z.AI
+- ✅ Kilo Gateway
+- ✅ OpenCode (Zen + Go catalogs)
+- ✅ Vydra (image/video/TTS)
+- ✅ ComfyUI (workflow-driven media gen)
+- ✅ Local Models guide (LM Studio + hybrid configs)
+- ✅ Background Tasks authoritative reference
+- ✅ Cron authoritative reference with Gmail PubSub and webhooks
+- ✅ Webhooks plugin (TaskFlow-binding HTTP routes)
+- ✅ OpenShell config table completed
+
+**Key uncovered areas still remaining** (from llms.txt cross-reference):
+- CLI command pages (~50+ individual command docs at /cli/*)
+- Concept pages: /concepts/agent.md (partially done), /concepts/context.md, /concepts/features.md, /concepts/messages.md, /concepts/oauth.md, /concepts/session.md, /concepts/session-tool.md, /concepts/soul.md, /concepts/system-prompt.md, /concepts/usage-tracking.md
+- Platform pages: /platforms/mac/* (20+ subpages), /platforms/android.md, /platforms/ios.md, /platforms/linux.md
+- Tool pages: /tools/brave-search.md, /tools/exa-search.md, /tools/firecrawl.md, /tools/gemini-search.md, /tools/grok-search.md, /tools/kimi-search.md, /tools/searxng-search.md, /tools/tavily.md, /tools/duckduckgo-search.md, /tools/ollama-search.md
+- Install pages: /install/uninstall.md, /install/updating.md
+- Reference pages: /reference/credits.md, /reference/device-models.md, /reference/rpc.md, /reference/transcript-hygiene.md
+- Misc: /auth-credential-semantics.md, /date-time.md, /debug/node-issue.md, /diagnostics/flags.md, /logging.md, /network.md, /pi.md, /pi-dev.md, /prose.md, /vps.md
+
+---
+
 ## Session 25 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

@@ -126,7 +126,14 @@ All OpenShell config lives under `plugins.entries.openshell.config`:
 | `command` | string | `"openshell"` | Path or name of the openshell CLI |
 | `from` | string | `"openclaw"` | Sandbox source for first-time create |
 | `gateway` | string | — | OpenShell gateway name (`--gateway`) |
-| `timeout` | number | — | Sandbox operation timeout in seconds |
+| `gatewayEndpoint` | string | — | OpenShell gateway endpoint URL (`--gateway-endpoint`) |
+| `policy` | string | — | OpenShell policy ID for sandbox creation |
+| `providers` | string[] | `[]` | Provider names to attach when sandbox is created |
+| `gpu` | boolean | `false` | Request GPU resources |
+| `autoProviders` | boolean | `true` | Pass `--auto-providers` during sandbox create |
+| `remoteWorkspaceDir` | string | `"/sandbox"` | Primary writable workspace inside the sandbox |
+| `remoteAgentWorkspaceDir` | string | `"/agent"` | Agent workspace mount path (read-only access) |
+| `timeoutSeconds` | number | `120` | Timeout for `openshell` CLI operations |
 
 ---
 
@@ -257,9 +264,11 @@ openclaw sandbox delete <id>
 
 ## Current Limitations
 
-- Cleanup failures from browser automation in sandbox sessions are ignored (the cron result still succeeds)
+- **Sandbox browser is not supported** on the OpenShell backend
 - In `remote` mode, host-local file edits are not automatically synced — use `sandbox recreate` manually
-- Workspace hooks (`<workspace>/hooks/`) are not available inside remote sandboxes without explicit sync
+- `sandbox.docker.binds` does not apply to OpenShell
+- Docker-specific runtime knobs under `sandbox.docker.*` apply only to the Docker backend
+- Cleanup failures from browser automation in sandbox sessions are ignored (the cron result still succeeds)
 
 ---
 
