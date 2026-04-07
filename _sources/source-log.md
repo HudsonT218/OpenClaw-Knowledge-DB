@@ -4,6 +4,50 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 11 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/cli | 2026-04-07 | Complete CLI reference: full command tree, global flags, output styling, all commands with flags (setup/onboard/channels/messaging/gateway/models/system/cron/nodes/browser/memory/sandbox/security/secrets/plugins/tui/voicecall), RPC subcommands, usage tracking surface |
+| https://docs.openclaw.ai/nodes | 2026-04-07 | Full nodes guide: pairing, headless node host setup, SSH tunnels, exec via node, canvas controls, camera, screen recording, location, Android SMS/device/notification/calendar/contacts features, system commands, permissions map |
+| https://docs.openclaw.ai/platforms/macos | 2026-04-07 | macOS companion: what it does, local vs remote mode, launchd control, node capabilities, exec approvals, deep links (openclaw://agent), onboarding flow, state dir placement, SSH tunnel plumbing, debug connectivity CLI |
+| https://docs.openclaw.ai/platforms/android | 2026-04-07 | Android app guide: role (companion node, not gateway), connection runbook, mDNS/Tailscale/manual setup, pairing approval, canvas + camera, assistant entrypoints, notification forwarding, build instructions |
+| https://docs.openclaw.ai/concepts/oauth | 2026-04-07 | OAuth guide: token sink concept, storage (auth-profiles.json per agent), Anthropic legacy + Claude CLI migration, OpenAI Codex PKCE flow, refresh/expiry behavior, multiple accounts (separate agents vs multiple profiles), /model @profileId syntax |
+| https://docs.openclaw.ai/concepts/usage-tracking | 2026-04-07 | Usage tracking: surfaces (/status, /usage, CLI, menu bar), per-provider credential requirements and normalization (MiniMax inversion, Gemini stats fallback, Codex accountId, Xiaomi/z.ai), session-level fallback behavior |
+| https://docs.openclaw.ai/concepts/typing-indicators | 2026-04-07 | Typing indicators: legacy defaults, modes (never/instant/thinking/message), typingIntervalSeconds config, per-session override, notes on silent token + reasoning stream requirement |
+| https://docs.openclaw.ai/gateway/secrets | 2026-04-07 | Secrets management: SecretRef contract (env/file/exec), provider config schema, exec provider protocol, 1Password/Vault/sops integration examples, MCP server env vars, sandbox SSH auth material, active-surface filtering, audit/configure/apply workflow, activation triggers, degraded state |
+| https://docs.openclaw.ai/platforms | 2026-04-07 | Platforms overview: OS coverage (macOS/iOS/Android/Windows/Linux), VPS hosting options (Fly.io/Hetzner/GCP/Azure/exe.dev), gateway service install CLI |
+
+---
+
+## Session 11 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Previously undocumented sections: nodes, macOS companion, CLI reference, secrets management, OAuth, usage tracking, typing indicators
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/nodes-guide.md | Full node guide: pairing, headless node host, canvas, camera, screen recording, location, Android features |
+| 01-getting-started/macos-companion.md | macOS menu bar app: local/remote mode, launchd, node capabilities, exec approvals, deep links |
+| 03-optimal-setups/cli-reference.md | Complete CLI reference: all commands with flags, command tree, RPC, browser/nodes/models/cron |
+| 03-optimal-setups/typing-indicators.md | Typing indicator modes and config reference |
+| 04-security/secrets-management.md | SecretRefs: providers (env/file/exec), 1Password/Vault/sops, MCP env vars, audit workflow |
+| 06-models/oauth-guide.md | OAuth token sink, PKCE flows, refresh/expiry, multiple accounts/profiles |
+| 06-models/usage-tracking.md | Provider usage/quota tracking: surfaces, per-provider credential requirements |
+
+**Total files after Session 11**: 104 files
+
+**URLs still returning 404** (pages not yet published):
+- docs.openclaw.ai/tools/web-search (no dedicated page; covered in tools overview)
+- docs.openclaw.ai/concepts/canvas (not published; canvas commands covered in nodes-guide.md)
+- docs.openclaw.ai/concepts/computer-use (not published; listed as "next priority" in VISION.md)
+- docs.openclaw.ai/platforms/companion-apps (not published; macOS/Android covered separately)
+
+---
+
 ## Sources Consulted: 2026-04-06
 
 ### Primary Sources (Official)

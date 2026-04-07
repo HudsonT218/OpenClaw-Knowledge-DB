@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 10 — 3 new docs: TTS guide, thinking levels guide, MCP integration via mcporter)
+**Last Updated**: 2026-04-07 (Session 11 — 7 new docs: nodes guide, macOS companion, CLI reference, secrets management, OAuth guide, usage tracking, typing indicators)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -31,6 +31,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [migration-and-backup.md](01-getting-started/migration-and-backup.md) | Migrating to new machine, backup strategy, multiple profiles | Verified |
 | [channel-configuration.md](01-getting-started/channel-configuration.md) | All 20+ channels with config examples: Telegram, WhatsApp, Discord, Slack, iMessage, Signal, Webhook | Verified + Community |
 | [persona-files.md](01-getting-started/persona-files.md) | SOUL.md, AGENTS.md, USER.md — format, examples, and best practices | Verified + Community |
+| [nodes-guide.md](01-getting-started/nodes-guide.md) | Node hosts (iOS/Android/macOS/headless): pairing, canvas, camera, screen recording, location, Android features, exec routing | Verified |
+| [macos-companion.md](01-getting-started/macos-companion.md) | macOS menu bar app: local/remote mode, launchd, node capabilities, exec approvals, deep links, SSH tunnels | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -66,6 +68,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [tts-guide.md](03-optimal-setups/tts-guide.md) | TTS deep dive: 4 providers (ElevenLabs/OpenAI/Microsoft/MiniMax), auto modes, config, model directives, per-user prefs, channel output formats | Verified |
 | [thinking-levels.md](03-optimal-setups/thinking-levels.md) | Thinking levels: all levels, directives, fast mode, verbose, reasoning visibility, web chat picker, config reference | Verified |
 | [mcp-integration.md](03-optimal-setups/mcp-integration.md) | MCP integration via mcporter bridge: why bridge model, setup, call syntax, OAuth, integration patterns, exec config | Verified |
+| [cli-reference.md](03-optimal-setups/cli-reference.md) | Complete CLI reference: all commands with flags, global options, command tree, RPC calls, browser/node/models/cron/security commands | Verified |
+| [typing-indicators.md](03-optimal-setups/typing-indicators.md) | Typing indicators: modes (never/instant/thinking/message), typingIntervalSeconds config, per-session override | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -82,6 +86,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [exec-tool-and-approvals.md](04-security/exec-tool-and-approvals.md) | Exec tool (host routing, parameters, PATH, apply_patch) + Exec approvals (YOLO mode, allowlist, safe bins, approval flow, chat forwarding) | Verified |
 | [sandbox-tool-policy-elevated.md](04-security/sandbox-tool-policy-elevated.md) | Sandbox vs tool policy vs elevated mental model; tool groups; sandbox jail debug guide | Verified |
 | [multi-agent-sandbox-tools.md](04-security/multi-agent-sandbox-tools.md) | Per-agent sandbox + tool policy config: examples, filtering order (8 layers), recipes, migration guide, troubleshooting | Verified |
+| [secrets-management.md](04-security/secrets-management.md) | SecretRefs: env/file/exec providers, 1Password/Vault/sops integration, MCP env vars, SSH sandbox, audit + configure workflow | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -106,6 +111,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [subagents-guide.md](06-models/subagents-guide.md) | Sub-agents deep dive: spawn, thread-bound sessions (Discord), nesting/orchestrator pattern, concurrency, announce chain | Verified |
 | [provider-authentication.md](06-models/provider-authentication.md) | All auth types: API key, OAuth, subscription tokens; cooldowns; error reference | Verified |
 | [acp-agents.md](06-models/acp-agents.md) | ACP agent harness sessions: running Codex/Claude Code/Gemini CLI through OpenClaw, bound sessions, thread bindings, `/acp` commands | Verified |
+| [oauth-guide.md](06-models/oauth-guide.md) | OAuth token sink, storage (auth-profiles.json), PKCE flow, refresh/expiry, multiple accounts + profiles | Verified |
+| [usage-tracking.md](06-models/usage-tracking.md) | Provider usage/quota tracking: where it shows up, per-provider notes (Anthropic/Codex/MiniMax/GitHub Copilot/Gemini/Xiaomi/z.ai) | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
