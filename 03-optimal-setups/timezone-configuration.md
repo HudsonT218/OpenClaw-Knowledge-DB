@@ -1,9 +1,10 @@
 # Timezone Configuration
 
-**Last Updated**: 2026-04-07 (Session 6 — scraped from official docs)
+**Last Updated**: 2026-04-07 (Session 8 — added date-time reference section)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/concepts/timezone (primary — scraped directly)
+- https://docs.openclaw.ai/date-time (date/time reference)
 
 ## Overview
 
@@ -171,6 +172,54 @@ Per-cron-job timezone overrides are supported. See [cron-and-automation.md](cron
   },
 }
 ```
+
+---
+
+## Date & Time Reference
+
+Full reference for all date/time behavior in OpenClaw.
+
+### Default behavior summary
+
+OpenClaw defaults to **host-local time for transport timestamps** and **user timezone only in the system prompt**. Provider timestamps are preserved so tools keep their native semantics.
+
+### System prompt: Current Date & Time
+
+If the user timezone is known, the system prompt includes a `Current Date & Time` section with the **timezone only** (no clock/time) — this keeps prompt caching stable:
+
+```
+Time zone: America/Chicago
+```
+
+When the agent needs the current time, it should use the `session_status` tool — the status card includes a current timestamp line.
+
+### System event lines
+
+Queued system events inserted into agent context are prefixed with a timestamp using the same timezone as message envelopes (default: host-local):
+
+```
+System: [2026-01-12 12:19:17 PST] Model switched.
+```
+
+### Time format detection (auto)
+
+When `timeFormat: "auto"`, OpenClaw inspects the OS preference (macOS/Windows) and falls back to locale formatting. The detected value is **cached per process** to avoid repeated system calls.
+
+### Tool payloads and connectors
+
+Channel tools return **provider-native timestamps** plus normalized fields:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `timestampMs` | number | Epoch milliseconds (UTC) |
+| `timestampUtc` | string | ISO 8601 UTC string |
+
+Raw provider fields are also preserved:
+- **Slack**: epoch-like strings from the API
+- **Discord**: UTC ISO timestamps
+- **Telegram/WhatsApp**: provider-specific numeric/ISO timestamps
+
+If you need local time from a tool payload, convert downstream using the known timezone.
 
 ---
 

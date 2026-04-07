@@ -45,6 +45,52 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 8 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/tools/lobster | 2026-04-07 | Lobster workflow engine: why/how, in-process runner, pipeline syntax (.lobster YAML files), tool parameters (run/resume), output envelope (ok/needs_approval/cancelled), approval flow with resumeToken, OpenProse integration, safety constraints, community case study |
+| https://docs.openclaw.ai/tools/llm-task | 2026-04-07 | LLM Task plugin: enable config, allowedModels allowlist, all tool params (prompt/input/schema/provider/model/thinking/authProfileId/temperature/maxTokens/timeoutMs), JSON-only output, schema validation, safety notes |
+| https://docs.openclaw.ai/tools/btw | 2026-04-07 | BTW side questions: what it does/doesn't do, context snapshot model, delivery via chat.side_result vs chat event, surface behavior (TUI/external channels/Control UI), when to use/not use |
+| https://docs.openclaw.ai/tools/loop-detection | 2026-04-07 | Loop detection: disabled by default, full config block (historySize/warningThreshold/criticalThreshold/globalCircuitBreakerThreshold), 3 detectors (genericRepeat/knownPollNoProgress/pingPong), per-agent overrides, tuning recommendations |
+| https://docs.openclaw.ai/tools/image-generation | 2026-04-07 | Image generation: 6 providers (OpenAI/Google/fal/MiniMax/ComfyUI/Vydra), full tool params, capability matrix (generate/edit/size/aspectRatio/resolution per provider), model selection order, geometry normalization, image editing with reference images |
+| https://docs.openclaw.ai/tools/video-generation | 2026-04-07 | Video generation: 12 providers, 3 runtime modes (generate/imageToVideo/videoToVideo), async lifecycle (queued/running/succeeded/failed), full tool params, capability matrix, model selection, provider notes |
+| https://docs.openclaw.ai/tools/music-generation | 2026-04-07 | Music generation: Google/MiniMax/ComfyUI providers, async behavior, duplicate prevention, task lifecycle, tool params (lyrics/instrumental/images/durationSeconds/format), model selection, provider notes, choosing right path |
+| https://docs.openclaw.ai/reference/memory-config | 2026-04-07 | Complete memory config: provider selection/auto-detection/API keys, remote endpoint config, Gemini-specific config, Bedrock config + IAM + model list, local embeddings (GGUF), hybrid search config, MMR, temporal decay, extraPaths, multimodal memory, embedding cache, batch indexing, session memory search, sqlite-vec, index storage, QMD backend config (command/scope/citations/limits/update schedule), dreaming config under plugins.entries.memory-core |
+| https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | 2026-04-07 | Three-control mental model (sandbox/tool policy/elevated), quick debug with `openclaw sandbox explain`, bind mounts security, tool policy layers, tool group shorthands (full group: list), elevated scope and gates, common sandbox jail fixes |
+| https://docs.openclaw.ai/date-time | 2026-04-07 | Date-time reference: message envelopes (host-local by default), system prompt current date section (timezone only for cache stability), system event lines, configure userTimezone+timeFormat, time format auto-detection, tool payload normalized fields (timestampMs/timestampUtc) |
+| https://raw.githubusercontent.com/openclaw/openclaw/main/VISION.md | 2026-04-07 | Project vision: current focus (security/safety/stability/first-run UX), next priorities (model providers/channels/computer-use/companion apps), TypeScript rationale, plugin architecture philosophy, MCP via mcporter bridge, what won't be merged (commercial services, manager-of-managers, first-class MCP core) |
+
+---
+
+## Session 8 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai and github.com
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: All remaining "Sources Not Yet Consulted" gaps from the source log
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/lobster-workflows.md | Lobster workflow engine + LLM Task plugin: pipelines, approval/resume flow, .lobster YAML format |
+| 05-memory-optimization/memory-config-reference.md | Complete memory config reference: all knobs for embeddings, hybrid search, QMD, dreaming |
+| 04-security/sandbox-tool-policy-elevated.md | Three-control mental model with tool groups, debug guide, common fixes |
+| 08-creative-use-cases/image-generation-guide.md | Detailed image gen: 6 providers, capability matrix, model selection, image editing |
+| 08-creative-use-cases/video-generation-guide.md | Detailed video gen: 12 providers, 3 runtime modes, async lifecycle, capability matrix |
+| 08-creative-use-cases/music-generation-guide.md | Detailed music gen: Google/MiniMax/ComfyUI, async lifecycle, all parameters |
+
+**Documents updated** (expanded):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/tools-reference.md | Added BTW side questions, loop detection config/reference, tool groups shorthands |
+| 03-optimal-setups/timezone-configuration.md | Added full date-time reference section (system prompt, event lines, timeFormat auto-detection, tool payload normalized fields) |
+
+**Total files after Session 8**: 84 files
+
+---
+
 ## Session 7 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
@@ -158,25 +204,23 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ## Sources Not Yet Consulted (Future Research)
 
+All previously-listed low-priority gaps have now been covered in Sessions 7 and 8. Remaining optional areas:
+
 | URL | Priority | Reason |
 |-----|---------|--------|
-| https://clawhub.ai | Medium | Full skills catalog enumeration — CLI now documented; specific skill listing still needed |
-| https://discord.gg/clawd | Medium | Community Discord — tips, issues, skill ideas |
-| https://github.com/openclaw/openclaw/issues | Medium | Known bugs and community issues |
-| https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision — rate-limited in Session 6 |
+| https://clawhub.ai | Low | Full skill listing enumeration — catalog browsing UI; CLI already documented |
+| https://discord.gg/clawd | Low | Community Discord — tips, issues, skill ideas not in official docs |
+| https://github.com/openclaw/openclaw/issues | Low | Known bugs and community issues |
 | https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
-| https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | Low | Detailed tool policy vs sandbox mental model — referenced from exec-approvals |
 | https://docs.openclaw.ai/concepts/compaction (deep dive) | Low | Full advanced compaction config — reserve tokens, custom context engines |
 | https://docs.openclaw.ai/reference/session-management-compaction | Low | Session store schema, transcripts, send policy, advanced config |
-| https://docs.openclaw.ai/reference/memory-config | Low | Memory configuration reference — dreaming thresholds, full key list |
-| https://docs.openclaw.ai/date-time | Low | Full date/time behavior — beyond timezone basics |
-| https://docs.openclaw.ai/tools/image-generation | Low | Detailed image generation config (providers, params) |
-| https://docs.openclaw.ai/tools/video-generation | Low | Detailed video generation config |
-| https://docs.openclaw.ai/tools/music-generation | Low | Detailed music generation config |
-| https://docs.openclaw.ai/tools/llm-task | Low | LLM task tool (offload sub-tasks to specific models) |
-| https://docs.openclaw.ai/tools/lobster | Low | Lobster built-in tool reference |
-| https://docs.openclaw.ai/tools/btw | Low | BTW tool (contextual side notes) |
-| https://docs.openclaw.ai/tools/loop-detection | Low | Loop detection tool and config |
+| https://docs.openclaw.ai/tools/apply-patch | Low | apply_patch subtool reference (mentioned in exec docs, no dedicated doc yet) |
+| https://docs.openclaw.ai/tools/reactions | Low | Reactions tool reference |
+| https://docs.openclaw.ai/tools/agent-send | Low | agent_send tool reference |
+| https://docs.openclaw.ai/tools/multi-agent-sandbox-tools | Low | Per-agent overrides and tool precedence in multi-agent setups |
+| https://docs.openclaw.ai/prose | Low | OpenProse multi-agent prep system (referenced by Lobster) |
+| https://docs.openclaw.ai/tools/slash-commands | Low | Full slash command reference |
+| https://docs.openclaw.ai/tools/code-execution | Low | Code execution tool reference |
 
 ---
 

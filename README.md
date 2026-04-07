@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 7 — 5 new docs, 3 docs updated with official exec/approvals, dreaming, ACP, media, thinking levels data)
+**Last Updated**: 2026-04-07 (Session 8 — 8 new/updated docs: Lobster, memory config ref, sandbox mental model, image/video/music gen guides, BTW+loop detection in tools-reference, date-time in timezone doc)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -51,9 +51,10 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [heartbeat-configuration.md](03-optimal-setups/heartbeat-configuration.md) | Full heartbeat config (activeHours, isolatedSession, lightContext, tasks: blocks, manual wake, visibility controls) | Verified |
 | [gateway-administration.md](03-optimal-setups/gateway-administration.md) | Complete gateway CLI reference: lifecycle, config, agents, sessions, logs, backup/restore | Verified |
 | [cron-and-automation.md](03-optimal-setups/cron-and-automation.md) | Cron jobs, hooks, standing orders, webhooks, Gmail PubSub — full official reference | Verified |
-| [tools-reference.md](03-optimal-setups/tools-reference.md) | All built-in tools with config examples | Complete |
+| [tools-reference.md](03-optimal-setups/tools-reference.md) | All built-in tools with config examples; BTW side questions, loop detection, tool groups | Verified |
 | [background-tasks-and-taskflow.md](03-optimal-setups/background-tasks-and-taskflow.md) | Background task ledger (what creates tasks, lifecycle, CLI, audit) and Task Flow orchestration | Verified |
-| [timezone-configuration.md](03-optimal-setups/timezone-configuration.md) | Timezone/envelope config: envelopeTimezone, userTimezone, timeFormat, per-cron overrides | Verified |
+| [timezone-configuration.md](03-optimal-setups/timezone-configuration.md) | Timezone/envelope config: envelopeTimezone, userTimezone, timeFormat; full date-time reference | Verified |
+| [lobster-workflows.md](03-optimal-setups/lobster-workflows.md) | Lobster workflow engine: deterministic pipelines, approval gates, resume tokens, LLM Task plugin | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -68,6 +69,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [prompt-injection-defense.md](04-security/prompt-injection-defense.md) | Prompt injection attack vectors and defenses | Verified |
 | [elevated-mode.md](04-security/elevated-mode.md) | Elevated mode: sandbox escape with allowlists, directives, resolution order, what it doesn't control | Verified |
 | [exec-tool-and-approvals.md](04-security/exec-tool-and-approvals.md) | Exec tool (host routing, parameters, PATH, apply_patch) + Exec approvals (YOLO mode, allowlist, safe bins, approval flow, chat forwarding) | Verified |
+| [sandbox-tool-policy-elevated.md](04-security/sandbox-tool-policy-elevated.md) | Sandbox vs tool policy vs elevated mental model; tool groups; sandbox jail debug guide | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -77,6 +79,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [resource-monitoring.md](05-memory-optimization/resource-monitoring.md) | Monitoring resource usage | Complete |
 | [session-history-management.md](05-memory-optimization/session-history-management.md) | Session lifecycle, reset options (daily/idle/manual), dmScope isolation, identityLinks, maintenance mode, cross-agent search | Verified |
 | [dreaming.md](05-memory-optimization/dreaming.md) | Dreaming (experimental): background memory consolidation, 3-phase model (light/deep/REM), ranking signals, Dreams UI, CLI workflow | Verified |
+| [memory-config-reference.md](05-memory-optimization/memory-config-reference.md) | Complete memory config: providers, hybrid search, MMR, temporal decay, Bedrock, local embeddings, QMD, dreaming config | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -111,6 +114,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [community-showcase.md](08-creative-use-cases/community-showcase.md) | Notable community use case examples | Complete |
 | [personal-finance.md](08-creative-use-cases/personal-finance.md) | Finance/business automation — autonomous dispute resolution, etc. | Community-reported |
 | [media-generation.md](08-creative-use-cases/media-generation.md) | Image/video/music generation and TTS: all providers, async flow, ComfyUI local hosting | Verified |
+| [image-generation-guide.md](08-creative-use-cases/image-generation-guide.md) | Image generation deep dive: 6 providers, params, editing, capability matrix, fallback order | Verified |
+| [video-generation-guide.md](08-creative-use-cases/video-generation-guide.md) | Video generation deep dive: 12 providers, 3 runtime modes, async lifecycle, capability matrix | Verified |
+| [music-generation-guide.md](08-creative-use-cases/music-generation-guide.md) | Music generation deep dive: Google/MiniMax/ComfyUI, async lifecycle, lyrics/instrumental controls | Verified |
 
 ### 09 - FAQ
 | File | Description | Status |

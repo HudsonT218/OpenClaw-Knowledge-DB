@@ -1,6 +1,6 @@
 # Built-in Tools Reference
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-07 (Session 8 — added BTW, loop detection, tool groups)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/tools (tools overview + full table)
@@ -297,8 +297,147 @@ openclaw sessions history <session-id>
 
 ---
 
+---
+
+## BTW Side Questions
+
+`/btw` lets you ask a quick side question about the **current session** without adding to conversation history. It is intentionally ephemeral.
+
+```
+/btw what file are we editing?
+/btw what does this error mean?
+/btw summarize the current task in one sentence
+```
+
+**What BTW does:**
+1. Snapshots the current session context
+2. Runs a separate **tool-less** one-shot model call
+3. Answers only the side question
+4. Does **not** write the question or answer to session history
+5. Emits the answer as a `chat.side_result` event (not normal `chat` event)
+
+**What BTW does NOT do:**
+- Create a new durable session
+- Continue the unfinished main task
+- Run tool loops
+- Persist to `chat.history` or survive a reload
+
+**Surface behavior:**
+- **TUI**: Rendered inline, visibly distinct, dismissible with `Enter` or `Esc`, not replayed on reload
+- **External channels** (Telegram, WhatsApp, Discord): Delivered as a clearly labeled one-off reply, not normal session history
+- **Control UI / web**: Gateway protocol is correct (`chat.side_result`), but full browser UX not yet landed
+
+**When to use**: Quick clarification mid-run, factual side answer while a long task is in progress, or any answer you don't want in future session context.
+
+**When NOT to use**: When you want the answer to become part of the session's future working context — ask normally instead.
+
+---
+
+## Tool-Loop Detection
+
+OpenClaw can detect and stop agents stuck in repeated tool-call patterns. The guard is **disabled by default** to avoid blocking legitimate repeated calls.
+
+### Configuration
+
+```json5
+{
+  tools: {
+    loopDetection: {
+      enabled: false,          // false by default — opt in to enable
+      historySize: 30,         // recent tool calls to analyze
+      warningThreshold: 10,    // classify pattern as warning
+      criticalThreshold: 20,   // block repetitive loop patterns
+      globalCircuitBreakerThreshold: 30,  // global no-progress breaker
+      detectors: {
+        genericRepeat: true,        // same tool + same params repeated
+        knownPollNoProgress: true,  // polling with no state change
+        pingPong: true,             // alternating ping-pong patterns
+      },
+    },
+  },
+}
+```
+
+### Per-agent override
+
+```json5
+{
+  agents: {
+    list: [
+      {
+        id: "safe-runner",
+        tools: {
+          loopDetection: {
+            enabled: true,
+            warningThreshold: 8,
+            criticalThreshold: 16,
+          },
+        },
+      },
+    ],
+  },
+}
+```
+
+### Field reference
+
+| Field | Description |
+|-------|-------------|
+| `enabled` | Master switch — `false` means no detection |
+| `historySize` | Number of recent tool calls kept for analysis |
+| `warningThreshold` | Threshold before classifying pattern as warning-only |
+| `criticalThreshold` | Threshold for blocking repetitive loop patterns |
+| `globalCircuitBreakerThreshold` | Global no-progress breaker threshold |
+| `detectors.genericRepeat` | Detects repeated same-tool + same-params |
+| `detectors.knownPollNoProgress` | Detects known polling patterns with no state change |
+| `detectors.pingPong` | Detects alternating ping-pong patterns |
+
+### Tuning tips
+
+- Start with `enabled: true`, defaults unchanged
+- Keep thresholds ordered: `warningThreshold < criticalThreshold < globalCircuitBreakerThreshold`
+- If false positives occur: raise thresholds, disable specific detectors, or reduce `historySize`
+- Per-agent config fully overrides or extends global values
+
+---
+
+## Tool Groups (Shorthands)
+
+Tool policies (global, agent, sandbox) support `group:*` shorthands:
+
+```json5
+{
+  tools: {
+    sandbox: {
+      tools: {
+        allow: ["group:runtime", "group:fs", "group:web"],
+      },
+    },
+  },
+}
+```
+
+| Group | Expands to |
+|-------|-----------|
+| `group:runtime` | `exec`, `process`, `code_execution` |
+| `group:fs` | `read`, `write`, `edit`, `apply_patch` |
+| `group:sessions` | `sessions_list`, `sessions_history`, `sessions_send`, `sessions_spawn`, `sessions_yield`, `subagents`, `session_status` |
+| `group:memory` | `memory_search`, `memory_get` |
+| `group:web` | `web_search`, `x_search`, `web_fetch` |
+| `group:ui` | `browser`, `canvas` |
+| `group:automation` | `cron`, `gateway` |
+| `group:messaging` | `message` |
+| `group:nodes` | `nodes` |
+| `group:agents` | `agents_list` |
+| `group:media` | `image`, `image_generate`, `video_generate`, `tts` |
+| `group:openclaw` | All built-in OpenClaw tools (excludes provider plugins) |
+
+---
+
 ## Related Topics
 - [../07-skills/custom-skill-creation.md](../07-skills/custom-skill-creation.md) — Teaching agents when to use tools
 - [../04-security/sandboxing.md](../04-security/sandboxing.md) — Restricting tool access
+- [../04-security/sandbox-tool-policy-elevated.md](../04-security/sandbox-tool-policy-elevated.md) — Sandbox vs tool policy vs elevated mental model
 - [../04-security/prompt-injection-defense.md](../04-security/prompt-injection-defense.md) — Tool security
 - [../06-models/multi-model-setups.md](../06-models/multi-model-setups.md) — Media-type routing
+- [lobster-workflows.md](lobster-workflows.md) — Lobster workflow engine
