@@ -4,6 +4,53 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 28 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai; llms.txt full index cross-reference
+**Research method**: Cross-referenced llms.txt against all existing KB files to identify uncovered pages; fetched 15+ missing pages
+**Focus areas**: Model failover/auth rotation, prompt caching (new doc), session pruning, /btw tool, loop detection, web_fetch tool, synthetic provider, OpenCode Go, debugging, diagnostics flags, transcript hygiene, session tools reference
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full 568-URL index; cross-referenced all existing KB files to identify 10+ uncovered topics |
+| https://docs.openclaw.ai/concepts/model-failover.md | 2026-04-07 | Two-stage failover (profile rotation → model fallback), exponential backoff, billing disables, candidate chain rules, live model switching coordination |
+| https://docs.openclaw.ai/reference/prompt-caching.md | 2026-04-07 | Confirmed existing 05-memory-optimization/prompt-caching.md is comprehensive; added cache-trace env toggles and OpenAI live test values |
+| https://docs.openclaw.ai/concepts/session-pruning.md | 2026-04-07 | Confirmed existing session-pruning.md is comprehensive; added legacy image cleanup detail |
+| https://docs.openclaw.ai/tools/btw.md | 2026-04-07 | /btw side question mechanics: ephemeral one-shot query, no transcript persistence, delivery by platform (TUI/external channels/web) |
+| https://docs.openclaw.ai/tools/loop-detection.md | 2026-04-07 | Loop detection: 3 detectors (generic/poll/ping-pong), 3 threshold levels (warning/critical/circuit-breaker), historySize, disabled by default |
+| https://docs.openclaw.ai/reference/token-use.md | 2026-04-07 | Confirmed existing token-use.md covers this; added context1m beta detail |
+| https://docs.openclaw.ai/tools/web-fetch.md | 2026-04-07 | web_fetch tool: plain HTTP GET, Readability extraction pipeline, Firecrawl fallback, config params, safety constraints |
+| https://docs.openclaw.ai/providers/synthetic.md | 2026-04-07 | Synthetic provider: Anthropic-compat API, 21 models (Kimi/GLM/Qwen/Llama), zero-cost, 524K context (Llama-4-Maverick) |
+| https://docs.openclaw.ai/providers/opencode-go.md | 2026-04-07 | OpenCode Go: Go catalog with opencode-go/ prefix, 3 models (kimi-k2.5/glm-5/minimax-m2.5), shares OPENCODE_API_KEY |
+| https://docs.openclaw.ai/help/debugging.md | 2026-04-07 | /debug command, gateway watch mode, dev profile isolation, raw stream logging (OPENCLAW_RAW_STREAM), cache trace |
+| https://docs.openclaw.ai/reference/transcript-hygiene.md | 2026-04-07 | In-memory transcript adjustments: universal rules (image sanitization/malformed tool calls/inter-session provenance), provider-specific table |
+| https://docs.openclaw.ai/reference/memory-config.md | 2026-04-07 | Confirmed existing memory-config-reference.md is comprehensive |
+| https://docs.openclaw.ai/diagnostics/flags.md | 2026-04-07 | Diagnostics flags: case-insensitive patterns, config file vs env var, JSONL log output, wildcard matching |
+| https://docs.openclaw.ai/concepts/session-tool.md | 2026-04-07 | Session tools: 7 tools with parameters (sessions_send fire-and-forget/reply-loops, sessions_spawn non-blocking, sessions_yield), visibility scoping, orchestration hierarchy |
+| https://docs.openclaw.ai/tools/music-generation.md | 2026-04-07 | Confirmed existing music-generation-guide.md is comprehensive |
+| https://docs.openclaw.ai/tools/video-generation.md | 2026-04-07 | Confirmed existing video-generation-guide.md is comprehensive |
+| https://docs.openclaw.ai/tools/media-overview.md | 2026-04-07 | Media tools overview: 4 tools (image/video/music/TTS) + auto media understanding, sync vs async architecture |
+| https://docs.openclaw.ai/reference/credits.md | 2026-04-07 | Credits/acknowledgments page — not a credits system, no new KB doc needed |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/model-failover.md | Model failover & auth rotation: two-stage recovery, cooldowns, billing disables, config reference |
+| 03-optimal-setups/btw-side-questions.md | /btw side questions: ephemeral one-shot queries, delivery by platform |
+| 03-optimal-setups/loop-detection.md | Tool loop detection: 3 detectors, 3 threshold levels, per-agent config |
+| 03-optimal-setups/web-fetch-tool.md | web_fetch tool: HTTP GET + Readability, Firecrawl fallback, config, vs browser |
+| 03-optimal-setups/debugging-guide.md | Debugging guide: /debug commands, raw stream logging, dev profile isolation |
+| 03-optimal-setups/diagnostics-flags.md | Diagnostics flags: subsystem debug, pattern matching, env var config |
+| 03-optimal-setups/transcript-hygiene.md | Transcript hygiene: in-memory adjustments, provider-specific rules |
+| 06-models/provider-synthetic.md | Synthetic provider: 21 models, Anthropic-compat, zero-cost |
+| 06-models/provider-opencode-go.md | OpenCode Go: Go catalog, 3 models, shared OPENCODE_API_KEY |
+| 06-models/session-tools-reference.md | Session tools: 7 tools, parameters, visibility scoping, orchestration hierarchy |
+
+**Total files after Session 28**: 293 files
+
+---
+
 ## Session 27 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai

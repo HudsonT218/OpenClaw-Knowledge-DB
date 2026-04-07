@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 27 — 4 new docs: context-guide, oauth-authentication, tool-tavily, tool-firecrawl; updated persona-files with Molty Prompt + quality standards)
+**Last Updated**: 2026-04-07 (Session 28 — 10 new docs: model-failover, btw-side-questions, loop-detection, web-fetch-tool, debugging-guide, diagnostics-flags, transcript-hygiene, provider-synthetic, provider-opencode-go, session-tools-reference)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -182,6 +182,13 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [gateway-typebox-protocol.md](03-optimal-setups/gateway-typebox-protocol.md) | TypeBox protocol schema: frame types, schema source locations, core methods/events, versioning, generation pipeline | Verified |
 | [background-tasks-reference.md](03-optimal-setups/background-tasks-reference.md) | Background Tasks: activity ledger, task lifecycle (queued→running→terminal), push notifications, /tasks chat board, 7-day retention | Verified |
 | [cron-scheduled-tasks.md](03-optimal-setups/cron-scheduled-tasks.md) | Cron scheduled tasks: schedule types (at/every/cron), execution styles (main/isolated/custom), delivery, Gmail PubSub, webhooks | Verified |
+| [model-failover.md](03-optimal-setups/model-failover.md) | Model failover & auth rotation: two-stage recovery (profile rotation → model fallback), cooldown schedule, billing disables, config reference | Verified |
+| [btw-side-questions.md](03-optimal-setups/btw-side-questions.md) | /btw side questions: ephemeral one-shot queries that bypass transcript, delivery by platform (TUI/Telegram/web) | Verified |
+| [loop-detection.md](03-optimal-setups/loop-detection.md) | Tool loop detection: 3 detectors (generic/poll/ping-pong), 3 threshold levels (warning/critical/circuit-breaker), per-agent config | Verified |
+| [web-fetch-tool.md](03-optimal-setups/web-fetch-tool.md) | web_fetch tool: plain HTTP GET + Readability extraction, Firecrawl fallback, config reference, vs browser tool comparison | Verified |
+| [debugging-guide.md](03-optimal-setups/debugging-guide.md) | Debugging guide: /debug commands, raw stream logging (OPENCLAW_RAW_STREAM), dev profile isolation, diagnostic flags | Verified |
+| [diagnostics-flags.md](03-optimal-setups/diagnostics-flags.md) | Diagnostics flags: subsystem-level debug logging, pattern matching (telegram.*), env var config, JSONL log output | Verified |
+| [transcript-hygiene.md](03-optimal-setups/transcript-hygiene.md) | Transcript hygiene: in-memory adjustments (image sanitization, malformed tool calls, inter-session provenance, provider-specific rules) | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -285,6 +292,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-vydra.md](06-models/provider-vydra.md) | Vydra: image (grok-imagine), video (veo3 t2v + kling i2v), TTS (ElevenLabs), must use www.vydra.ai base URL | Verified |
 | [provider-comfy.md](06-models/provider-comfy.md) | ComfyUI: workflow-driven image/video/music gen, local+cloud modes, per-capability workflow JSON sections | Verified |
 | [provider-local-models.md](06-models/provider-local-models.md) | Local models guide: LM Studio recommended setup, hybrid hosted+local config, proxy-style limitations | Verified |
+| [provider-synthetic.md](06-models/provider-synthetic.md) | Synthetic provider: Anthropic-compat API, 21 models (Kimi/GLM/Qwen/Llama/DeepSeek), zero-cost, 524K+ context options | Verified |
+| [provider-opencode-go.md](06-models/provider-opencode-go.md) | OpenCode Go: Go catalog (opencode-go/ prefix), kimi-k2.5/glm-5/minimax-m2.5, shares OPENCODE_API_KEY with Zen catalog | Verified |
+| [session-tools-reference.md](06-models/session-tools-reference.md) | Session tools reference: 7 tools (sessions_list/history/send/spawn/yield/subagents/session_status), visibility scoping, orchestration hierarchy | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
