@@ -4,6 +4,44 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 43 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched full llms.txt (384 URLs); systematically compared docs against existing KB; identified 3 accuracy errors via direct comparison with official pages
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — confirmed KB comprehensive; identified accuracy issues in loop-detection, provider-synthetic, and provider-xai |
+| https://docs.openclaw.ai/tools/loop-detection.md | 2026-04-07 | Confirmed config path is `tools.loopDetection` (not `agents.defaults.loopDetection`); per-agent override is `agents.list[].tools.loopDetection` (not `agents.list[].loopDetection`) |
+| https://docs.openclaw.ai/providers/synthetic.md | 2026-04-07 | New model catalog (21 models with exact `hf:...` IDs); new config format uses `env` + `models.providers.synthetic`; correct onboard command is `--auth-choice synthetic-api-key` (not `synthetic`) |
+| https://docs.openclaw.ai/providers/xai.md | 2026-04-07 | Updated Grok model catalog (grok-4-0709, grok-4-1-fast, grok-4.20-beta-* variants); fast-mode exact rewrites documented; legacy alias table; video generation config; xAI Responses API now primary transport |
+
+**Documents updated** (accuracy corrections):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/loop-detection.md | **Critical fix**: config path corrected from `agents.defaults.loopDetection` to `tools.loopDetection`; per-agent override corrected from `agents.list[].loopDetection` to `agents.list[].tools.loopDetection` |
+| 06-models/provider-synthetic.md | Onboard command fixed (`synthetic-api-key` not `synthetic`); config format updated to `env` + `models.providers.synthetic`; model catalog updated with exact `hf:...` IDs (21 models including new Qwen3-Coder, GLM-5, Kimi-K2.5, gpt-oss-120b) |
+| 06-models/provider-xai.md | Model catalog expanded (grok-3-fast/mini/mini-fast, grok-4-0709, grok-4-1-fast, grok-4.20-beta-* variants); fast-mode rewrite table added; legacy alias table added; video generation section updated with config; xAI Responses API noted; stale `grok-4.20-multi-agent-experimental-beta-0304` note removed |
+
+**Previously updated** (Sessions 42, in this git status batch):
+- 03-optimal-setups/model-failover.md — rewritten from official source with full runtime flow details
+- 03-optimal-setups/standing-orders-guide.md — rewritten from official source with examples and best practices
+- 07-skills/plugin-bundles.md — rewritten from official source with full bundle format detection and MCP config
+
+**Total files after Session 43**: ~387 files (0 new, 3 accuracy-corrected)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ loop-detection.md config path corrected (`tools.loopDetection`)
+- ✅ provider-synthetic.md updated with correct onboard command, config format, and 21-model catalog
+- ✅ provider-xai.md updated with full grok model catalog and fast-mode mappings
+
+---
+
 ## Session 41 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)

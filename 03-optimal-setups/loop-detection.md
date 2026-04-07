@@ -1,6 +1,6 @@
 # Tool-Loop Detection
 
-**Last Updated**: 2026-04-07 (Session 28)
+**Last Updated**: 2026-04-07 (Session 43 — config path corrected)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/tools/loop-detection.md
@@ -43,21 +43,21 @@ Three escalating severity levels (defaults):
 
 Loop detection is **disabled by default** to avoid blocking legitimate repeated calls (e.g., polling for async task completion).
 
+Global defaults (note: config lives under `tools.loopDetection`, not `agents.defaults`):
+
 ```json5
 {
-  agents: {
-    defaults: {
-      loopDetection: {
-        enabled: true,
-        historySize: 30,
-        warningThreshold: 10,
-        criticalThreshold: 20,
-        globalCircuitBreakerThreshold: 30,
-        detectors: {
-          genericRepeat: true,
-          knownPollNoProgress: true,
-          pingPong: true
-        }
+  tools: {
+    loopDetection: {
+      enabled: false,
+      historySize: 30,
+      warningThreshold: 10,
+      criticalThreshold: 20,
+      globalCircuitBreakerThreshold: 30,
+      detectors: {
+        genericRepeat: true,
+        knownPollNoProgress: true,
+        pingPong: true
       }
     }
   }
@@ -66,15 +66,20 @@ Loop detection is **disabled by default** to avoid blocking legitimate repeated 
 
 ### Per-Agent Override
 
+Per-agent config lives under `agents.list[].tools.loopDetection`:
+
 ```json5
 {
   agents: {
     list: [
       {
-        id: "monitor",
-        loopDetection: {
-          enabled: true,
-          criticalThreshold: 50   // polling agent legitimately polls more
+        id: "safe-runner",
+        tools: {
+          loopDetection: {
+            enabled: true,
+            warningThreshold: 8,
+            criticalThreshold: 16
+          }
         }
       }
     ]

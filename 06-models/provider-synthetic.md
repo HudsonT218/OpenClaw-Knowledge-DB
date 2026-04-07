@@ -1,6 +1,6 @@
 # Synthetic Provider
 
-**Last Updated**: 2026-04-07 (Session 28)
+**Last Updated**: 2026-04-07 (Session 43 — config format corrected, model catalog updated)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/synthetic.md
@@ -9,7 +9,7 @@
 
 ## Overview
 
-Synthetic is a provider that exposes Anthropic-compatible API endpoints with zero-cost model access. OpenClaw registers it as the `synthetic` provider and uses the Anthropic Messages API format for communication.
+Synthetic exposes Anthropic-compatible endpoints with zero-cost model access. OpenClaw registers it as the `synthetic` provider using the Anthropic Messages API format.
 
 Default model: `synthetic/hf:MiniMaxAI/MiniMax-M2.5`
 
@@ -18,11 +18,14 @@ Default model: `synthetic/hf:MiniMaxAI/MiniMax-M2.5`
 ## Setup
 
 ```bash
-export SYNTHETIC_API_KEY="your-key"
-openclaw onboard --auth-choice synthetic
+# Set the API key
+export SYNTHETIC_API_KEY="sk-..."
+
+# Run onboarding
+openclaw onboard --auth-choice synthetic-api-key
 ```
 
-**Base URL**: `https://api.synthetic.new/anthropic` (OpenClaw automatically appends `/v1`)
+**Base URL**: `https://api.synthetic.new/anthropic` (OpenClaw appends `/v1` automatically — do not include `/v1` in the base URL)
 **API Type**: Anthropic-messages compatible
 **Pricing**: All models configured with zero cost (input, output, cache operations)
 
@@ -30,73 +33,89 @@ openclaw onboard --auth-choice synthetic
 
 ## Configuration
 
+The recommended config uses `env` + `models.providers.synthetic`:
+
 ```json5
 {
-  auth: {
-    profiles: [
-      {
-        provider: "synthetic",
-        type: "api_key",
-        key: "${SYNTHETIC_API_KEY}"
-      }
-    ]
-  },
+  env: { SYNTHETIC_API_KEY: "sk-..." },
   agents: {
     defaults: {
-      model: {
-        primary: "synthetic/hf:MiniMaxAI/MiniMax-M2.5"
-      }
-    }
-  }
+      model: { primary: "synthetic/hf:MiniMaxAI/MiniMax-M2.5" },
+      models: { "synthetic/hf:MiniMaxAI/MiniMax-M2.5": { alias: "MiniMax M2.5" } },
+    },
+  },
+  models: {
+    mode: "merge",
+    providers: {
+      synthetic: {
+        baseUrl: "https://api.synthetic.new/anthropic",
+        apiKey: "${SYNTHETIC_API_KEY}",
+        api: "anthropic-messages",
+        models: [
+          {
+            id: "hf:MiniMaxAI/MiniMax-M2.5",
+            name: "MiniMax M2.5",
+            reasoning: false,
+            input: ["text"],
+            cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+            contextWindow: 192000,
+            maxTokens: 65536,
+          },
+        ],
+      },
+    },
+  },
 }
 ```
 
+Model refs use the format `synthetic/<modelId>` (e.g., `synthetic/hf:MiniMaxAI/MiniMax-M2.5`).
+
 ---
 
-## Model Catalog (21 Models)
+## Model Catalog
 
-### Reasoning-Enabled
+All models use cost `0` (input, output, cache). Full `hf:...` model IDs shown below.
 
-| Model | Context | Notes |
-|-------|---------|-------|
-| `synthetic/kimi-k2-thinking` | 256K | Kimi K2 with reasoning |
-| `synthetic/glm-5` | 256K | GLM-5 with reasoning + multimodal |
-| `synthetic/qwen3-235b-a22b-thinking` | 256K | Qwen3 235B with reasoning |
+| Model ID | Context Window | Max Tokens | Reasoning | Input |
+|----------|---------------|------------|-----------|-------|
+| `hf:MiniMaxAI/MiniMax-M2.5` | 192,000 | 65,536 | No | text |
+| `hf:moonshotai/Kimi-K2-Thinking` | 256,000 | 8,192 | Yes | text |
+| `hf:moonshotai/Kimi-K2-Instruct-0905` | 256,000 | 8,192 | No | text |
+| `hf:moonshotai/Kimi-K2.5` | 256,000 | 8,192 | Yes | text + image |
+| `hf:zai-org/GLM-4.5` | 128,000 | 128,000 | No | text |
+| `hf:zai-org/GLM-4.6` | 198,000 | 128,000 | No | text |
+| `hf:zai-org/GLM-4.7` | 198,000 | 128,000 | No | text |
+| `hf:zai-org/GLM-5` | 256,000 | 128,000 | Yes | text + image |
+| `hf:deepseek-ai/DeepSeek-V3` | 128,000 | 8,192 | No | text |
+| `hf:deepseek-ai/DeepSeek-V3-0324` | 128,000 | 8,192 | No | text |
+| `hf:deepseek-ai/DeepSeek-V3.1` | 128,000 | 8,192 | No | text |
+| `hf:deepseek-ai/DeepSeek-V3.1-Terminus` | 128,000 | 8,192 | No | text |
+| `hf:deepseek-ai/DeepSeek-V3.2` | 159,000 | 8,192 | No | text |
+| `hf:deepseek-ai/DeepSeek-R1-0528` | 128,000 | 8,192 | No | text |
+| `hf:meta-llama/Llama-3.3-70B-Instruct` | 128,000 | 8,192 | No | text |
+| `hf:meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8` | 524,000 | 8,192 | No | text |
+| `hf:openai/gpt-oss-120b` | 128,000 | 8,192 | No | text |
+| `hf:Qwen/Qwen3-235B-A22B-Instruct-2507` | 256,000 | 8,192 | No | text |
+| `hf:Qwen/Qwen3-235B-A22B-Thinking-2507` | 256,000 | 8,192 | Yes | text |
+| `hf:Qwen/Qwen3-Coder-480B-A35B-Instruct` | 256,000 | 8,192 | No | text |
+| `hf:Qwen/Qwen3-VL-235B-A22B-Instruct` | 250,000 | 8,192 | No | text + image |
 
-### Multimodal (Text + Image)
+### Notable Models by Category
 
-| Model | Context | Notes |
-|-------|---------|-------|
-| `synthetic/kimi-k2.5` | 256K | Multimodal |
-| `synthetic/qwen3-vl-235b-a22b-instruct` | 256K | Vision + language |
-| `synthetic/glm-5` | 256K | Vision + language |
+**Reasoning-capable**: Kimi-K2-Thinking, Kimi-K2.5, GLM-5, DeepSeek-R1-0528, Qwen3-235B-A22B-Thinking-2507
 
-### Largest Context Windows
+**Multimodal (text + image)**: Kimi-K2.5, GLM-5, Qwen3-VL-235B-A22B-Instruct
 
-| Model | Context | Provider |
-|-------|---------|----------|
-| `synthetic/hf:meta-llama/Llama-4-Maverick` | 524K | Meta |
-| `synthetic/kimi-k2.5` | 256K | Moonshot |
-| `synthetic/qwen3-235b-a22b` | 256K | Alibaba |
-| `synthetic/glm-5` | 256K | Z.AI |
-
-### Other Notable Models
-
-| Model | Context | Provider |
-|-------|---------|----------|
-| `synthetic/hf:deepseek-ai/DeepSeek-R1-0528` | 128K | DeepSeek |
-| `synthetic/hf:meta-llama/Llama-4-Scout` | 128K | Meta |
-| `synthetic/hf:Qwen/Qwen3-30B-A3B` | 128K | Alibaba |
-| `synthetic/hf:MiniMaxAI/MiniMax-M2.5` | 128K | MiniMax (default) |
+**Largest context windows**: Llama-4-Maverick (524K), Kimi-K2.5/GLM-5/Qwen3 models (256K)
 
 ---
 
 ## Notes
 
-- When using model allowlists (`agents.defaults.model.allowlist`), you must explicitly include each `synthetic/...` model intended for use
-- Synthetic uses Anthropic-compatible API format, so provider rules from model-providers docs apply
-- All models are billed at zero cost — useful for development and testing
-- Context windows are large across all models, making Synthetic suitable for long-context tasks
+- If you enable a model allowlist (`agents.defaults.models`), add every `synthetic/...` model you plan to use
+- Synthetic uses Anthropic-compatible API format — [Model providers](../concepts/model-providers.md) rules apply
+- All models are billed at zero cost — useful for development, testing, and budget-conscious deployments
+- The large context windows across the catalog make Synthetic well-suited for long-context tasks
 
 ---
 

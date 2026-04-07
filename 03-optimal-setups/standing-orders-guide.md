@@ -1,6 +1,6 @@
 # Standing Orders Guide
 
-**Last Updated**: 2026-04-07 (Session 25)
+**Last Updated**: 2026-04-07 (Session 42)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/automation/standing-orders.md (2026-04-07)
@@ -9,9 +9,66 @@
 
 ## Overview
 
-Standing orders provide permanent operating authority for defined agent programs. Rather than issuing the same instructions repeatedly, you define a framework — scope, triggers, and escalation rules — and the agent executes autonomously within those boundaries.
+Standing orders grant your agent **permanent operating authority** for defined programs. Instead of giving individual task instructions each time, you define programs with clear scope, triggers, and escalation rules — and the agent executes autonomously within those boundaries.
 
-**The key difference:** Standing orders define *what* an agent may do. Cron jobs define *when* execution occurs. They work together.
+**The difference:** Instead of telling your assistant "send the weekly report" every Friday, you grant standing authority: "You own the weekly report. Compile it every Friday, send it, and only escalate if something looks wrong."
+
+---
+
+## Why Standing Orders?
+
+**Without standing orders:**
+- You must prompt the agent for every task
+- The agent sits idle between requests
+- Routine work gets forgotten or delayed
+- You become the bottleneck
+
+**With standing orders:**
+- The agent executes autonomously within defined boundaries
+- Routine work happens on schedule without prompting
+- You only get involved for exceptions and approvals
+- The agent fills idle time productively
+
+---
+
+## How They Work
+
+Standing orders are defined in your agent workspace files. The recommended approach is to include them directly in `AGENTS.md` (which is auto-injected every session) so the agent always has them in context. For larger configurations, you can place them in a dedicated file like `standing-orders.md` and reference it from `AGENTS.md`.
+
+Each program specifies:
+1. **Scope** — what the agent is authorized to do
+2. **Triggers** — when to execute (schedule, event, or condition)
+3. **Approval gates** — what requires human sign-off before acting
+4. **Escalation rules** — when to stop and ask for help
+
+> **Tip:** Put standing orders in `AGENTS.md` to guarantee they're loaded every session. The workspace bootstrap automatically injects `AGENTS.md`, `SOUL.md`, `TOOLS.md`, `IDENTITY.md`, `USER.md`, `HEARTBEAT.md`, `BOOTSTRAP.md`, and `MEMORY.md` — but not arbitrary files in subdirectories.
+
+---
+
+## Anatomy of a Standing Order
+
+```markdown
+## Program: Weekly Status Report
+
+**Authority:** Compile data, generate report, deliver to stakeholders
+**Trigger:** Every Friday at 4 PM (enforced via cron job)
+**Approval gate:** None for standard reports. Flag anomalies for human review.
+**Escalation:** If data source is unavailable or metrics look unusual (>2σ from norm)
+
+### Execution Steps
+
+1. Pull metrics from configured sources
+2. Compare to prior week and targets
+3. Generate report in Reports/weekly/YYYY-MM-DD.md
+4. Deliver summary via configured channel
+5. Log completion to Agent/Logs/
+
+### What NOT to Do
+
+- Do not send reports to external parties
+- Do not modify source data
+- Do not skip delivery if metrics look bad — report accurately
+```
 
 ---
 
@@ -26,112 +83,184 @@ Standing orders provide permanent operating authority for defined agent programs
 
 ---
 
-## Structure of a Standing Order
+## Standing Orders + Cron Jobs
 
-Standing orders live in `AGENTS.md` to ensure automatic injection every session:
+Standing orders define **what** the agent is authorized to do. Cron jobs define **when** it happens. They work together:
 
-```markdown
-## Morning Briefing Program
-
-**Scope**: Read calendar, email summary, weather
-**Trigger**: When prompted at morning heartbeat or asked
-**Authority**: Read-only access to calendar + email digest tool
-**Approval gates**: None needed for read-only
-**Escalation**: If unusual calendar conflicts or urgent email, notify user directly
-
-Execute-Verify-Report:
-1. Get calendar events for today
-2. Get email summary (last 12 hours)
-3. Get weather for user's location
-4. Report: "Morning briefing: [summary]"
+```
+Standing Order: "You own the daily inbox triage"
+    ↓
+Cron Job (8 AM daily): "Execute inbox triage per standing orders"
+    ↓
+Agent: Reads standing orders → executes steps → reports results
 ```
 
-### Required Elements
+The cron job prompt should reference the standing order rather than duplicating it:
 
-Every standing order should specify:
+```bash
+openclaw cron add \
+  --name daily-inbox-triage \
+  --cron "0 8 * * 1-5" \
+  --tz America/New_York \
+  --timeout-seconds 300 \
+  --announce \
+  --channel bluebubbles \
+  --to "+1XXXXXXXXXX" \
+  --message "Execute daily inbox triage per standing orders. Check mail for new alerts. Parse, categorize, and persist each item. Report summary to owner. Escalate unknowns."
+```
 
-1. **Scope** — What resources and tools are authorized
-2. **Trigger** — When execution occurs (cron, heartbeat, user request)
-3. **Approval gates** — What requires human confirmation before acting
-4. **Escalation criteria** — When to interrupt the user vs. proceed silently
+---
+
+## Examples
+
+### Example 1: Content & Social Media (Weekly Cycle)
+
+```markdown
+## Program: Content & Social Media
+
+**Authority:** Draft content, schedule posts, compile engagement reports
+**Approval gate:** All posts require owner review for first 30 days, then standing approval
+**Trigger:** Weekly cycle (Monday review → mid-week drafts → Friday brief)
+
+### Weekly Cycle
+
+- **Monday:** Review platform metrics and audience engagement
+- **Tuesday–Thursday:** Draft social posts, create blog content
+- **Friday:** Compile weekly marketing brief → deliver to owner
+
+### Content Rules
+
+- Voice must match the brand (see SOUL.md or brand voice guide)
+- Never identify as AI in public-facing content
+- Include metrics when available
+- Focus on value to audience, not self-promotion
+```
+
+### Example 2: Finance Operations (Event-Triggered)
+
+```markdown
+## Program: Financial Processing
+
+**Authority:** Process transaction data, generate reports, send summaries
+**Approval gate:** None for analysis. Recommendations require owner approval.
+**Trigger:** New data file detected OR scheduled monthly cycle
+
+### When New Data Arrives
+
+1. Detect new file in designated input directory
+2. Parse and categorize all transactions
+3. Compare against budget targets
+4. Flag: unusual items, threshold breaches, new recurring charges
+5. Generate report in designated output directory
+6. Deliver summary to owner via configured channel
+
+### Escalation Rules
+
+- Single item > $500: immediate alert
+- Category > budget by 20%: flag in report
+- Unrecognizable transaction: ask owner for categorization
+- Failed processing after 2 retries: report failure, do not guess
+```
+
+### Example 3: Monitoring & Alerts (Continuous)
+
+```markdown
+## Program: System Monitoring
+
+**Authority:** Check system health, restart services, send alerts
+**Approval gate:** Restart services automatically. Escalate if restart fails twice.
+**Trigger:** Every heartbeat cycle
+
+### Checks
+
+- Service health endpoints responding
+- Disk space above threshold
+- Pending tasks not stale (>24 hours)
+- Delivery channels operational
+
+### Response Matrix
+
+| Condition        | Action                   | Escalate?                |
+|------------------|--------------------------|--------------------------|
+| Service down     | Restart automatically    | Only if restart fails 2x |
+| Disk space < 10% | Alert owner              | Yes                      |
+| Stale task > 24h | Remind owner             | No                       |
+| Channel offline  | Log and retry next cycle | If offline > 2 hours     |
+```
 
 ---
 
 ## The Execute-Verify-Report Pattern
 
-This pattern prevents the most common standing order failure: the agent saying "I'll do that" without actually doing it.
+Standing orders work best when combined with strict execution discipline. Every task in a standing order should follow this loop:
 
-```
-1. Execute  — Complete the actual work
-2. Verify   — Confirm results (file exists, message sent, data matches)
-3. Report   — Document what was accomplished and verified
+1. **Execute** — Do the actual work (don't just acknowledge the instruction)
+2. **Verify** — Confirm the result is correct (file exists, message delivered, data parsed)
+3. **Report** — Tell the owner what was done and what was verified
+
+```markdown
+### Execution Rules
+
+- Every task follows Execute-Verify-Report. No exceptions.
+- "I'll do that" is not execution. Do it, then report.
+- "Done" without verification is not acceptable. Prove it.
+- If execution fails: retry once with adjusted approach.
+- If still fails: report failure with diagnosis. Never silently fail.
+- Never retry indefinitely — 3 attempts max, then escalate.
 ```
 
-> **"'I'll do that' is not execution. Do it, then report."**
+This pattern prevents the most common agent failure mode: acknowledging a task without completing it.
 
 ---
 
-## Example Standing Orders
+## Multi-Program Architecture
 
-### Inbox Monitor
-
-```markdown
-## Inbox Monitor
-
-**Scope**: Read email, create reminders
-**Trigger**: Morning and evening heartbeat
-**Authority**: Read email (no send), create reminder tasks
-**Not authorized**: Sending any email, deleting messages
-**Escalation**: Urgent items needing response → notify user immediately
-
-Execution: 
-1. Fetch unread emails (last 8 hours)
-2. Categorize: urgent/action-needed/FYI
-3. Create tasks for action items
-4. Report counts, flag urgent items
-```
-
-### Log Monitor
+For agents managing multiple concerns, organize standing orders as separate programs with clear boundaries:
 
 ```markdown
-## Application Log Monitor
+# Standing Orders
 
-**Scope**: Read log files at /var/log/myapp/
-**Trigger**: Every heartbeat
-**Authority**: Read logs, write summary to workspace/log-summary.md
-**Not authorized**: Restart services, modify config
-**Escalation**: ERROR or CRITICAL patterns → notify user immediately
+## Program 1: [Domain A] (Weekly)
 
-Execution:
-1. Tail last 100 log lines
-2. Count errors/warnings since last check
-3. Update log-summary.md
-4. If errors > 5: escalate with details
+...
+
+## Program 2: [Domain B] (Monthly + On-Demand)
+
+...
+
+## Program 3: [Domain C] (As-Needed)
+
+...
+
+## Escalation Rules (All Programs)
+
+- [Common escalation criteria]
+- [Approval gates that apply across programs]
 ```
 
----
-
-## Integration with Cron
-
-Standing orders define scope; cron jobs enforce timing:
-
-```bash
-# Add a cron job to trigger the morning briefing
-openclaw cron add \
-  --name "morning-briefing" \
-  --schedule "0 8 * * 1-5" \
-  --prompt "Run morning briefing per standing orders"
-```
+Each program should have:
+- Its own **trigger cadence** (weekly, monthly, event-driven, continuous)
+- Its own **approval gates** (some programs need more oversight than others)
+- Clear **boundaries** (the agent should know where one program ends and another begins)
 
 ---
 
 ## Best Practices
 
-1. **Start narrow** — Grant minimal authority; expand as trust is established
-2. **Include "What NOT to do"** — Explicit prohibitions prevent edge-case overreach
-3. **Combine with cron** — Standing orders + cron = reliable autonomous programs
-4. **Review logs weekly** — Use `openclaw tasks audit` to verify execution
-5. **Treat as living documents** — Iterate on AGENTS.md as you learn what works
+### Do
+- Start with narrow authority and expand as trust builds
+- Define explicit approval gates for high-risk actions
+- Include "What NOT to do" sections — boundaries matter as much as permissions
+- Combine with cron jobs for reliable time-based execution
+- Review agent logs weekly to verify standing orders are being followed
+- Update standing orders as your needs evolve — they're living documents
+
+### Avoid
+- Granting broad authority on day one ("do whatever you think is best")
+- Skipping escalation rules — every program needs a "when to stop and ask" clause
+- Assuming the agent will remember verbal instructions — put everything in the file
+- Mixing concerns in a single program — separate programs for separate domains
+- Forgetting to enforce with cron jobs — standing orders without triggers become suggestions
 
 ---
 

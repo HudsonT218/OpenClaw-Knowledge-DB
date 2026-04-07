@@ -1,6 +1,6 @@
 # Model Failover & Auth Rotation
 
-**Last Updated**: 2026-04-07 (Session 28)
+**Last Updated**: 2026-04-07 (Session 42)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/concepts/model-failover.md
@@ -45,6 +45,12 @@ Default round-robin uses OAuth before API keys, then `usageStats.lastUsed` (olde
 ### Session Stickiness
 
 Profiles pin per-session for cache optimization until session reset, compaction, or profile cooldown. Manual selection via `/model …@<profileId>` creates a user override (locked until new session). Auto-pinned profiles are preferences — OpenClaw rotates on rate limits but respects user pins.
+
+### Why OAuth Can "Look Lost"
+
+If you have both an OAuth profile and an API key profile for the same provider, round-robin can switch between them across messages unless pinned. To force a single profile:
+- Pin with `auth.order[provider] = ["provider:profileId"]`, or
+- Use a per-session override via `/model …` with a profile override
 
 ---
 
@@ -162,11 +168,36 @@ Temporary usage-window limits (weekly/daily resets, org spend limits) are classi
 
 ---
 
-## Live Model Switching
+## Cooldown Skip vs Probe Behavior
+
+When every auth profile for a provider is already in cooldown, OpenClaw makes a per-candidate decision (not an automatic skip):
+
+- **Persistent auth failures**: skip the whole provider immediately
+- **Billing disables**: usually skip, but the primary candidate may be probed near cooldown expiry (with per-provider throttle) to allow recovery without restart
+- **Transient failures** (rate-limit, overloaded, unknown): same-provider fallback siblings can be attempted despite cooldown when the failure looks transient and the rate limit is model-scoped
+- Transient cooldown probes are limited to **one per provider per fallback run** to avoid stalling cross-provider fallback
+
+---
+
+## Session Overrides and Live Model Switching
 
 User-driven changes (`/model`, `session_status(model=...)`, `sessions.patch`) mark a pending live switch. System-driven changes (fallback, heartbeat, compaction) do not mark live switches.
 
 Before fallback retry, persisted override fields prevent race conditions. Failure rollback targets only override fields matching the failed candidate.
+
+---
+
+## Observability and Failure Summaries
+
+`runWithModelFallback()` records per-attempt details including:
+- Provider/model attempted
+- Reason: `rate_limit`, `overloaded`, `billing`, `auth`, `model_not_found`, etc.
+- Optional status/code
+- Human-readable error summary
+
+When every candidate fails, OpenClaw throws `FallbackSummaryError`. The outer reply runner uses this to build messages like "all models are temporarily rate-limited" and includes the soonest cooldown expiry when known.
+
+The cooldown summary is model-aware: unrelated model-scoped rate limits are ignored for the attempted provider/model chain.
 
 ---
 
