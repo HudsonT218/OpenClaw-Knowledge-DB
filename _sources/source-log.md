@@ -45,6 +45,50 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 9 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/tools/slash-commands | 2026-04-07 | Full slash command reference: commands vs directives, inline shortcuts, all commands (text+native), /model, /debug, /config, /mcp, /plugins, skill commands, surface notes (Discord/Telegram/Slack), usage display, native command session scoping |
+| https://docs.openclaw.ai/tools/agent-send | 2026-04-07 | openclaw agent CLI: all flags (--to/--agent/--session-id/--local/--deliver/--channel/--reply-to/--thinking/--verbose/--json), gateway vs local routing, session selection, output formats |
+| https://docs.openclaw.ai/tools/apply-patch | 2026-04-07 | apply_patch subtool: patch format (Add/Update/Delete/Move/End of File operations), workspaceOnly config, allowModels gating, available by default for OpenAI/Codex models |
+| https://docs.openclaw.ai/tools/reactions | 2026-04-07 | Reactions tool: message tool react action, per-channel behavior (Discord/Slack/Google Chat/Telegram/WhatsApp/Zalo/Feishu/Signal), reactionLevel config per channel |
+| https://docs.openclaw.ai/prose | 2026-04-07 | OpenProse plugin: markdown-first workflow format, /prose slash command set, .prose file syntax (agents/parallel/session blocks), file locations (.prose/), state modes (filesystem/in-context/sqlite/postgres), OpenClaw runtime mapping, security/approval notes |
+| https://docs.openclaw.ai/tools/code-execution | 2026-04-07 | code_execution tool: xAI remote Python sandbox, xAI API key config, codeExecution config block (model/maxTurns/timeoutSeconds), use cases (calculations/tabulation/stats), limits (ephemeral, no local files) |
+| https://docs.openclaw.ai/tools/multi-agent-sandbox-tools | 2026-04-07 | Per-agent sandbox + tool config: 4 config examples (personal+family/work+personal/coding+messaging/per-agent modes), config precedence (sandbox + 8-layer tool filtering), tool restriction recipes (read-only/safe-exec/comms-only), non-main pitfall, migration from single agent, testing + troubleshooting |
+| https://docs.openclaw.ai/tools/pdf | 2026-04-07 | PDF tool: availability chain (pdfModel→imageModel→session model), native mode (Anthropic/Google, no pages param), extraction fallback (text→PNG images, pdfjs-dist + @napi-rs/canvas), input params (pdf/pdfs/prompt/pages/model/maxBytesMb), sandbox restrictions, error codes |
+| https://docs.openclaw.ai/tools/diffs | 2026-04-07 | Diffs plugin: before/after or patch input, view/file/both modes, full input reference (all fields + validation limits), plugin defaults config, artifact lifecycle (TTL/storage), viewer URL behavior, security model (loopback-only, CSP, SSRF), browser requirement for file mode, troubleshooting |
+| https://docs.openclaw.ai/tools/browser | 2026-04-07 | Browser tool deep dive: openclaw vs user profiles, plugin control, missing-command fix (plugins.allow), full config block, Brave/Chromium support, local vs remote control (node proxy/Browserless/Browserbase/direct WebSocket CDP), security model (loopback-only, shared-secret auth), SSRF policy, existing-session via Chrome DevTools MCP, Playwright requirement |
+
+---
+
+## Session 9 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: All remaining "Sources Not Yet Consulted" gaps — all low-priority items now covered
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/slash-commands-reference.md | Full slash command reference: all commands, directives, model selection, debug/config/mcp/plugins management |
+| 03-optimal-setups/agent-send-cli.md | `openclaw agent` CLI: scripted agent turns, session targeting, channel delivery |
+| 03-optimal-setups/pdf-tool.md | PDF tool: native mode, extraction fallback, config, error behavior |
+| 03-optimal-setups/diffs-plugin.md | Diffs plugin: view/file/both modes, artifact lifecycle, security model |
+| 03-optimal-setups/apply-patch-tool.md | apply_patch tool: structured patch format with all operations |
+| 03-optimal-setups/reactions-tool.md | Reactions tool: per-channel behavior matrix, reactionLevel config |
+| 03-optimal-setups/code-execution-tool.md | code_execution tool: xAI remote Python sandbox, config, use cases |
+| 03-optimal-setups/browser-tool.md | Browser tool: managed Chromium profile, remote CDP providers, security |
+| 04-security/multi-agent-sandbox-tools.md | Per-agent sandbox + tool policy config with examples and precedence rules |
+| 07-skills/openprose.md | OpenProse plugin: .prose workflow format, /prose command, state modes |
+
+**Total files after Session 9**: 94 files
+
+**Sources Not Yet Consulted**: All previously-listed low-priority gaps are now covered. No outstanding research items remain from the source log.
+
+---
+
 ## Session 8 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
@@ -204,23 +248,16 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ## Sources Not Yet Consulted (Future Research)
 
-All previously-listed low-priority gaps have now been covered in Sessions 7 and 8. Remaining optional areas:
+All previously-listed low-priority gaps have now been covered through Session 9. Remaining optional areas (community/secondary sources only):
 
 | URL | Priority | Reason |
 |-----|---------|--------|
-| https://clawhub.ai | Low | Full skill listing enumeration — catalog browsing UI; CLI already documented |
-| https://discord.gg/clawd | Low | Community Discord — tips, issues, skill ideas not in official docs |
-| https://github.com/openclaw/openclaw/issues | Low | Known bugs and community issues |
-| https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
-| https://docs.openclaw.ai/concepts/compaction (deep dive) | Low | Full advanced compaction config — reserve tokens, custom context engines |
-| https://docs.openclaw.ai/reference/session-management-compaction | Low | Session store schema, transcripts, send policy, advanced config |
-| https://docs.openclaw.ai/tools/apply-patch | Low | apply_patch subtool reference (mentioned in exec docs, no dedicated doc yet) |
-| https://docs.openclaw.ai/tools/reactions | Low | Reactions tool reference |
-| https://docs.openclaw.ai/tools/agent-send | Low | agent_send tool reference |
-| https://docs.openclaw.ai/tools/multi-agent-sandbox-tools | Low | Per-agent overrides and tool precedence in multi-agent setups |
-| https://docs.openclaw.ai/prose | Low | OpenProse multi-agent prep system (referenced by Lobster) |
-| https://docs.openclaw.ai/tools/slash-commands | Low | Full slash command reference |
-| https://docs.openclaw.ai/tools/code-execution | Low | Code execution tool reference |
+| https://clawhub.ai | Very Low | Full skill listing enumeration — catalog browsing UI; CLI already documented |
+| https://discord.gg/clawd | Very Low | Community Discord — tips, issues, skill ideas not in official docs |
+| https://github.com/openclaw/openclaw/issues | Very Low | Known bugs and community issues |
+| https://deepwiki.com/openclaw/openclaw | Very Low | DeepWiki AI-generated docs |
+| https://docs.openclaw.ai/concepts/compaction (deep dive) | Very Low | Full advanced compaction config — reserve tokens, custom context engines |
+| https://docs.openclaw.ai/reference/session-management-compaction | Very Low | Session store schema, transcripts, send policy, advanced config |
 
 ---
 

@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 8 — 8 new/updated docs: Lobster, memory config ref, sandbox mental model, image/video/music gen guides, BTW+loop detection in tools-reference, date-time in timezone doc)
+**Last Updated**: 2026-04-07 (Session 9 — 10 new docs: slash commands reference, agent-send CLI, PDF tool, diffs plugin, apply_patch tool, reactions tool, code execution tool, browser tool, multi-agent sandbox/tools config, OpenProse)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -55,6 +55,14 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [background-tasks-and-taskflow.md](03-optimal-setups/background-tasks-and-taskflow.md) | Background task ledger (what creates tasks, lifecycle, CLI, audit) and Task Flow orchestration | Verified |
 | [timezone-configuration.md](03-optimal-setups/timezone-configuration.md) | Timezone/envelope config: envelopeTimezone, userTimezone, timeFormat; full date-time reference | Verified |
 | [lobster-workflows.md](03-optimal-setups/lobster-workflows.md) | Lobster workflow engine: deterministic pipelines, approval gates, resume tokens, LLM Task plugin | Verified |
+| [slash-commands-reference.md](03-optimal-setups/slash-commands-reference.md) | Full slash command reference: all commands, directives, config, model selection, /debug, /config, /mcp, /plugins | Verified |
+| [agent-send-cli.md](03-optimal-setups/agent-send-cli.md) | `openclaw agent` CLI: scripted agent turns, session targeting, channel delivery, all flags | Verified |
+| [pdf-tool.md](03-optimal-setups/pdf-tool.md) | PDF tool: native mode (Anthropic/Google), extraction fallback, input params, config, error behavior | Verified |
+| [diffs-plugin.md](03-optimal-setups/diffs-plugin.md) | Diffs plugin: view/file/both modes, input reference, artifact lifecycle, security model, config | Verified |
+| [apply-patch-tool.md](03-optimal-setups/apply-patch-tool.md) | apply_patch tool: structured patch format, operations (add/update/delete/move), config, workspace policy | Verified |
+| [reactions-tool.md](03-optimal-setups/reactions-tool.md) | Reactions tool: react/remove emoji reactions, per-channel behavior matrix, reactionLevel config | Verified |
+| [code-execution-tool.md](03-optimal-setups/code-execution-tool.md) | code_execution tool: xAI remote Python sandbox, setup, use cases, limits | Verified |
+| [browser-tool.md](03-optimal-setups/browser-tool.md) | Browser tool: OpenClaw-managed Chromium profile, remote CDP providers, profiles, security, config | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -70,6 +78,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [elevated-mode.md](04-security/elevated-mode.md) | Elevated mode: sandbox escape with allowlists, directives, resolution order, what it doesn't control | Verified |
 | [exec-tool-and-approvals.md](04-security/exec-tool-and-approvals.md) | Exec tool (host routing, parameters, PATH, apply_patch) + Exec approvals (YOLO mode, allowlist, safe bins, approval flow, chat forwarding) | Verified |
 | [sandbox-tool-policy-elevated.md](04-security/sandbox-tool-policy-elevated.md) | Sandbox vs tool policy vs elevated mental model; tool groups; sandbox jail debug guide | Verified |
+| [multi-agent-sandbox-tools.md](04-security/multi-agent-sandbox-tools.md) | Per-agent sandbox + tool policy config: examples, filtering order (8 layers), recipes, migration guide, troubleshooting | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -103,6 +112,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [custom-skill-creation.md](07-skills/custom-skill-creation.md) | How to write custom SKILL.md files | Complete |
 | [skill-troubleshooting.md](07-skills/skill-troubleshooting.md) | Debugging skill loading and behavior | Complete |
 | [clawhub-catalog.md](07-skills/clawhub-catalog.md) | ClawHub catalog, skill anatomy, SKILL.md format, per-agent scoping, publishing workflow; Control UI search (v2026.4.5) | Verified + Community |
+| [openprose.md](07-skills/openprose.md) | OpenProse plugin: markdown-first workflow format, /prose command, .prose file syntax, state modes, security | Verified |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |
