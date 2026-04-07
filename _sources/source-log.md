@@ -4,6 +4,75 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 14 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full documentation sitemap re-fetched: ~250 pages; identified 18 high-value uncovered sections |
+| https://docs.openclaw.ai/gateway/openai-http-api.md | 2026-04-07 | OpenAI-compatible HTTP API: endpoints, auth matrix, agent-first model contract, session behavior, Open WebUI setup, streaming |
+| https://docs.openclaw.ai/gateway/openresponses-http-api.md | 2026-04-07 | OpenResponses API: item-based input (message/function_call_output/input_image/input_file), client tools, file/image limits, SSE streaming |
+| https://docs.openclaw.ai/gateway/tools-invoke-http-api.md | 2026-04-07 | Tools Invoke API: always-enabled /tools/invoke, default HTTP deny list, policy routing, custom deny/allow |
+| https://docs.openclaw.ai/concepts/agent-loop.md | 2026-04-07 | Agent loop: full lifecycle (accept/validate/run/bridge/wait), queueing, hook points (all plugin hooks), reply shaping, compaction/retries, timeouts |
+| https://docs.openclaw.ai/concepts/messages.md | 2026-04-07 | Messages: inbound dedupe, debouncing config, queue modes, body structure, history context for non-DM chats, sessions/devices, reply config |
+| https://docs.openclaw.ai/security/THREAT-MODEL-ATLAS.md | 2026-04-07 | MITRE ATLAS threat model v1.0: scope, 5 security claims (gateway exposure, node exec pipeline, pairing store, ingress gating, routing isolation) + v1++ concurrency models |
+| https://docs.openclaw.ai/security/formal-verification.md | 2026-04-07 | Formal verification: TLA+/TLC models repo (vignesh07/openclaw-formal-models), all make targets, caveats, roadmap |
+| https://docs.openclaw.ai/nodes/audio.md | 2026-04-07 | Audio transcription: auto-detection order (active model → local CLIs → Gemini CLI → provider fallback), config examples, group mention preflight, limits, proxy support |
+| https://docs.openclaw.ai/nodes/talk.md | 2026-04-07 | Talk mode: continuous voice loop, macOS overlay, voice directives, config reference, platform notes |
+| https://docs.openclaw.ai/nodes/voicewake.md | 2026-04-07 | Voice wake: global gateway-owned list, storage path, RPC methods (voicewake.get/set), broadcast events, per-platform behavior |
+| https://docs.openclaw.ai/concepts/streaming.md | 2026-04-07 | Streaming and chunking: block streaming controls, chunking algorithm, coalescing, human delay, preview streaming modes per channel |
+| https://docs.openclaw.ai/concepts/presence.md | 2026-04-07 | Presence: fields, producers (gateway self/WS connect/beacons/node connect), merge+dedupe rules (instanceId), TTL (5min/200 max), consumers |
+| https://docs.openclaw.ai/gateway/trusted-proxy-auth.md | 2026-04-07 | Trusted proxy auth: when to use, config reference, 4 proxy setup examples, Control UI pairing behavior, HSTS, operator scopes, full security checklist + troubleshooting |
+| https://docs.openclaw.ai/reference/prompt-caching.md | 2026-04-07 | Prompt caching: cacheRetention knob, per-provider behavior (Anthropic/OpenAI/Vertex/Bedrock/Gemini), system-prompt cache boundary, diagnostics + live regression tests |
+| https://docs.openclaw.ai/reference/token-use.md | 2026-04-07 | Token use and costs: system prompt composition, what counts in context window, /status//usage commands, cost estimation, 1M context beta config |
+| https://docs.openclaw.ai/reference/transcript-hygiene.md | 2026-04-07 | Transcript hygiene: provider matrix (OpenAI/Google/Anthropic/Mistral), global rules (image sanitization, malformed tool calls, inter-session provenance), 2026.1.22 cleanup history |
+| https://docs.openclaw.ai/channels/broadcast-groups.md | 2026-04-07 | Broadcast groups: experimental WhatsApp multi-agent feature, session isolation, routing precedence, strategies, best practices |
+| https://docs.openclaw.ai/channels/channel-routing.md | 2026-04-07 | Channel routing: key terms, session key shapes, routing rules (8 priority levels), broadcast groups, WebChat, reply context |
+| https://docs.openclaw.ai/concepts/agent-workspace.md | 2026-04-07 | Agent workspace: default location, file map (all standard files), what NOT to store, git backup guide, moving to new machine, extra workspace warning |
+| https://docs.openclaw.ai/concepts/delegate-architecture.md | 2026-04-07 | Delegate architecture: capability tiers (T1/T2/T3), prerequisites/hardening, Microsoft 365 + Google Workspace delegation setup, scaling pattern |
+
+---
+
+## Session 14 Activity Log: 2026-04-07
+
+**Tools used**: Direct curl to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: Gateway HTTP APIs (developer surface), security/threat model, voice/audio, fundamental concepts (agent loop, messages, streaming), workspace, channel routing, prompt caching/token use
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/openai-http-api.md | OpenAI-compatible HTTP API: endpoints, auth, model contract, Open WebUI setup |
+| 03-optimal-setups/openresponses-api.md | OpenResponses API: item-based input, client tools, file/image limits, streaming |
+| 03-optimal-setups/tools-invoke-api.md | Tools Invoke API: /tools/invoke, default deny list, policy routing |
+| 03-optimal-setups/trusted-proxy-auth.md | Trusted proxy auth: proxy setup examples, security checklist, troubleshooting |
+| 03-optimal-setups/agent-loop.md | Agent loop: full lifecycle, hook points, reply shaping, timeouts |
+| 03-optimal-setups/messages-guide.md | Messages: debouncing, queue modes, body structure, history context |
+| 03-optimal-setups/streaming-guide.md | Streaming and chunking: block streaming, coalescing, preview streaming |
+| 04-security/threat-model-atlas.md | MITRE ATLAS threat model: scope, 5+ verified security claims |
+| 04-security/formal-verification.md | Formal verification: TLA+/TLC models, full make target inventory |
+| 01-getting-started/audio-voice-notes.md | Audio transcription: auto-detection, config examples, group mention preflight |
+| 01-getting-started/talk-mode.md | Talk mode: continuous voice conversation, voice directives, config |
+| 01-getting-started/voice-wake.md | Voice wake: global trigger list, RPC protocol, per-platform behavior |
+| 01-getting-started/agent-workspace.md | Agent workspace: file map, git backup, multi-agent workspaces |
+| 01-getting-started/channel-routing.md | Channel routing: session key shapes, 8-level routing rules, bindings config |
+| 01-getting-started/broadcast-groups.md | Broadcast groups: multi-agent WhatsApp, session isolation, strategies |
+| 05-memory-optimization/prompt-caching.md | Prompt caching: cacheRetention, per-provider behavior, diagnostics |
+| 05-memory-optimization/token-use.md | Token use and costs: system prompt, viewing usage, cost estimation |
+| 06-models/delegate-architecture.md | Delegate architecture: capability tiers, Microsoft 365/Google Workspace setup |
+
+**Total files after Session 14**: 134 files
+
+**Key uncovered areas still remaining** (from llms.txt):
+- Channel-specific docs: IRC, LINE, Matrix, Mattermost, Teams, Nextcloud, Nostr, QQ, Tlon, Twitch, Zalo (individual channel pages)
+- Plugin SDK docs: architecture, building-plugins, bundles, manifest, sdk-overview, entry-points, provider-plugins
+- Install guides: Raspberry Pi, Kubernetes, DigitalOcean, Oracle Cloud, Railway, Render, Northflank
+- Concepts: context-engine, session-pruning, retry, command-queue, markdown-formatting
+- Reference: transcript-hygiene, api-usage-costs, rpc-adapters, device-models
+- Gateway: bridge-protocol, cli-backends, configuration-reference, configuration-examples, health, gateway-lock, network-model
+
+---
+
 ## Session 13 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

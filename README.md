@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 13 — 8 new docs: Canvas, Control UI, Web Search, Background Exec/Process, Tailscale, Multiple Gateways, Remote Access, System Prompt)
+**Last Updated**: 2026-04-07 (Session 14 — 18 new docs: Gateway HTTP APIs, MITRE ATLAS threat model, formal verification, voice/audio docs, agent workspace, channel routing, broadcast groups, prompt caching, token use, delegate architecture, trusted proxy auth, agent loop, messages, streaming)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -38,6 +38,12 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [linux-setup.md](01-getting-started/linux-setup.md) | Linux gateway: VPS quick path, systemd user unit, service install options, Node vs Bun note | Verified |
 | [canvas-guide.md](01-getting-started/canvas-guide.md) | Canvas panel (macOS app): WKWebView workspace, agent API, A2UI v0.8, deep links, security notes | Verified |
 | [control-ui-guide.md](01-getting-started/control-ui-guide.md) | Control UI browser dashboard: quick access, device pairing, chat/channels/sessions/cron/config, Tailnet access, WebChat | Verified |
+| [agent-workspace.md](01-getting-started/agent-workspace.md) | Agent workspace: default location, file map (AGENTS.md/SOUL.md/USER.md/etc.), git backup, multi-agent workspaces | Verified |
+| [channel-routing.md](01-getting-started/channel-routing.md) | Channel routing rules: session key shapes, routing priority (8 levels), bindings config, DM route pinning | Verified |
+| [broadcast-groups.md](01-getting-started/broadcast-groups.md) | Broadcast groups: run multiple agents per WhatsApp peer, parallel/sequential strategy, session isolation | Verified |
+| [audio-voice-notes.md](01-getting-started/audio-voice-notes.md) | Audio transcription: auto-detection order, provider config (OpenAI/Deepgram/Mistral/CLI), group mention preflight | Verified |
+| [talk-mode.md](01-getting-started/talk-mode.md) | Talk mode: continuous voice conversation loop, interrupt-on-speech, voice directives, macOS/iOS/Android | Verified |
+| [voice-wake.md](01-getting-started/voice-wake.md) | Voice wake words: global gateway-owned trigger list, RPC protocol, per-platform behavior | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -82,6 +88,13 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [multiple-gateways.md](03-optimal-setups/multiple-gateways.md) | Multiple gateways on same host: isolation requirements, profiles (--profile), rescue-bot guide, port mapping, CDP notes | Verified |
 | [remote-access.md](03-optimal-setups/remote-access.md) | Remote access via SSH/tailnet: SSH tunnel, CLI remote defaults, credential precedence, macOS LaunchAgent for persistent tunnel | Verified |
 | [system-prompt-guide.md](03-optimal-setups/system-prompt-guide.md) | System prompt structure: all sections, bootstrap file injection, skills injection, prompt modes (full/minimal/none), time handling, provider contributions | Verified |
+| [openai-http-api.md](03-optimal-setups/openai-http-api.md) | OpenAI-compatible HTTP API: /v1/chat/completions, /v1/models, /v1/embeddings; agent-first model contract, Open WebUI setup | Verified |
+| [openresponses-api.md](03-optimal-setups/openresponses-api.md) | OpenResponses API: /v1/responses endpoint, item-based input (messages/images/files/tools), SSE streaming, file/image limits | Verified |
+| [tools-invoke-api.md](03-optimal-setups/tools-invoke-api.md) | Tools Invoke API: /tools/invoke direct tool execution, default HTTP deny list, policy routing, custom deny/allow | Verified |
+| [trusted-proxy-auth.md](03-optimal-setups/trusted-proxy-auth.md) | Trusted proxy auth: Pomerium/nginx/Traefik/Caddy setup, security checklist, loopback rules, HSTS, troubleshooting | Verified |
+| [agent-loop.md](03-optimal-setups/agent-loop.md) | Agent loop internals: loop phases, queueing/concurrency, hook points (plugin hooks), streaming, reply shaping, timeouts | Verified |
+| [messages-guide.md](03-optimal-setups/messages-guide.md) | Messages: inbound dedupe, debouncing, queue modes, body structure, history context, reply threading config | Verified |
+| [streaming-guide.md](03-optimal-setups/streaming-guide.md) | Streaming and chunking: block streaming, chunking algorithm, coalescing, human delay, preview streaming (Telegram/Discord/Slack) | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -99,6 +112,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [sandbox-tool-policy-elevated.md](04-security/sandbox-tool-policy-elevated.md) | Sandbox vs tool policy vs elevated mental model; tool groups; sandbox jail debug guide | Verified |
 | [multi-agent-sandbox-tools.md](04-security/multi-agent-sandbox-tools.md) | Per-agent sandbox + tool policy config: examples, filtering order (8 layers), recipes, migration guide, troubleshooting | Verified |
 | [secrets-management.md](04-security/secrets-management.md) | SecretRefs: env/file/exec providers, 1Password/Vault/sops integration, MCP env vars, SSH sandbox, audit + configure workflow | Verified |
+| [threat-model-atlas.md](04-security/threat-model-atlas.md) | MITRE ATLAS threat model v1.0: scope, formal model targets (gateway exposure, exec pipeline, pairing, ingress gating, routing isolation) | Verified |
+| [formal-verification.md](04-security/formal-verification.md) | Formal verification: TLA+/TLC models in vignesh07/openclaw-formal-models; full model inventory with green/red targets | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -109,6 +124,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [session-history-management.md](05-memory-optimization/session-history-management.md) | Session lifecycle, reset options (daily/idle/manual), dmScope isolation, identityLinks, maintenance mode, cross-agent search | Verified |
 | [dreaming.md](05-memory-optimization/dreaming.md) | Dreaming (experimental): background memory consolidation, 3-phase model (light/deep/REM), ranking signals, Dreams UI, CLI workflow | Verified |
 | [memory-config-reference.md](05-memory-optimization/memory-config-reference.md) | Complete memory config: providers, hybrid search, MMR, temporal decay, Bedrock, local embeddings, QMD, dreaming config | Verified |
+| [prompt-caching.md](05-memory-optimization/prompt-caching.md) | Prompt caching deep dive: cacheRetention config, per-provider behavior (Anthropic/OpenAI/Gemini/Bedrock), system-prompt cache boundary, diagnostics | Verified |
+| [token-use.md](05-memory-optimization/token-use.md) | Token use and costs: system prompt composition, context window contents, viewing usage (/status//usage), cost estimation, reduction tips | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -125,6 +142,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [acp-agents.md](06-models/acp-agents.md) | ACP agent harness sessions: running Codex/Claude Code/Gemini CLI through OpenClaw, bound sessions, thread bindings, `/acp` commands | Verified |
 | [oauth-guide.md](06-models/oauth-guide.md) | OAuth token sink, storage (auth-profiles.json), PKCE flow, refresh/expiry, multiple accounts + profiles | Verified |
 | [usage-tracking.md](06-models/usage-tracking.md) | Provider usage/quota tracking: where it shows up, per-provider notes (Anthropic/Codex/MiniMax/GitHub Copilot/Gemini/Xiaomi/z.ai) | Verified |
+| [delegate-architecture.md](06-models/delegate-architecture.md) | Delegate architecture: capability tiers (read-only/send-on-behalf/proactive), hardening prerequisites, Microsoft 365 + Google Workspace setup | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
