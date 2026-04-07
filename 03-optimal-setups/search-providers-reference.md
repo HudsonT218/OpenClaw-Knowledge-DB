@@ -1,6 +1,6 @@
 # Web Search Providers: Detailed Reference
 
-**Last Updated**: 2026-04-07 (Session 29 — new doc: per-provider config reference for all 8 web_search providers)
+**Last Updated**: 2026-04-07 (Session 30 — added Perplexity provider)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/tools/brave-search.md
@@ -8,6 +8,7 @@
 - https://docs.openclaw.ai/tools/duckduckgo-search.md
 - https://docs.openclaw.ai/tools/gemini-search.md
 - https://docs.openclaw.ai/tools/grok-search.md
+- https://docs.openclaw.ai/tools/perplexity-search.md
 - https://docs.openclaw.ai/tools/kimi-search.md
 - https://docs.openclaw.ai/tools/searxng-search.md
 - https://docs.openclaw.ai/tools/ollama-search.md
@@ -417,6 +418,65 @@ ollama signin
 - Reachable Ollama instance from OpenClaw
 - User authenticated via `ollama signin`
 - Setup warning issued if host is unreachable or unauthenticated
+
+---
+
+## Perplexity
+
+OpenClaw integrates Perplexity as a `web_search` provider with two operational modes: the native Perplexity Search API and a legacy OpenRouter/Sonar compatibility mode.
+
+### API Key Setup
+
+1. Create a Perplexity account at perplexity.ai
+2. Generate an API key from the dashboard
+3. Store as `PERPLEXITY_API_KEY` in `~/.openclaw/.env` or via `openclaw configure --section web`
+
+### Configuration
+
+```json5
+{
+  plugins: {
+    entries: {
+      perplexity: {
+        enabled: true,
+        config: {
+          webSearch: {
+            apiKey: "pplx-...",
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Operational Modes
+
+**Native Search API** (default with `pplx-...` key): Returns structured result sets with defined parameters.
+
+**OpenRouter/Sonar Compatibility**: Activates when using OpenRouter credentials or an explicit `baseUrl`/`model` override. Produces "one synthesized answer with citations, not structured result rows."
+
+### Tool Parameters (Native API)
+
+| Parameter | Description |
+|-----------|-------------|
+| `query` | Search query string |
+| `country` | Country code filter (e.g., `"us"`, `"gb"`) |
+| `language` | Language filter |
+| `freshness` | Date range filter (e.g., `"past_week"`) |
+| `domains` | Domain allowlist (max 20 entries) |
+| `exclude_domains` | Domain denylist |
+| `max_tokens` | Token budget for response |
+
+### Key Constraints
+
+- Domain filter maximum: **20 entries**
+- Cannot combine `domains` (allowlist) and `exclude_domains` (denylist) simultaneously
+- Results are cached for 15 minutes by default
+
+### Auto-Detection Order
+
+Perplexity participates in the standard API-backed provider priority (after Brave, MiniMax, Gemini, Grok, Kimi, but before Firecrawl, Exa, Tavily). Configure `tools.web.search.provider: "perplexity"` to use it explicitly.
 
 ---
 

@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 29 — 7 new docs: search-providers-reference, install-uninstall, logging-guide, auth-credential-semantics, llm-task-tool, install-vps, platforms-linux)
+**Last Updated**: 2026-04-07 (Session 30 — 9 new docs: install-nix, channel-pairing, channel-group-messages, channel-troubleshooting, install-docker-vm-runtime, macos-permissions, skills-config-reference, session-management-compaction; updated search-providers-reference + environment-variables)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -97,6 +97,12 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [install-uninstall.md](01-getting-started/install-uninstall.md) | Uninstall guide: `openclaw uninstall` CLI, manual steps (launchd/systemd/Task Scheduler), remote deployment cleanup | Verified |
 | [install-vps.md](01-getting-started/install-vps.md) | VPS deployment guide: provider comparison, quick setup, security defaults, ARM optimization, systemd, team isolation | Verified |
 | [platforms-linux.md](01-getting-started/platforms-linux.md) | Linux platform guide: service management, Control UI access via SSH/TUI/Tailscale, feature matrix vs macOS | Verified |
+| [install-nix.md](01-getting-started/install-nix.md) | Nix/Home Manager installation: nix-openclaw module, declarative setup, launchd service, rollback, Nix mode | Verified |
+| [channel-pairing.md](01-getting-started/channel-pairing.md) | Channel pairing: DM approval (pairing codes, 1hr expiry), node device pairing, CLI commands, storage paths | Verified |
+| [channel-group-messages.md](01-getting-started/channel-group-messages.md) | Group messages: activation modes (mention/always), session isolation, context formatting, mention patterns | Verified |
+| [channel-troubleshooting.md](01-getting-started/channel-troubleshooting.md) | Channel troubleshooting: diagnostic sequence, platform-specific fixes (WhatsApp/Telegram/Discord/Slack/Signal/Matrix/QQ) | Verified |
+| [install-docker-vm-runtime.md](01-getting-started/install-docker-vm-runtime.md) | Docker VM runtime: building custom images with external binaries, persistence architecture, ARM notes, update workflow | Verified |
+| [macos-permissions.md](01-getting-started/macos-permissions.md) | macOS permissions: stable identity requirements, permission types, troubleshooting missing dialogs, TCC reset, file access | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -195,6 +201,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [search-providers-reference.md](03-optimal-setups/search-providers-reference.md) | Web search providers deep-dive: all 8 providers (Brave/DuckDuckGo/Exa/Gemini/Grok/Kimi/SearXNG/Ollama) with full config and params | Verified |
 | [logging-guide.md](03-optimal-setups/logging-guide.md) | Logging configuration: file paths, levels, console styles (pretty/compact/json), JSONL format, sensitive data redaction | Verified |
 | [llm-task-tool.md](03-optimal-setups/llm-task-tool.md) | LLM Task tool: JSON-only LLM calls with schema validation, allowedModels, Lobster workflow integration, security model | Verified |
+| [skills-config-reference.md](03-optimal-setups/skills-config-reference.md) | Skills config: load.extraDirs/watch, install.nodeManager, per-agent allow lists, per-skill env/apiKey, sandboxed skills | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -238,6 +245,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [memory-honcho.md](05-memory-optimization/memory-honcho.md) | Honcho AI-native memory: cross-session, user modeling, 5 tools, plugin install, self-hosted option, migration | Verified |
 | [memory-qmd-engine.md](05-memory-optimization/memory-qmd-engine.md) | QMD local-first sidecar: reranking+query expansion, extra path/session indexing, search scope, GGUF auto-download | Verified |
 | [memory-search.md](05-memory-optimization/memory-search.md) | Memory search: hybrid vector+BM25, 7 providers, temporal decay (30d half-life), MMR diversity, multimodal memory | Verified |
+| [session-management-compaction.md](05-memory-optimization/session-management-compaction.md) | Session architecture deep dive: two-layer persistence (sessions.json + transcripts), session keys/IDs, auto-compaction, NO_REPLY sentinel | Verified |
 
 ### 06 - Models
 | File | Description | Status |

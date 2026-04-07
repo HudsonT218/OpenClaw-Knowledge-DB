@@ -4,6 +4,83 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 30 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai
+**Research method**: Cross-referenced full llms.txt URL list against existing KB files; fetched 18 missing pages across 2 parallel batches
+**Focus areas**: CLI tools (perplexity/elevated/exec-approvals/slash-commands/thinking/web/skills-config/plugin), gateway secrets/sandbox, reference templates (AGENTS/SOUL/BOOTSTRAP), session compaction deep-dive, channel pairing/groups/troubleshooting, install (Nix/docker-vm-runtime), macOS permissions, environment variables deep-dive
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/tools/perplexity-search.md | 2026-04-07 | Perplexity: native (pplx-) vs OpenRouter/Sonar compat modes, country/language/date/domain params, 20-domain max, 15min cache |
+| https://docs.openclaw.ai/tools/elevated.md | 2026-04-07 | Elevated mode: /elevated on/ask/full/off directives, verification/level/execution steps, what it doesn't override |
+| https://docs.openclaw.ai/tools/exec-approvals.md | 2026-04-07 | Exec approvals: 3 policy controls (security level/ask mode/fallback), file binding for scripts, safe bins, strict inline eval, chat channel forwarding |
+| https://docs.openclaw.ai/tools/slash-commands.md | 2026-04-07 | Slash commands: commands vs directives, all categories (session/config/modifiers), authorization, /fast OpenAI priority tier |
+| https://docs.openclaw.ai/tools/thinking.md | 2026-04-07 | Thinking levels: off/minimal/low/medium/high/xhigh/adaptive; resolution hierarchy; fast mode; verbose; reasoning display; provider variations (Z.AI/Moonshot/MiniMax) |
+| https://docs.openclaw.ai/tools/web.md | 2026-04-07 | Web tools overview: 12 providers, auto-detection precedence, x_search, web_fetch, 15min cache, vs browser tool |
+| https://docs.openclaw.ai/tools/skills-config.md | 2026-04-07 | Skills config: load.extraDirs/watch, install.preferBrew/nodeManager, allowBundled, per-agent allow (replaces not merges), per-skill enabled/env/apiKey, sandboxed env |
+| https://docs.openclaw.ai/tools/plugin.md | 2026-04-07 | Plugin overview: native vs bundle formats, official installable list, core plugins, config fields, discovery order, plugin slots (memory/contextEngine), register(api) pattern |
+| https://docs.openclaw.ai/gateway/background-process.md | 2026-04-07 | Confirmed existing background-exec-process-tool.md is comprehensive |
+| https://docs.openclaw.ai/gateway/secrets.md | 2026-04-07 | Confirmed existing secrets-management.md is comprehensive |
+| https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated.md | 2026-04-07 | Confirmed existing sandbox-tool-policy-elevated.md is comprehensive |
+| https://docs.openclaw.ai/reference/templates/AGENTS.md | 2026-04-07 | AGENTS.md template: session workflow (read SOUL/USER/memory), two-tier memory (daily+MEMORY.md), permissions table, heartbeat vs cron distinction |
+| https://docs.openclaw.ai/reference/templates/SOUL.md | 2026-04-07 | SOUL.md template: 5 key principles (authenticity/opinions/proactive/trustworthy/privacy), practical boundaries |
+| https://docs.openclaw.ai/reference/templates/BOOTSTRAP.md | 2026-04-07 | BOOTSTRAP.md: one-time setup guide, natural conversation start, creates IDENTITY/USER/SOUL.md, self-deletes after setup |
+| https://docs.openclaw.ai/reference/session-management-compaction.md | 2026-04-07 | Session deep dive: two-layer persistence (sessions.json + transcripts), session keys/IDs, auto-compaction boundaries, NO_REPLY sentinel, multi-client coordination |
+| https://docs.openclaw.ai/install/nix.md | 2026-04-07 | Nix installation: nix-openclaw Home Manager module, Determinate Nix, launchd service, declarative config, rollback, OPENCLAW_NIX_MODE |
+| https://docs.openclaw.ai/channels/group-messages.md | 2026-04-07 | Group messages: mention vs always activation, session key format, context formatting (unresponded/triggering headers), mentionPatterns regex, /activation command |
+| https://docs.openclaw.ai/channels/pairing.md | 2026-04-07 | Pairing: DM (8-char code, 1hr expiry, 3 pending max) + node device pairing, CLI commands (approve/reject/list), storage paths |
+| https://docs.openclaw.ai/channels/troubleshooting.md | 2026-04-07 | Channel troubleshooting: diagnostic sequence (5 commands), platform-specific symptom/cause/fix tables for 8 platforms |
+| https://docs.openclaw.ai/install/docker-vm-runtime.md | 2026-04-07 | Docker VM runtime: binary installation pattern (curl into /usr/local/bin), ARM variants, volume mount architecture, update workflow |
+| https://docs.openclaw.ai/platforms/mac/menu-bar.md | 2026-04-07 | Menu bar: session priority (main first), activity types (job/tool), icon indicators per tool type, debug override in Settings |
+| https://docs.openclaw.ai/platforms/mac/permissions.md | 2026-04-07 | macOS permissions: stable identity requirements, ad-hoc signing problem, TCC reset commands, file access workaround (~/.openclaw/workspace) |
+| https://docs.openclaw.ai/start/hubs.md | 2026-04-07 | Hubs: navigation index — no new doc needed |
+| https://docs.openclaw.ai/start/wizard.md | 2026-04-07 | Confirmed existing onboarding-cli.md is comprehensive |
+| https://docs.openclaw.ai/help/environment.md | 2026-04-07 | Environment vars: loading precedence (5 levels), config file env block, shell import, OPENCLAW_SHELL injection, UI theming, ARM vars, nvm TLS fix |
+| https://docs.openclaw.ai/tools/browser-login.md | 2026-04-07 | Browser login: manual login recommended (not sharing creds with model), dedicated openclaw Chrome profile, X/Twitter host browser preference, sandboxed detection risk |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/install-nix.md | Nix/Home Manager installation: nix-openclaw module, secrets, Nix mode, rollback |
+| 01-getting-started/channel-pairing.md | Channel DM pairing + node device pairing: codes, CLI, storage, policies |
+| 01-getting-started/channel-group-messages.md | Group message activation modes: mention/always, session isolation, mentionPatterns |
+| 01-getting-started/channel-troubleshooting.md | Channel troubleshooting: diagnostic sequence + platform-specific symptom tables |
+| 01-getting-started/install-docker-vm-runtime.md | Docker VM runtime: building images with external binaries, persistence, ARM |
+| 01-getting-started/macos-permissions.md | macOS permissions: stable identity, TCC reset, file access workarounds |
+| 03-optimal-setups/skills-config-reference.md | Skills config: load/install options, per-agent allow, per-skill overrides, sandboxed skills |
+| 05-memory-optimization/session-management-compaction.md | Session architecture: two-layer persistence, session keys/IDs, auto-compaction, NO_REPLY |
+
+**Documents updated**:
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/search-providers-reference.md | Added Perplexity section (native vs OpenRouter modes, full parameter table) |
+| 03-optimal-setups/environment-variables.md | Added loading precedence table, config env block, shell import, runtime injection, UI theming, ARM vars, nvm TLS fix |
+
+**Total files after Session 30**: 309 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+- CLI individual command pages: `/cli/*` (still not published)
+- Mac platform subpages: most still 404 (menu-bar/permissions confirmed live)
+
+**Key areas now RESOLVED**:
+- ✅ Nix/Home Manager installation path
+- ✅ Channel pairing (DM + node)
+- ✅ Group message activation modes
+- ✅ Channel troubleshooting guide
+- ✅ Docker VM runtime (building custom images)
+- ✅ macOS permissions and TCC management
+- ✅ Skills config reference (per-agent, per-skill)
+- ✅ Session management architecture deep dive
+- ✅ Perplexity search provider details
+- ✅ Environment variable loading precedence
+
+---
+
 ## Session 29 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai
