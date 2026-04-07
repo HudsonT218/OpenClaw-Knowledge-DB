@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 31 — 19 new docs: macOS platform subpages (overview, bundled-gateway, signing, voice-overlay, xpc-ipc, health, logging, remote-control, webchat), channel-groups-policy, install-development-channels, install-migrating-matrix, nodes-troubleshooting, ci-integration, gateway-discovery, browser-linux-troubleshooting, browser-wsl2-troubleshooting, clawhub-cli, creating-skills-guide, plugin-sdk-migration, plugin-sdk-setup-config)
+**Last Updated**: 2026-04-07 (Session 32 — 16 new docs: CLI reference pages (gateway, agents, security-secrets, plugins-hooks, maintenance/backup/reset/health/status/logs/update, browser/mcp/acp, setup/misc), macOS subpages (canvas, gateway-lifecycle, icon, skills, voice-wake))
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -116,6 +116,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [install-development-channels.md](01-getting-started/install-development-channels.md) | Development/beta release channels: stable/beta/dev, --channel flag, --tag one-time, dry-run, plugin sync | Verified |
 | [install-migrating-matrix.md](01-getting-started/install-migrating-matrix.md) | Matrix plugin migration: in-place upgrade, auto migration, encrypted state recovery, common messages | Verified |
 | [nodes-troubleshooting.md](01-getting-started/nodes-troubleshooting.md) | Node troubleshooting: command ladder, three-layer auth, foreground requirements, permissions matrix, error codes | Verified |
+| [macos-canvas.md](01-getting-started/macos-canvas.md) | macOS Canvas panel: WKWebView, URL scheme, agent API (show/hide/navigate/eval/snapshot), A2UI v0.8 | Verified |
+| [macos-gateway-lifecycle.md](01-getting-started/macos-gateway-lifecycle.md) | macOS Gateway lifecycle: launchd default, attach-only mode, unsigned dev builds, remote mode | Verified |
+| [macos-icon.md](01-getting-started/macos-icon.md) | macOS menu bar icon states: idle/paused/voice-trigger/working animations, wiring points | Verified |
+| [macos-skills.md](01-getting-started/macos-skills.md) | macOS skills via Gateway: install actions, installer preference, API key config, remote mode | Verified |
+| [macos-voice-wake.md](01-getting-started/macos-voice-wake.md) | macOS voice wake & push-to-talk: timing params, overlay invariants, sticky overlay fix, forwarding | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -219,6 +224,13 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [gateway-discovery.md](03-optimal-setups/gateway-discovery.md) | Gateway discovery and transports: Bonjour DNS-SD, Tailnet MagicDNS, SSH fallback, transport priority, security model | Verified |
 | [browser-linux-troubleshooting.md](03-optimal-setups/browser-linux-troubleshooting.md) | Browser tool Linux troubleshooting: snap Chromium conflict, .deb Chrome fix, attachOnly config, CDP vs user profile | Verified |
 | [browser-wsl2-troubleshooting.md](03-optimal-setups/browser-wsl2-troubleshooting.md) | Browser tool WSL2/Windows troubleshooting: split-host CDP, 5-layer validation, common errors, quick checklist | Verified |
+| [cli-gateway.md](03-optimal-setups/cli-gateway.md) | Gateway CLI: run/service/install/query, startup guards, launchctl override troubleshooting | Verified |
+| [cli-agents.md](03-optimal-setups/cli-agents.md) | Agents management CLI: list/add/bind/unbind/delete, routing bindings, account-scoped upgrade behavior | Verified |
+| [cli-security-secrets.md](03-optimal-setups/cli-security-secrets.md) | Security audit + secrets CLI: all audit checks, secrets operator loop (audit/configure/apply/reload) | Verified |
+| [cli-plugins-hooks.md](03-optimal-setups/cli-plugins-hooks.md) | Plugins + hooks CLI: install/enable/disable/inspect, hooks list/trigger/install/enable | Verified |
+| [cli-maintenance.md](03-optimal-setups/cli-maintenance.md) | Maintenance CLI: backup, reset, doctor, health, status, logs, update — all flags and behaviors | Verified |
+| [cli-browser-mcp-acp.md](03-optimal-setups/cli-browser-mcp-acp.md) | Browser/MCP/ACP CLI: browser lifecycle/profiles, mcp serve bridge, acp compatibility matrix | Verified |
+| [cli-setup-misc.md](03-optimal-setups/cli-setup-misc.md) | Setup + misc CLI: config/setup/onboard/pairing/memory/system/directory/dns/completion/webhooks/voicecall/tui/sandbox | Verified |
 
 ### 04 - Security
 | File | Description | Status |

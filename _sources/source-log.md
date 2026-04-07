@@ -4,6 +4,89 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 32 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai
+**Research method**: Cross-referenced llms.txt URL list against existing KB; fetched 30+ outstanding pages (CLI command pages + remaining mac/* subpages)
+**Focus areas**: 24 CLI command pages (acp/approvals/backup/browser/config/daemon/doctor/health/hooks/logs/memory/mcp/onboard/pairing/plugins/reset/sandbox/secrets/security/setup/system/tui/update/webhooks/voicecall), plus 8 additional CLI pages (gateway/agents/clawbot/flows/dns/directory/completion/agent); mac/* subpages (canvas/child-process/icon/skills/voicewake/peekaboo)
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/cli/acp.md | 2026-04-07 | ACP bridge: OpenClaw as ACP server, compatibility matrix (implemented/partial/unsupported), multi-client isolation |
+| https://docs.openclaw.ai/cli/approvals.md | 2026-04-07 | Exec approvals CLI: get/set for local/gateway/node, YOLO example, JSON5 input, precedence model |
+| https://docs.openclaw.ai/cli/backup.md | 2026-04-07 | Backup: create/verify, what gets backed up, manifest.json, invalid config behavior |
+| https://docs.openclaw.ai/cli/browser.md | 2026-04-07 | Browser CLI: lifecycle/profiles/tabs/snapshots, plugins.allow requirement, common flags |
+| https://docs.openclaw.ai/cli/config.md | 2026-04-07 | Config CLI: get/set/unset/validate/schema, SecretRef set syntax, guided sections |
+| https://docs.openclaw.ai/cli/daemon.md | 2026-04-07 | Daemon: legacy alias for gateway service commands, same surface as openclaw gateway |
+| https://docs.openclaw.ai/cli/doctor.md | 2026-04-07 | Doctor: --repair/--fix/--deep/--non-interactive, orphan transcripts, Talk config migration, macOS launchctl fix |
+| https://docs.openclaw.ai/cli/health.md | 2026-04-07 | Health: --verbose for live probe, per-agent output, cached vs live snapshot |
+| https://docs.openclaw.ai/cli/hooks.md | 2026-04-07 | Hooks CLI: list/info/enable/disable/trigger/install/uninstall, eligible filter, --payload, --dry-run |
+| https://docs.openclaw.ai/cli/logs.md | 2026-04-07 | Logs: --follow, --local-time, --limit/--max-bytes, local file fallback on pairing |
+| https://docs.openclaw.ai/cli/memory.md | 2026-04-07 | Memory CLI: status/index/search/promote/promote-explain/rem-harness, --agent scoping, --fix |
+| https://docs.openclaw.ai/cli/mcp.md | 2026-04-07 | MCP: serve (stdio MCP server) vs list/show/set/unset (outbound registry), lifecycle details |
+| https://docs.openclaw.ai/cli/onboard.md | 2026-04-07 | Onboard: --flow, non-interactive custom-api-key/ollama/ref modes, OPENCLAW_ALLOW_INSECURE_PRIVATE_WS |
+| https://docs.openclaw.ai/cli/pairing.md | 2026-04-07 | Pairing CLI: list/approve, --account for multi-account, --notify confirmation |
+| https://docs.openclaw.ai/cli/plugins.md | 2026-04-07 | Plugins CLI: install/enable/disable/inspect/info/uninstall/doctor/update/marketplace, ClawHub vs npm |
+| https://docs.openclaw.ai/cli/reset.md | 2026-04-07 | Reset: scopes (config/config+creds+sessions/full), --dry-run, --non-interactive requirements |
+| https://docs.openclaw.ai/cli/sandbox.md | 2026-04-07 | Sandbox CLI: explain/list/recreate, backends (docker/openshell/ssh), remote workspace semantics |
+| https://docs.openclaw.ai/cli/secrets.md | 2026-04-07 | Secrets CLI: reload/audit/configure/apply, operator loop, --allow-exec, exit codes for CI |
+| https://docs.openclaw.ai/cli/security.md | 2026-04-07 | Security audit: full check inventory (30+ categories), --deep, --fix, --json for CI |
+| https://docs.openclaw.ai/cli/setup.md | 2026-04-07 | Setup: init config+workspace, --wizard, onboarding auto-triggers on flags |
+| https://docs.openclaw.ai/cli/system.md | 2026-04-07 | System CLI: event (now/next-heartbeat), heartbeat enable/disable/last, presence |
+| https://docs.openclaw.ai/cli/tui.md | 2026-04-07 | TUI: SecretRef resolution, workspace-dir auto-agent selection, --session/--deliver |
+| https://docs.openclaw.ai/cli/update.md | 2026-04-07 | Update: channels (stable/beta/dev), --tag, --no-restart, --dry-run, update status/wizard |
+| https://docs.openclaw.ai/cli/webhooks.md | 2026-04-07 | Webhooks CLI: gmail setup+run, all options for Pub/Sub and Tailscale integration |
+| https://docs.openclaw.ai/cli/voicecall.md | 2026-04-07 | Voicecall CLI: status/call/continue/end, expose (serve/funnel/off), plugin-provided |
+| https://docs.openclaw.ai/cli/gateway.md | 2026-04-07 | Gateway CLI: run options, service management, query commands, SIGUSR1 restart, startup guards |
+| https://docs.openclaw.ai/cli/agents.md | 2026-04-07 | Agents CLI: list/add/delete/bind/unbind/set-identity, binding scope upgrade behavior |
+| https://docs.openclaw.ai/cli/clawbot.md | 2026-04-07 | Clawbot: legacy alias namespace; openclaw clawbot qr → openclaw qr |
+| https://docs.openclaw.ai/cli/flows.md | 2026-04-07 | Flows: redirect to openclaw tasks flow list/show/cancel (not standalone command) |
+| https://docs.openclaw.ai/cli/dns.md | 2026-04-07 | DNS CLI: CoreDNS + Tailscale wide-area discovery setup, --apply for macOS Homebrew |
+| https://docs.openclaw.ai/cli/directory.md | 2026-04-07 | Directory CLI: self/peers/groups lookups, ID formats by channel, use with message send |
+| https://docs.openclaw.ai/cli/completion.md | 2026-04-07 | Completion: generate zsh/bash/fish/powershell scripts, --install into shell profile |
+| https://docs.openclaw.ai/cli/agent.md | 2026-04-07 | Agent send: --local embedded mode, --thinking/--verbose, SecretRef marker writes |
+| https://docs.openclaw.ai/cli/status.md | 2026-04-07 | Status: --deep probes, --usage normalization, transcript fallback for tokens/models |
+| https://docs.openclaw.ai/platforms/mac/canvas.md | 2026-04-07 | Canvas panel: WKWebView, openclaw-canvas:// scheme, agent API, A2UI v0.8 message types |
+| https://docs.openclaw.ai/platforms/mac/child-process.md | 2026-04-07 | Gateway lifecycle: launchd default, attach-only mode, unsigned dev builds, disable-launchagent |
+| https://docs.openclaw.ai/platforms/mac/icon.md | 2026-04-07 | Menu bar icon states: idle/paused/big-ears/working, CritterIconRenderer, wiring points |
+| https://docs.openclaw.ai/platforms/mac/skills.md | 2026-04-07 | Skills via Gateway: install preference, fail-closed critical findings, API key storage |
+| https://docs.openclaw.ai/platforms/mac/voicewake.md | 2026-04-07 | Voice wake + PTT: timing params (0.55s/2.0s/5.0s/120s/350ms), sticky overlay fix, sounds |
+| https://docs.openclaw.ai/platforms/mac/peekaboo.md | 2026-04-07 | Peekaboo bridge: already covered by peekaboo-bridge.md; minor additions (TeamID enforcement, client discovery order 1→2→3) |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/cli-gateway.md | Gateway CLI: run options, service management, query, launchctl override troubleshooting |
+| 03-optimal-setups/cli-agents.md | Agents CLI: list/add/bind/unbind/delete, routing binding scope model |
+| 03-optimal-setups/cli-security-secrets.md | Security audit (30+ checks) + secrets operator loop (audit/configure/apply/reload) |
+| 03-optimal-setups/cli-plugins-hooks.md | Plugins CLI + hooks CLI: install/enable/disable/trigger/inspect |
+| 03-optimal-setups/cli-maintenance.md | Backup/reset/doctor/health/status/logs/update — all flags and behaviors |
+| 03-optimal-setups/cli-browser-mcp-acp.md | Browser/MCP/ACP CLI: lifecycle, mcp serve bridge, ACP compatibility matrix |
+| 03-optimal-setups/cli-setup-misc.md | Config/setup/onboard/pairing/memory/system/directory/dns/completion/webhooks/voicecall/tui/sandbox |
+| 01-getting-started/macos-canvas.md | Canvas panel: WKWebView, URL scheme, agent API, A2UI v0.8 |
+| 01-getting-started/macos-gateway-lifecycle.md | Gateway lifecycle: launchd, attach-only, disable-launchagent, dev builds |
+| 01-getting-started/macos-icon.md | Menu bar icon states: idle/paused/voice-ears/working, CritterIconRenderer wiring |
+| 01-getting-started/macos-skills.md | Skills via Gateway: installer preference, fail-closed security, remote mode |
+| 01-getting-started/macos-voice-wake.md | Voice wake + push-to-talk: timing params, sticky overlay fix, forwarding behavior |
+
+**Total files after Session 32**: ~346 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+- Some CLI pages not yet written: `qr`, `configure`, `message`, `node` (individual), `skills` (CLI), `docs`, `ping` — lower priority
+
+**Key areas now RESOLVED**:
+- ✅ All major CLI command pages (gateway/agents/backup/reset/doctor/health/status/logs/update/security/secrets/plugins/hooks/browser/mcp/acp/config/setup/onboard/sandbox/system/tui/webhooks/voicecall/directory/dns/completion/memory/pairing)
+- ✅ macOS Canvas panel details (URL scheme, agent API, A2UI v0.8)
+- ✅ macOS Gateway lifecycle (launchd vs child-process, attach-only mode)
+- ✅ macOS menu bar icon states (animation wiring, CritterIconRenderer)
+- ✅ macOS skills integration (Gateway-hosted, installer preference, fail-closed security)
+- ✅ macOS voice wake + push-to-talk (timing params, sticky overlay fix, forwarding)
+
+---
+
 ## Session 31 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai
