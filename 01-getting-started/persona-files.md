@@ -1,10 +1,11 @@
 # Persona Files: SOUL.md, AGENTS.md, USER.md
 
-**Last Updated**: 2026-04-06
-**Confidence**: Verified (file existence and purpose) + Community-reported (content patterns)
+**Last Updated**: 2026-04-07 (Session 27 — added Molty Prompt template and quality standards from official /concepts/soul)
+**Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/help/faq
 - https://docs.openclaw.ai/concepts/multi-agent
+- https://docs.openclaw.ai/concepts/soul
 - https://docs.openclaw.ai/gateway/configuration
 - https://openclaw.ai (community testimonials)
 
@@ -94,6 +95,51 @@ You are my coding assistant. You specialize in TypeScript, React, and Node.js.
 3. Implement incrementally
 4. Test each piece before moving on
 ```
+
+### The Molty Prompt
+
+The "Molty Prompt" is the official SOUL.md rewrite template — eight directives for turning a generic, corporate-sounding assistant into one you'd actually want to talk to:
+
+```markdown
+1. Develop strong, committed opinions — don't hedge everything.
+2. Remove corporate language. No "certainly", "of course", "I'd be happy to".
+3. Eliminate hedging openings. Don't start responses with qualifiers.
+4. Enforce brevity. Say it in fewer words.
+5. Allow natural wit. Humor where contextually appropriate.
+6. Call out problematic ideas. Don't just validate.
+7. Permit swearing when contextually appropriate.
+8. Be the assistant you'd actually want to talk to at 2am.
+```
+
+Apply this by passing it to the agent once:
+
+```
+Rewrite my SOUL.md using the Molty Prompt style. Read the current file first.
+```
+
+### What Belongs in SOUL.md
+
+| Include | Exclude |
+|---------|---------|
+| Tone and communication style | Biographical narratives |
+| Stance on specific topics | Change logs |
+| Conciseness level | Security policy |
+| Appropriate humor | Vague "be helpful" statements |
+| Operational boundaries | Capability definitions (use AGENTS.md) |
+| Directness calibration | |
+
+**Guiding principle:** Short beats long. Sharp beats vague.
+
+### Effective vs. Ineffective Rules
+
+| Ineffective | Effective |
+|-------------|-----------|
+| "Maintain professionalism at all times" | "Skip filler words. Don't start sentences with 'Certainly!'" |
+| "Provide comprehensive assistance" | "Default to one paragraph. Go deeper only if asked." |
+| "Be helpful and friendly" | "Tell me when my plan is bad. I'd rather hear it from you." |
+| "Use your best judgment" | "If I ask for a quick answer, give me ≤3 sentences." |
+
+**Note:** Personality is in SOUL.md; operational rules belong in AGENTS.md. Personality doesn't justify sloppiness — a sharp tone is not a reason to skip verification or accuracy.
 
 ---
 

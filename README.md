@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 26 — 17 new docs: memory system (overview/builtin/honcho/qmd/search), 9 new providers (Bedrock Mantle/Claude Max Proxy/Deepgram/GLM/KiloCode/OpenCode/Vydra/ComfyUI/LocalModels), background-tasks-reference, cron-scheduled-tasks, webhooks-plugin; updated OpenShell config)
+**Last Updated**: 2026-04-07 (Session 27 — 4 new docs: context-guide, oauth-authentication, tool-tavily, tool-firecrawl; updated persona-files with Molty Prompt + quality standards)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -30,7 +30,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [version-history.md](01-getting-started/version-history.md) | Update guide, auto-updater config, channels, version detective techniques | Verified |
 | [migration-and-backup.md](01-getting-started/migration-and-backup.md) | Migrating to new machine, backup strategy, multiple profiles | Verified |
 | [channel-configuration.md](01-getting-started/channel-configuration.md) | All 20+ channels with config examples: Telegram, WhatsApp, Discord, Slack, iMessage, Signal, Webhook | Verified + Community |
-| [persona-files.md](01-getting-started/persona-files.md) | SOUL.md, AGENTS.md, USER.md — format, examples, and best practices | Verified + Community |
+| [persona-files.md](01-getting-started/persona-files.md) | SOUL.md, AGENTS.md, USER.md — format, examples, Molty Prompt template, quality standards | Verified |
 | [nodes-guide.md](01-getting-started/nodes-guide.md) | Node hosts (iOS/Android/macOS/headless): pairing, canvas, camera, screen recording, location, Android features, exec routing | Verified |
 | [macos-companion.md](01-getting-started/macos-companion.md) | macOS menu bar app: local/remote mode, launchd, node capabilities, exec approvals, deep links, SSH tunnels | Verified |
 | [ios-companion.md](01-getting-started/ios-companion.md) | iOS companion node: canvas, voice wake, discovery paths, relay-backed push, APNs config, common errors | Verified |
@@ -133,6 +133,10 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [typing-indicators.md](03-optimal-setups/typing-indicators.md) | Typing indicators: modes (never/instant/thinking/message), typingIntervalSeconds config, per-session override | Verified |
 | [bonjour-discovery.md](03-optimal-setups/bonjour-discovery.md) | Bonjour/mDNS discovery: LAN auto-discovery, wide-area over Tailscale, TXT keys, debugging, common failures | Verified |
 | [web-search-guide.md](03-optimal-setups/web-search-guide.md) | Web Search: 12 providers (Brave/DDG/Exa/Firecrawl/Gemini/Grok/Kimi/MiniMax/Ollama/Perplexity/SearXNG/Tavily), x_search, web_fetch, auto-detection order, config | Verified |
+| [tool-tavily.md](03-optimal-setups/tool-tavily.md) | Tavily: web_search provider + dedicated tavily_search/tavily_extract plugin tools, config, search/extract depth, parameter reference | Verified |
+| [tool-firecrawl.md](03-optimal-setups/tool-firecrawl.md) | Firecrawl: web_search provider + firecrawl_search/firecrawl_scrape tools, web_fetch fallback, bot-protection proxy strategy, extraction order | Verified |
+| [context-guide.md](03-optimal-setups/context-guide.md) | Context window concepts: /context commands, what counts toward window, slash command types, injected files, history/compaction/pruning, context engine plugin | Verified |
+| [oauth-authentication.md](03-optimal-setups/oauth-authentication.md) | OAuth auth: PKCE flow (OpenAI Codex), token sink (auth-profiles.json), storage paths, auto-refresh, multi-account profile routing | Verified |
 | [background-exec-process-tool.md](03-optimal-setups/background-exec-process-tool.md) | Background exec + process tool: yieldMs, background flag, host param (auto/sandbox/gateway/node), security modes (deny/allowlist/full), process actions (poll/log/write/send-keys/kill), apply_patch subtool, config examples | Verified |
 | [tailscale-integration.md](03-optimal-setups/tailscale-integration.md) | Tailscale integration: Serve/Funnel/bind modes, identity-header auth, prerequisites, CLI examples | Verified |
 | [multiple-gateways.md](03-optimal-setups/multiple-gateways.md) | Multiple gateways on same host: isolation requirements, profiles (--profile), rescue-bot guide, port mapping, CDP notes | Verified |

@@ -4,6 +4,42 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 27 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Concept pages (context/session/soul/oauth/system-prompt/features), Tavily and Firecrawl dedicated tool docs
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/concepts/context | 2026-04-07 | Full context window guide: /context list, /context detail, slash command types (standalone/directive/inline), context engine plugin slot, injected file limits, tools' dual cost (list + schemas) |
+| https://docs.openclaw.ai/concepts/session | 2026-04-07 | Session routing table, dmScope options, lifecycle (daily/idle/manual reset), storage paths |
+| https://docs.openclaw.ai/concepts/soul | 2026-04-07 | SOUL.md guide: what to include/exclude, The Molty Prompt (8 directives), effective vs ineffective rule examples, SOUL vs AGENTS.md distinction |
+| https://docs.openclaw.ai/concepts/oauth | 2026-04-07 | OAuth: PKCE flow (OpenAI Codex), token sink (auth-profiles.json), storage paths, auto-refresh, Anthropic legacy token, multi-account profile routing, session override syntax |
+| https://docs.openclaw.ai/concepts/system-prompt | 2026-04-07 | System prompt: assembly structure, provider customization (named section replacement, prefix/suffix injection), prompt modes (full/minimal/none), bootstrap files including MEMORY.md, sub-agent filtering |
+| https://docs.openclaw.ai/concepts/features | 2026-04-07 | Features overview: channels list, 35+ model providers, media capabilities, web search engines (Brave/DDG/Exa/Firecrawl/Gemini/Grok), automation tools |
+| https://docs.openclaw.ai/tools/tavily | 2026-04-07 | Tavily: web_search provider mode vs. plugin tools mode, config, tavily_search params (query/search_depth/topic/max_results/include_answer/time_range/domains), tavily_extract params (urls/query/extract_depth/chunks_per_source/include_images), depth comparison table |
+| https://docs.openclaw.ai/tools/firecrawl | 2026-04-07 | Firecrawl: three modes (web_search/plugin tools/web_fetch fallback), extraction order (Readability→Firecrawl→HTML cleanup), firecrawl_search params, firecrawl_scrape params, proxy: 'auto' stealth proxy strategy, doctor --fix auto-migration |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/context-guide.md | Context window concepts: /context commands, what counts, slash command types, injected files, history/compaction/pruning, context engine plugin |
+| 03-optimal-setups/oauth-authentication.md | OAuth guide: PKCE flow, token sink, storage paths, refresh, multi-account routing |
+| 03-optimal-setups/tool-tavily.md | Tavily plugin: web_search provider + tavily_search/tavily_extract tools, full parameter reference |
+| 03-optimal-setups/tool-firecrawl.md | Firecrawl plugin: three modes, bot protection strategy, firecrawl_search/firecrawl_scrape tools, web_fetch fallback |
+
+**Documents updated**:
+
+| File | What Changed |
+|------|-------------|
+| 01-getting-started/persona-files.md | Added "The Molty Prompt" (8 directives), what belongs/doesn't in SOUL.md, effective vs. ineffective rule table, SOUL vs AGENTS.md distinction; updated confidence to Verified |
+
+**Total files after Session 27**: 283 files
+
+---
+
 ## Session 26 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
