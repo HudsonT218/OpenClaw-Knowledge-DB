@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-06 (Session 5 — 1 new doc, 6 docs rewritten from official sources; v2026.4.5 release notes added)
+**Last Updated**: 2026-04-07 (Session 6 — 4 new docs, 2 docs updated with official session/compaction data)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -52,6 +52,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [gateway-administration.md](03-optimal-setups/gateway-administration.md) | Complete gateway CLI reference: lifecycle, config, agents, sessions, logs, backup/restore | Verified |
 | [cron-and-automation.md](03-optimal-setups/cron-and-automation.md) | Cron jobs, hooks, standing orders, webhooks, Gmail PubSub — full official reference | Verified |
 | [tools-reference.md](03-optimal-setups/tools-reference.md) | All built-in tools with config examples | Complete |
+| [background-tasks-and-taskflow.md](03-optimal-setups/background-tasks-and-taskflow.md) | Background task ledger (what creates tasks, lifecycle, CLI, audit) and Task Flow orchestration | Verified |
+| [timezone-configuration.md](03-optimal-setups/timezone-configuration.md) | Timezone/envelope config: envelopeTimezone, userTimezone, timeFormat, per-cron overrides | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -64,14 +66,15 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [sandboxing.md](04-security/sandboxing.md) | Sandboxing: modes (off/non-main/all), scope, backends (Docker/SSH/OpenShell), workspace access, bind mounts | Verified |
 | [openshell-backend.md](04-security/openshell-backend.md) | OpenShell managed sandbox: mirror vs remote modes, config reference, lifecycle commands | Verified |
 | [prompt-injection-defense.md](04-security/prompt-injection-defense.md) | Prompt injection attack vectors and defenses | Verified |
+| [elevated-mode.md](04-security/elevated-mode.md) | Elevated mode: sandbox escape with allowlists, directives, resolution order, what it doesn't control | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
 |------|-------------|--------|
-| [context-window-optimization.md](05-memory-optimization/context-window-optimization.md) | Context window and token management | Complete |
+| [context-window-optimization.md](05-memory-optimization/context-window-optimization.md) | Context window and token management; compaction config, manual `/compact`, compaction hooks | Verified |
 | [caching-strategies.md](05-memory-optimization/caching-strategies.md) | Session caching and prompt caching | Complete |
 | [resource-monitoring.md](05-memory-optimization/resource-monitoring.md) | Monitoring resource usage | Complete |
-| [session-history-management.md](05-memory-optimization/session-history-management.md) | Session lifecycle, compaction, cross-agent search | Complete |
+| [session-history-management.md](05-memory-optimization/session-history-management.md) | Session lifecycle, reset options (daily/idle/manual), dmScope isolation, identityLinks, maintenance mode, cross-agent search | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -83,6 +86,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [local-vs-cloud.md](06-models/local-vs-cloud.md) | Local model vs cloud provider tradeoffs | Complete |
 | [providers-reference.md](06-models/providers-reference.md) | All 40+ providers with config notes and tradeoffs | Complete |
 | [multi-agent-patterns.md](06-models/multi-agent-patterns.md) | 6 named multi-agent patterns: work/personal split, specialist agents, monitoring stack, subagents | Verified + Community |
+| [subagents-guide.md](06-models/subagents-guide.md) | Sub-agents deep dive: spawn, thread-bound sessions (Discord), nesting/orchestrator pattern, concurrency, announce chain | Verified |
 | [provider-authentication.md](06-models/provider-authentication.md) | All auth types: API key, OAuth, subscription tokens; cooldowns; error reference | Verified |
 
 ### 07 - Skills

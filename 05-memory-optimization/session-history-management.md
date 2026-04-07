@@ -1,8 +1,9 @@
 # Session History Management
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-07 (Session 6 — expanded with official session management docs)
 **Confidence**: Verified
 **Sources**:
+- https://docs.openclaw.ai/concepts/session (primary — scraped directly)
 - https://docs.openclaw.ai/help/faq (session history section)
 - https://docs.openclaw.ai/concepts/multi-agent (cross-agent memory)
 - https://docs.openclaw.ai/gateway/configuration
@@ -21,7 +22,11 @@ OpenClaw maintains persistent session history for each agent. Sessions accumulat
 
 Each conversation with an agent is a "session." Sessions persist across app restarts — the agent remembers previous conversations by default.
 
-**Session storage path**: `~/.openclaw/agents/<agent-id>/sessions/`
+**Session storage paths:**
+- Store: `~/.openclaw/agents/<agentId>/sessions/sessions.json`
+- Transcripts: `~/.openclaw/agents/<agentId>/sessions/<sessionId>.jsonl`
+
+All session state is owned by the **gateway**. UI clients query the gateway for session data.
 
 ### Session Lifecycle
 
@@ -29,6 +34,103 @@ Each conversation with an agent is a "session." Sessions persist across app rest
 2. **Compacted**: History summarized to reduce token count (auto-compaction)
 3. **Archived**: Old sessions moved to long-term storage
 4. **Recalled**: Can be searched and summarized for future sessions
+
+### Session Reset Options
+
+Sessions are reused until they expire:
+
+| Reset type | Behavior |
+|-----------|---------|
+| **Daily reset** (default) | New session at 4:00 AM local time on the gateway host |
+| **Idle reset** (optional) | New session after a period of inactivity |
+| **Manual reset** | Type `/new` or `/reset` in chat; `/new <model>` also switches the model |
+
+When both daily and idle resets are configured, whichever expires first wins.
+
+Configure idle reset:
+```json5
+{
+  session: {
+    reset: {
+      idleMinutes: 60,  // start a new session after 60 min of inactivity
+    },
+  },
+}
+```
+
+---
+
+## Message Routing and DM Isolation
+
+Messages are routed to sessions based on source:
+
+| Source | Default behavior |
+|--------|----------------|
+| Direct messages | Shared session (all DMs to one session) |
+| Group chats | Isolated per group |
+| Rooms/channels | Isolated per room |
+| Cron jobs | Fresh session per run |
+| Webhooks | Isolated per hook |
+
+### DM Isolation (Important for Multi-User Setups)
+
+**Warning**: By default, all DMs share one session. If multiple people can message your agent, Alice's private messages would be visible to Bob without DM isolation.
+
+Fix with `dmScope`:
+
+```json5
+{
+  session: {
+    dmScope: "per-channel-peer",  // isolate by channel + sender (recommended)
+  },
+}
+```
+
+| Option | Behavior |
+|--------|---------|
+| `"main"` (default) | All DMs share one session |
+| `"per-peer"` | Isolate by sender (across channels) |
+| `"per-channel-peer"` | Isolate by channel + sender (recommended for multi-user) |
+| `"per-account-channel-peer"` | Isolate by account + channel + sender |
+
+Verify your setup with `openclaw security audit`.
+
+### Identity Links
+
+If the same person contacts you from multiple channels, link their identities so they share one session:
+
+```json5
+{
+  session: {
+    identityLinks: [
+      { telegram: "123456789", discord: "987654321@example.com" },
+    ],
+  },
+}
+```
+
+---
+
+## Session Maintenance
+
+OpenClaw automatically bounds session storage over time. By default it runs in `warn` mode (reports what would be cleaned). Set to `enforce` for automatic cleanup:
+
+```json5
+{
+  session: {
+    maintenance: {
+      mode: "enforce",      // "warn" (default) | "enforce"
+      pruneAfter: "30d",    // remove sessions older than 30 days
+      maxEntries: 500,      // cap total session count
+    },
+  },
+}
+```
+
+Preview what would be cleaned:
+```bash
+openclaw sessions cleanup --dry-run
+```
 
 ---
 

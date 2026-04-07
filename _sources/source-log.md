@@ -45,6 +45,46 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 6 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/automation/tasks | 2026-04-07 | Complete background task ledger: what creates tasks, lifecycle states, delivery paths, notification policies, CLI reference, audit findings, storage/maintenance, relationship to Task Flow/cron/heartbeat/sessions |
+| https://docs.openclaw.ai/automation/taskflow | 2026-04-07 | Task Flow orchestration: managed vs mirrored sync modes, durable state, revision tracking, cancel behavior, CLI commands |
+| https://docs.openclaw.ai/concepts/session | 2026-04-07 | Session management: message routing table, dmScope options (main/per-peer/per-channel-peer/per-account-channel-peer), identityLinks, lifecycle reset options (daily at 4am/idle/manual), storage paths (sessions.json + <sessionId>.jsonl), maintenance mode (warn vs enforce, pruneAfter, maxEntries), inspecting sessions |
+| https://docs.openclaw.ai/concepts/timezone | 2026-04-07 | Timezone config: envelopeTimezone options (local/utc/user/IANA), envelopeTimestamp/envelopeElapsed toggles, userTimezone for system prompt, timeFormat, tool payload normalized fields (timestampMs/timestampUtc), relationship to heartbeat activeHours and cron scheduling |
+| https://docs.openclaw.ai/tools/elevated | 2026-04-07 | Elevated mode: sandbox escape mechanism, directives (/elevated on/ask/full/off), resolution order (inline > session > global default), allowFrom config with all prefix formats, per-agent gates, what elevated doesn't control (tool policy, host selection, /exec directive) |
+| https://docs.openclaw.ai/tools/subagents | 2026-04-07 | Sub-agents deep dive: spawn behavior, sessions_spawn params, thread-bound sessions (Discord only), nested sub-agents (maxSpawnDepth, depth levels, announce chain), tool policy by depth, per-agent spawn limits, cascade stop, authentication merge, announce behavior (ANNOUNCE_SKIP, NO_REPLY tokens), sessions_history safety filtering, concurrency lane, auto-archive, limitations |
+| https://docs.openclaw.ai/concepts/compaction | 2026-04-07 | Compaction: how it works (tool call pairing, full history on disk), auto-compaction triggers (overflow signatures), manual /compact with instructions, compaction.model override, compaction.notifyUser, compaction vs pruning table, before_compaction/after_compaction hooks |
+
+---
+
+## Session 6 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Covering all medium-priority gaps from source-log; adding official session management, compaction, timezone, elevated mode, sub-agents deep dive, background tasks and Task Flow docs
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/background-tasks-and-taskflow.md | Complete background task ledger + Task Flow orchestration guide |
+| 03-optimal-setups/timezone-configuration.md | Timezone and envelope timestamp configuration |
+| 04-security/elevated-mode.md | Elevated mode: sandbox escape with allowlists and directives |
+| 06-models/subagents-guide.md | Sub-agents deep dive: spawn, thread-bound sessions, nesting, concurrency, announce |
+
+**Documents updated** (expanded with official content):
+
+| File | What Changed |
+|------|-------------|
+| 05-memory-optimization/session-history-management.md | Added official session management: dmScope options, identityLinks, reset types (daily 4am/idle/manual), official storage paths, maintenance mode (warn/enforce, pruneAfter, maxEntries) |
+| 05-memory-optimization/context-window-optimization.md | Added official compaction details: auto-compaction triggers, manual /compact with instructions, compaction.model, compaction.notifyUser, compaction vs pruning table, before_compaction/after_compaction hooks |
+
+**Total files after Session 6**: 71 files
+
+---
+
 ## Session 5 Sources: 2026-04-06
 
 | URL | Date Accessed | What Was Gleaned |
@@ -83,13 +123,17 @@ All sources consulted in building this knowledge base, with dates and notes.
 | https://clawhub.ai | High | Full skills catalog enumeration — partial written from community mentions |
 | https://discord.gg/clawd | Medium | Community Discord — tips, issues, skill ideas |
 | https://github.com/openclaw/openclaw/issues | Medium | Known bugs and community issues |
-| https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision |
+| https://github.com/openclaw/openclaw/blob/main/VISION.md | Low | Long-term vision — rate-limited in Session 6 |
 | https://deepwiki.com/openclaw/openclaw | Low | DeepWiki AI-generated docs |
 | https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated | Low | Detailed tool policy vs sandbox mental model |
-| https://docs.openclaw.ai/automation/tasks | Medium | Background task ledger details |
-| https://docs.openclaw.ai/automation/taskflow | Medium | Task Flow orchestration substrate |
-| https://docs.openclaw.ai/concepts/session | Low | Session lifecycle and key formats |
-| https://docs.openclaw.ai/concepts/timezone | Low | Timezone configuration for heartbeat/cron |
+| https://docs.openclaw.ai/tools/exec | Medium | Exec tool reference — approvals, host selection, policy |
+| https://docs.openclaw.ai/tools/exec-approvals | Medium | Exec approvals and allowlist system |
+| https://docs.openclaw.ai/tools/acp-agents | Low | ACP harness sessions (Codex, Claude Code, Gemini CLI) |
+| https://docs.openclaw.ai/concepts/compaction (deep dive) | Low | Full advanced compaction config — reserve tokens, custom context engines |
+| https://docs.openclaw.ai/reference/session-management-compaction | Low | Session store schema, transcripts, send policy, advanced config |
+| https://docs.openclaw.ai/concepts/dreaming | Low | Dreaming (experimental) — background memory consolidation |
+| https://docs.openclaw.ai/tools/media-overview | Low | Media tools overview (video, music, image generation) |
+| https://docs.openclaw.ai/date-time | Low | Full date/time behavior — beyond timezone basics |
 
 ---
 

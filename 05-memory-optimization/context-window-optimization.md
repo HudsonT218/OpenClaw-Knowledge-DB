@@ -65,12 +65,69 @@ Anthropic models support a 1M token context window via the `context1m` parameter
 
 ## Session Compaction
 
-OpenClaw automatically compacts sessions when they get long. Compaction:
-- Summarizes older context
-- Resets the compaction count in auth profile rotation
-- Keeps the session usable without losing important history
+OpenClaw automatically compacts sessions when they approach the context limit. Compaction:
+- Summarizes older conversation turns into a compact entry saved in the session transcript
+- Keeps recent messages intact
+- Keeps tool calls paired with their matching `toolResult` entries (split points never break a pair)
+- The full conversation history stays on disk — compaction only changes what the model sees next
 
-Don't disable compaction. If sessions feel like they're "forgetting" too much, this is the intended behavior for long-running sessions.
+**Before compacting, OpenClaw automatically reminds the agent to save important notes to memory files** — preventing context loss.
+
+### Auto-Compaction Triggers
+
+Auto-compaction fires when:
+- The session nears the context limit (proactive)
+- The model returns a context-overflow error (reactive — compacts and retries)
+
+Common overflow error signatures: `request_too_large`, `context length exceeded`, `input exceeds the maximum number of tokens`, `input token count exceeds the maximum number of input tokens`, `input is too long for the model`, `ollama error: context length exceeded`.
+
+### Manual Compaction
+
+```
+/compact                          # force compaction now
+/compact Focus on API design      # guided compaction with instructions
+```
+
+### Compaction Configuration
+
+```json5
+{
+  agents: {
+    defaults: {
+      compaction: {
+        model: "openrouter/anthropic/claude-sonnet-4-6",  // use better model for summaries
+        notifyUser: true,  // show "Compacting context..." notice (default: false/silent)
+      },
+    },
+  },
+}
+```
+
+### Compaction vs Pruning
+
+| | Compaction | Pruning |
+|--|-----------|---------|
+| **What it does** | Summarizes older conversation | Trims old tool results |
+| **Saved?** | Yes (in session transcript) | No (in-memory only, per request) |
+| **Scope** | Entire conversation | Tool results only |
+
+Session pruning (trimming tool output without summarizing) is a lighter-weight complement. Both can be used together.
+
+**Troubleshooting:**
+- **Compacting too often?** Try enabling session pruning to trim tool outputs first.
+- **Context feels stale after compaction?** Use `/compact Focus on <topic>` to guide the summary.
+- **Need a clean slate?** `/new` starts a fresh session without compacting.
+
+### Compaction Lifecycle Hooks
+
+You can hook into compaction events — useful for writing important context to workspace files before the summary:
+
+```
+before_compaction  # fires before compaction starts
+after_compaction   # fires after compaction completes
+```
+
+See [../03-optimal-setups/cron-and-automation.md](../03-optimal-setups/cron-and-automation.md) for hooks configuration.
 
 ## Skill Token Budget
 
