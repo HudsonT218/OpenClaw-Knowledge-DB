@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 24 — 10 new docs: QQ Bot channel, camera/location/media-understanding nodes deep dives, workspace templates, gateway presence, TypeBox protocol schema, compaction guide, community plugins, voice-call plugin)
+**Last Updated**: 2026-04-07 (Session 25 — 20 new docs: Oracle Cloud install, Synology Chat, location handling, 13 new providers (Qwen/Alibaba/Perplexity/Cloudflare/Volcengine/Runway/Venice/Chutes/Arcee/StepFun/Vercel/SGLang/Qianfan), SecretRef surface, automation hooks/standing-orders/taskflow, Peekaboo Bridge, Zalouser plugin, ClawDock, session store reference)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -89,6 +89,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [nodes-location-command.md](01-getting-started/nodes-location-command.md) | Location command: location.get params, response payload, error codes, platform support (iOS/Android/macOS) | Verified |
 | [nodes-media-understanding.md](01-getting-started/nodes-media-understanding.md) | Media understanding: auto-detection hierarchy, provider matrix (image/audio/video), attachment policy, scope gating | Verified |
 | [workspace-templates.md](01-getting-started/workspace-templates.md) | Workspace template files: AGENTS.md/SOUL.md/USER.md/IDENTITY.md/TOOLS.md/HEARTBEAT.md/BOOT.md/BOOTSTRAP.md full reference | Verified |
+| [install-oracle.md](01-getting-started/install-oracle.md) | Oracle Cloud free-tier ARM deployment: Ubuntu 24.04, Tailscale-only access, UFW hardening, Node.js install | Verified |
+| [channel-synology-chat.md](01-getting-started/channel-synology-chat.md) | Synology Chat channel: webhook setup, access control (allowlist/open/disabled), multi-account, outbound messaging | Verified |
+| [channel-location-handling.md](01-getting-started/channel-location-handling.md) | Location message handling: Telegram/WhatsApp/Matrix location parsing, context fields, live location support | Verified |
+| [install-clawdock.md](01-getting-started/install-clawdock.md) | ClawDock Docker helper: short command aliases for start/stop/logs/shell/token/pairs/approve/update operations | Verified |
+| [peekaboo-bridge.md](01-getting-started/peekaboo-bridge.md) | Peekaboo Bridge (macOS): OpenClaw as lightweight UI automation broker for peekaboo CLI, TCC permissions, socket security | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -157,6 +162,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [gateway-authentication.md](03-optimal-setups/gateway-authentication.md) | Gateway authentication (model providers): API keys, Claude CLI reuse, key rotation, per-session/per-agent auth order | Verified |
 | [gateway-pairing.md](03-optimal-setups/gateway-pairing.md) | Gateway node pairing: pairing flow, CLI workflow, approval scope requirements, command gating (2026.3.31+) | Verified |
 | [gateway-configuration-reference.md](03-optimal-setups/gateway-configuration-reference.md) | Full config field reference: channels (WhatsApp/Telegram/Discord/Slack/Google Chat/Signal/Matrix/iMessage), DM/group policies, multi-account, commands, agents | Verified |
+| [automation-hooks.md](03-optimal-setups/automation-hooks.md) | Automation hooks: 13 event types, hook structure (HOOK.md+handler.ts), 4 bundled hooks, discovery order, CLI commands, webhook hooks | Verified |
+| [standing-orders-guide.md](03-optimal-setups/standing-orders-guide.md) | Standing orders: permanent agent authority framework, Execute-Verify-Report pattern, examples, integration with cron | Verified |
+| [taskflow-guide.md](03-optimal-setups/taskflow-guide.md) | Task Flow orchestration: managed vs mirrored modes, durable state, revision tracking, cancel semantics, CLI commands | Verified |
 | [cli-devices.md](03-optimal-setups/cli-devices.md) | `openclaw devices` CLI: list/approve/reject/rotate/revoke device tokens, token drift recovery | Verified |
 | [cli-channels.md](03-optimal-setups/cli-channels.md) | `openclaw channels` CLI: status/capabilities/resolve/logs, add/remove accounts, multi-account promotion | Verified |
 | [cli-sessions.md](03-optimal-setups/cli-sessions.md) | `openclaw sessions` CLI: list sessions, cleanup/pruning, dry-run, all scope flags | Verified |
@@ -189,6 +197,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [formal-verification.md](04-security/formal-verification.md) | Formal verification: TLA+/TLC models in vignesh07/openclaw-formal-models; full model inventory with green/red targets | Verified |
 | [gateway-lock.md](04-security/gateway-lock.md) | Gateway lock: exclusive TCP bind mechanism, GatewayLockError surface, no stale lock files, operational notes | Verified |
 | [bridge-protocol-legacy.md](04-security/bridge-protocol-legacy.md) | Bridge protocol (legacy, REMOVED): historical TCP bridge reference; migrate to Gateway Protocol WS | Verified |
+| [secretref-credential-surface.md](04-security/secretref-credential-surface.md) | SecretRef credential surface: canonical list of supported user-supplied credentials, scope boundaries, unsupported credentials | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -203,6 +212,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [token-use.md](05-memory-optimization/token-use.md) | Token use and costs: system prompt composition, context window contents, viewing usage (/status//usage), cost estimation, reduction tips | Verified |
 | [session-pruning.md](05-memory-optimization/session-pruning.md) | Session pruning: in-memory tool result trimming, cache TTL mode, legacy image cleanup, comparison with compaction | Verified |
 | [compaction-guide.md](05-memory-optimization/compaction-guide.md) | Compaction deep dive: triggers (auto/error/manual), config (model/notifyUser), memory integration, plugin hooks, disk persistence | Verified |
+| [session-store-reference.md](05-memory-optimization/session-store-reference.md) | Session store architecture: sessions.json structure, key patterns, store maintenance (pruning/caps/rotation), NO_REPLY token, transcript entry types | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -242,6 +252,19 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-fireworks.md](06-models/provider-fireworks.md) | Fireworks AI provider: OpenAI-compat API, Kimi K2.5 Turbo (Fire Pass) default router, 256K context, custom model IDs | Verified |
 | [provider-nvidia.md](06-models/provider-nvidia.md) | NVIDIA provider: NGC API key, Nemotron/NeMo models, OpenAI-compat, Llama 3.1/3.3 and Mistral NeMo catalog | Verified |
 | [provider-huggingface.md](06-models/provider-huggingface.md) | Hugging Face Inference provider: HF_TOKEN auth, 100+ models via router API, live model discovery, :fastest/:cheapest suffixes | Verified |
+| [provider-qwen.md](06-models/provider-qwen.md) | Qwen provider (Alibaba): Qwen3 family, 1M context, DashScope endpoints, Coding Plan variants, Wan video generation | Verified |
+| [provider-alibaba.md](06-models/provider-alibaba.md) | Alibaba provider: Wan2.6/2.7 video generation models (t2v/i2v/r2v), 10s max, single key shared with Qwen | Verified |
+| [provider-perplexity.md](06-models/provider-perplexity.md) | Perplexity web search provider: native API (pplx-) vs OpenRouter (sk-or-) auto-selection, domain/language/date filters | Verified |
+| [provider-cloudflare.md](06-models/provider-cloudflare.md) | Cloudflare AI Gateway provider: analytics/caching proxy, Anthropic-compatible endpoint, authenticated gateway support | Verified |
+| [provider-volcengine.md](06-models/provider-volcengine.md) | Volcengine provider (ByteDance/Doubao): general + coding plan endpoints, Doubao Seed/Kimi/GLM/DeepSeek models | Verified |
+| [provider-runway.md](06-models/provider-runway.md) | Runway provider: Gen-4.5 text-to-video/image-to-video, Gen-4 Aleph video-to-video, data URI local file support | Verified |
+| [provider-venice.md](06-models/provider-venice.md) | Venice AI provider: private (no-log) + anonymized proxy modes, 41 models (26 private + 15 anonymized), uncensored options | Verified |
+| [provider-chutes.md](06-models/provider-chutes.md) | Chutes AI provider: OpenAI-compat, TEE model variants, OAuth + API key, 3 convenience aliases (fast/pro/vision) | Verified |
+| [provider-arcee.md](06-models/provider-arcee.md) | Arcee AI provider: Trinity MoE models (Apache 2.0), large-thinking (256K) + large-preview (400B) + mini-26B | Verified |
+| [provider-stepfun.md](06-models/provider-stepfun.md) | StepFun provider: China + global endpoints, stepfun + stepfun-plan, step-3.5-flash, 262K context/65K output | Verified |
+| [provider-vercel.md](06-models/provider-vercel.md) | Vercel AI Gateway provider: unified endpoint, auto model discovery, shorthand normalization, Anthropic-compatible | Verified |
+| [provider-sglang.md](06-models/provider-sglang.md) | SGLang provider: local inference, auto-discovery at :30000, manual config for custom host/port/context, limitations | Verified |
+| [provider-qianfan.md](06-models/provider-qianfan.md) | Qianfan provider (Baidu): bce-v3/ALTAK key format, DeepSeek V3.2 + ERNIE 5.0 Thinking, zero-cost preview pricing | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
@@ -264,6 +287,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [voice-call-plugin.md](07-skills/voice-call-plugin.md) | Voice Call plugin: 4 providers (Twilio/Telnyx/Plivo/Mock), streaming transcription, inbound policy, CLI commands, webhook security | Verified |
 | [plugin-bundles.md](07-skills/plugin-bundles.md) | Plugin bundles: external format mapping (Codex/Claude/Cursor), supported mappings, security model, install workflow | Verified |
 | [plugin-sdk-testing.md](07-skills/plugin-sdk-testing.md) | Plugin SDK testing: Vitest utilities, installCommonResolveTargetErrorCases, channel/provider testing patterns, linting rules | Verified |
+| [zalouser-plugin.md](07-skills/zalouser-plugin.md) | Zalo Personal plugin: unofficial zca-js automation, npm install, login/logout, message/image/friend/group operations | Verified |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |

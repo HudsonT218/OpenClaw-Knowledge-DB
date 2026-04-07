@@ -4,6 +4,100 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 25 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/start/hubs.md | 2026-04-07 | Updated URL map — many new paths discovered vs Session 24 |
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full doc index: 300+ page paths across all sections; revealed many previously-404 pages now live |
+| https://docs.openclaw.ai/install/oracle.md | 2026-04-07 | Oracle Cloud free-tier ARM: Ubuntu 24.04, Tailscale-only hardening, Ampere VM config, Node.js ARM install, UFW strip to Tailscale-only |
+| https://docs.openclaw.ai/channels/synology-chat.md | 2026-04-07 | Synology Chat: bundled plugin, incoming/outgoing webhook setup, allowlist/open/disabled access control, multi-account, numeric user ID targeting |
+| https://docs.openclaw.ai/channels/location.md | 2026-04-07 | Location message parsing: Telegram/WhatsApp/Matrix support, 7 context fields (Lat/Lon/Accuracy/Name/Address/Source/IsLive), text rendering formats |
+| https://docs.openclaw.ai/install/clawdock.md | 2026-04-07 | ClawDock: shell alias layer for Docker, full command catalog (start/stop/shell/token/pairs/approve/update/rebuild/clean), config location map |
+| https://docs.openclaw.ai/platforms/mac/peekaboo.md | 2026-04-07 | Peekaboo Bridge: OpenClaw as lightweight broker, host discovery priority (Peekaboo.app > Claude.app > OpenClaw.app), TeamID allowlist, UNIX socket, debug env var |
+| https://docs.openclaw.ai/providers/qwen.md | 2026-04-07 | Qwen: QWEN_API_KEY, 4 onboarding auth choices (global/CN × standard/plan), qwen3.5-plus (1M ctx), qwen3.6-plus, coding variants, partner models (GLM/Kimi/MiniMax via DashScope), Wan video |
+| https://docs.openclaw.ai/providers/alibaba.md | 2026-04-07 | Alibaba: Wan2.6/2.7 video models (t2v/i2v/r2v/r2v-flash), MODELSTUDIO_API_KEY, single output/10s max, HTTP URL-only references |
+| https://docs.openclaw.ai/providers/perplexity-provider.md | 2026-04-07 | Perplexity web search: pplx- key → native API (domain/language/date/token filters), sk-or- key → OpenRouter Sonar (synthesized answers) |
+| https://docs.openclaw.ai/providers/cloudflare-ai-gateway.md | 2026-04-07 | Cloudflare AI Gateway: CLOUDFLARE_AI_GATEWAY_API_KEY, gateway.ai.cloudflare.com/v1/<account>/<gateway>/anthropic, cf-aig-authorization for authenticated gateways |
+| https://docs.openclaw.ai/providers/volcengine.md | 2026-04-07 | Volcengine: VOLCANO_ENGINE_API_KEY, general (v3) + coding (coding/v3) endpoints, Doubao Seed 1.8/Kimi K2.5/GLM 4.7/DeepSeek V3.2, single key provisions both providers |
+| https://docs.openclaw.ai/providers/runway.md | 2026-04-07 | Runway: RUNWAYML_API_SECRET, gen4.5 (t2v + i2v), gen4_aleph (v2v), data URI for local files, 16:9/9:16 aspect ratios |
+| https://docs.openclaw.ai/providers/venice.md | 2026-04-07 | Venice AI: VENICE_API_KEY, private (no log) + anonymized proxy modes, 41 models (26 private OSS + 15 anonymized Claude/GPT/Gemini/Grok), 10-50ms overhead |
+| https://docs.openclaw.ai/providers/chutes.md | 2026-04-07 | Chutes: chutes.ai/v1 OpenAI-compat, OAuth + API key, TEE variants, 3 aliases (fast=GLM-4.7-FP8, pro=DeepSeek-V3.2-TEE, vision=Mistral-Small-3.2) |
+| https://docs.openclaw.ai/providers/arcee.md | 2026-04-07 | Arcee Trinity MoE: ARCEEAI_API_KEY or OpenRouter, trinity-large-thinking (256K/$0.25/$0.90) + trinity-large-preview (400B/128K) + trinity-mini-26B, Apache 2.0 |
+| https://docs.openclaw.ai/providers/stepfun.md | 2026-04-07 | StepFun: STEPFUN_API_KEY, 4 auth paths (China/Global × standard/plan), step-3.5-flash (262K/65K), step-3.5-flash-2603 (plan only), single key provisions both providers |
+| https://docs.openclaw.ai/providers/vercel-ai-gateway.md | 2026-04-07 | Vercel AI Gateway: AI_GATEWAY_API_KEY, Anthropic Messages compat, auto model discovery, shorthand normalization (e.g. claude-opus-4.6 → anthropic/claude-opus-4.6) |
+| https://docs.openclaw.ai/providers/sglang.md | 2026-04-07 | SGLang: SGLANG_API_KEY, default :30000, auto-discovery via /v1/models, manual config for custom host/context, no service_tier/cache/Responses API forwarding |
+| https://docs.openclaw.ai/providers/qianfan.md | 2026-04-07 | Qianfan (Baidu): bce-v3/ALTAK key format, qianfan.baidubce.com/v2, DeepSeek V3.2 (98K/32K) + ERNIE-5.0-Thinking-Preview (119K/64K), zero-cost preview |
+| https://docs.openclaw.ai/reference/secretref-credential-surface.md | 2026-04-07 | SecretRef credential surface: 100+ credential paths, in/out-of-scope boundaries (OAuth and runtime tokens excluded), auth-profile mutual exclusion with OAuth |
+| https://docs.openclaw.ai/automation/hooks.md | 2026-04-07 | Hooks: 13 event types (command/session/agent/gateway/message families), HOOK.md+handler.ts structure, 4 bundled hooks, discovery precedence, webhook hooks |
+| https://docs.openclaw.ai/automation/standing-orders.md | 2026-04-07 | Standing orders: permanent agent authority in AGENTS.md, Execute-Verify-Report pattern, scope+trigger+gates+escalation structure |
+| https://docs.openclaw.ai/automation/taskflow.md | 2026-04-07 | Task Flow: managed vs mirrored modes, durable state with revision tracking, sticky cancel, CLI (flow list/show/cancel), above background tasks layer |
+| https://docs.openclaw.ai/plugins/zalouser.md | 2026-04-07 | Zalouser plugin: @openclaw/zalouser, unofficial zca-js, message/image/link/friend/group/profile tools, QR login, risk warning |
+| https://docs.openclaw.ai/reference/session-management-compaction.md | 2026-04-07 | Session store: sessions.json + JSONL transcripts, key patterns, pruneAfter/maxEntries/rotateAt, enforce vs warn mode, NO_REPLY token, pre-compaction flush, inter-session provenance |
+
+---
+
+## Session 25 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai — highest confidence
+**Research method**: Re-fetched hubs.md + scraped llms.txt to discover all 300+ current doc paths; many previously-404 pages now live
+**Focus areas**: Previously-unknown pages from full llms.txt index; Oracle Cloud (long-standing gap), SecretRef surface, new providers, automation depth docs
+
+**Key discovery**: `llms.txt` contains the authoritative, complete URL list (300+ paths). Session 24's `start/hubs.md` was a summary; `llms.txt` has every path. This revealed massive new content including 13+ new providers, standalone automation docs, and install guides.
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/install-oracle.md | Oracle Cloud free-tier ARM: Ubuntu 24.04, Tailscale hardening, Ampere shape |
+| 01-getting-started/channel-synology-chat.md | Synology Chat: webhook setup, access control, multi-account |
+| 01-getting-started/channel-location-handling.md | Location message parsing: 3 channels, 7 context fields, rendering formats |
+| 01-getting-started/install-clawdock.md | ClawDock: Docker helper aliases, full command catalog |
+| 01-getting-started/peekaboo-bridge.md | Peekaboo Bridge: macOS UI automation broker, host discovery, security |
+| 06-models/provider-qwen.md | Qwen: Qwen3 family, DashScope, 4 onboarding paths, Wan video |
+| 06-models/provider-alibaba.md | Alibaba: Wan2.6/2.7 video gen models |
+| 06-models/provider-perplexity.md | Perplexity web search: native vs OpenRouter transport auto-selection |
+| 06-models/provider-cloudflare.md | Cloudflare AI Gateway: analytics/caching proxy for Anthropic models |
+| 06-models/provider-volcengine.md | Volcengine (ByteDance/Doubao): general + coding plan providers |
+| 06-models/provider-runway.md | Runway: Gen-4.5 video generation |
+| 06-models/provider-venice.md | Venice AI: private + anonymized inference, 41 models |
+| 06-models/provider-chutes.md | Chutes AI: TEE variants, OAuth + API key |
+| 06-models/provider-arcee.md | Arcee Trinity MoE: Apache 2.0 open models |
+| 06-models/provider-stepfun.md | StepFun: China + global, standard + plan providers |
+| 06-models/provider-vercel.md | Vercel AI Gateway: unified proxy, auto discovery |
+| 06-models/provider-sglang.md | SGLang: local inference proxy |
+| 06-models/provider-qianfan.md | Qianfan (Baidu): DeepSeek + ERNIE via unified endpoint |
+| 04-security/secretref-credential-surface.md | SecretRef canonical credential surface (long-standing gap) |
+| 03-optimal-setups/automation-hooks.md | Hooks reference: 13 events, structure, bundled hooks, CLI |
+| 03-optimal-setups/standing-orders-guide.md | Standing orders: agent authority framework, Execute-Verify-Report |
+| 03-optimal-setups/taskflow-guide.md | Task Flow: multi-step pipeline orchestration |
+| 07-skills/zalouser-plugin.md | Zalouser: unofficial Zalo personal account automation plugin |
+| 05-memory-optimization/session-store-reference.md | Session store: key patterns, maintenance, NO_REPLY, transcript types |
+
+**Total files after Session 25**: 265 files (241 after Session 24 + 24 new)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+- web/canvas.md still 404 (but canvas is documented in canvas-guide.md from node perspective)
+
+**Key areas now RESOLVED (previously gaps)**:
+- ✅ Oracle Cloud install
+- ✅ SecretRef credential surface
+- ✅ Session management/compaction deep dive
+- ✅ Perplexity provider (was at `/providers/perplexity-provider.md` not `/providers/perplexity.md`)
+- ✅ Synology Chat channel (newly published)
+- ✅ Volcengine, Qwen, Alibaba, Runway, Venice, Chutes, Arcee, StepFun, Vercel, SGLang, Qianfan (all new providers)
+
+**Key uncovered areas still remaining**:
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova
+- Many more docs in llms.txt not yet fetched (kilocode, opencode, opencode-go, deepgram, comfy, glm, qianfan duplicates, etc.)
+- macOS platform subpages (/platforms/mac/* — 20+ paths, only dev-setup and peekaboo fetched)
+- Automation detail pages: `/automation/tasks.md`, `/concepts/memory*.md` variants, `/concepts/context.md`
+
+---
+
 ## Session 24 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
