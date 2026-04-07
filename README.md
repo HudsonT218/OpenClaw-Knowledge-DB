@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 28 — 10 new docs: model-failover, btw-side-questions, loop-detection, web-fetch-tool, debugging-guide, diagnostics-flags, transcript-hygiene, provider-synthetic, provider-opencode-go, session-tools-reference)
+**Last Updated**: 2026-04-07 (Session 29 — 7 new docs: search-providers-reference, install-uninstall, logging-guide, auth-credential-semantics, llm-task-tool, install-vps, platforms-linux)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -94,6 +94,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-location-handling.md](01-getting-started/channel-location-handling.md) | Location message handling: Telegram/WhatsApp/Matrix location parsing, context fields, live location support | Verified |
 | [install-clawdock.md](01-getting-started/install-clawdock.md) | ClawDock Docker helper: short command aliases for start/stop/logs/shell/token/pairs/approve/update operations | Verified |
 | [peekaboo-bridge.md](01-getting-started/peekaboo-bridge.md) | Peekaboo Bridge (macOS): OpenClaw as lightweight UI automation broker for peekaboo CLI, TCC permissions, socket security | Verified |
+| [install-uninstall.md](01-getting-started/install-uninstall.md) | Uninstall guide: `openclaw uninstall` CLI, manual steps (launchd/systemd/Task Scheduler), remote deployment cleanup | Verified |
+| [install-vps.md](01-getting-started/install-vps.md) | VPS deployment guide: provider comparison, quick setup, security defaults, ARM optimization, systemd, team isolation | Verified |
+| [platforms-linux.md](01-getting-started/platforms-linux.md) | Linux platform guide: service management, Control UI access via SSH/TUI/Tailscale, feature matrix vs macOS | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -189,6 +192,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [debugging-guide.md](03-optimal-setups/debugging-guide.md) | Debugging guide: /debug commands, raw stream logging (OPENCLAW_RAW_STREAM), dev profile isolation, diagnostic flags | Verified |
 | [diagnostics-flags.md](03-optimal-setups/diagnostics-flags.md) | Diagnostics flags: subsystem-level debug logging, pattern matching (telegram.*), env var config, JSONL log output | Verified |
 | [transcript-hygiene.md](03-optimal-setups/transcript-hygiene.md) | Transcript hygiene: in-memory adjustments (image sanitization, malformed tool calls, inter-session provenance, provider-specific rules) | Verified |
+| [search-providers-reference.md](03-optimal-setups/search-providers-reference.md) | Web search providers deep-dive: all 8 providers (Brave/DuckDuckGo/Exa/Gemini/Grok/Kimi/SearXNG/Ollama) with full config and params | Verified |
+| [logging-guide.md](03-optimal-setups/logging-guide.md) | Logging configuration: file paths, levels, console styles (pretty/compact/json), JSONL format, sensitive data redaction | Verified |
+| [llm-task-tool.md](03-optimal-setups/llm-task-tool.md) | LLM Task tool: JSON-only LLM calls with schema validation, allowedModels, Lobster workflow integration, security model | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -211,6 +217,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [gateway-lock.md](04-security/gateway-lock.md) | Gateway lock: exclusive TCP bind mechanism, GatewayLockError surface, no stale lock files, operational notes | Verified |
 | [bridge-protocol-legacy.md](04-security/bridge-protocol-legacy.md) | Bridge protocol (legacy, REMOVED): historical TCP bridge reference; migrate to Gateway Protocol WS | Verified |
 | [secretref-credential-surface.md](04-security/secretref-credential-surface.md) | SecretRef credential surface: canonical list of supported user-supplied credentials, scope boundaries, unsupported credentials | Verified |
+| [auth-credential-semantics.md](04-security/auth-credential-semantics.md) | Auth credential semantics: token vs OAuth types, expiration validation, auth.order exclusion, reason codes, SecretRef policy | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |

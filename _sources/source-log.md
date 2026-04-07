@@ -4,6 +4,72 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 29 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai
+**Research method**: Identified gaps from Session 26–28 remaining list; fetched 16 missing pages
+**Focus areas**: Web search provider details (8 providers), install/uninstall, update guide, logging, network/VPS, auth credential semantics, platform docs (Android/iOS/Linux), LLM task tool, pi-coding-agent SDK, debug/node-issue
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/tools/brave-search.md | 2026-04-07 | Brave Search: BRAVE_API_KEY, mode (web/llm-context), 7 tool params, pricing ($5/mo free credit), llm-context mode restrictions |
+| https://docs.openclaw.ai/tools/exa-search.md | 2026-04-07 | Exa: EXA_API_KEY, 6 search modes (auto/neural/fast/deep/deep-reasoning/instant), content extraction (text/highlights/summary), default highlights |
+| https://docs.openclaw.ai/tools/duckduckgo-search.md | 2026-04-07 | DuckDuckGo: no API key, experimental HTML scraping, region/safeSearch params, auto-detect order 100 |
+| https://docs.openclaw.ai/tools/gemini-search.md | 2026-04-07 | Gemini Search: GEMINI_API_KEY, AI-synthesized answer with citations, model override, SSRF guard, redirect resolution |
+| https://docs.openclaw.ai/tools/grok-search.md | 2026-04-07 | Grok Search: XAI_API_KEY, synthesized answer, same key enables x_search, no filters |
+| https://docs.openclaw.ai/tools/kimi-search.md | 2026-04-07 | Kimi Search: KIMI_API_KEY or MOONSHOT_API_KEY, synthesized answer, host reuse for CN endpoint, baseUrl override |
+| https://docs.openclaw.ai/tools/searxng-search.md | 2026-04-07 | SearXNG: no key, self-hosted, baseUrl required, categories/language, JSON API (not scraping), auto-detect order 200 |
+| https://docs.openclaw.ai/tools/ollama-search.md | 2026-04-07 | Ollama Web Search: ollama signin required, experimental /api/experimental/web_search, auto-detect order 110 |
+| https://docs.openclaw.ai/install/uninstall.md | 2026-04-07 | Uninstall: `openclaw uninstall`, manual steps per platform (launchd/systemd/Task Scheduler), --all --yes flags |
+| https://docs.openclaw.ai/install/updating.md | 2026-04-07 | Updating: confirmed version-history.md already comprehensive; added dry-run, source checkout rollback detail |
+| https://docs.openclaw.ai/logging.md | 2026-04-07 | Logging: /tmp/openclaw/YYYY-MM-DD.log default, 3 log levels (level/consoleLevel/env), consoleStyle (pretty/compact/json), JSONL file format, redactSensitive/redactPatterns |
+| https://docs.openclaw.ai/network.md | 2026-04-07 | Network: confirmed network-model.md already comprehensive; minor additions (canvas routes, legacy bridge note) |
+| https://docs.openclaw.ai/vps.md | 2026-04-07 | VPS: 10 provider options, ARM optimize env vars (NODE_COMPILE_CACHE/OPENCLAW_NO_RESPAWN), systemd config, team isolation pattern |
+| https://docs.openclaw.ai/auth-credential-semantics.md | 2026-04-07 | Auth credential semantics: token vs oauth types, tokenRef vs token storage, expiration validation rules, auth.order exclusion, reason codes (missing_credential/unresolved_ref/expired/invalid_expires/excluded_by_auth_order/no_model), SecretRef policy (api_key only, not oauth) |
+| https://docs.openclaw.ai/concepts/usage-tracking.md | 2026-04-07 | Confirmed existing usage-tracking.md is comprehensive |
+| https://docs.openclaw.ai/platforms/android.md | 2026-04-07 | Confirmed existing android-companion.md is comprehensive; minor: confirmed notification forwarding config detail |
+| https://docs.openclaw.ai/platforms/ios.md | 2026-04-07 | Confirmed existing ios-companion.md is comprehensive; added: NODE_BACKGROUND_UNAVAILABLE/A2UI_HOST_NOT_CONFIGURED error codes |
+| https://docs.openclaw.ai/platforms/linux.md | 2026-04-07 | Linux: Node 24 recommended, systemd user vs system service, SSH tunnel access, no native Linux companion app yet, ARM performance env vars |
+| https://docs.openclaw.ai/tools/llm-task.md | 2026-04-07 | LLM Task: optional plugin, JSON-only output, schema validation, allowedModels, 8 optional params, Lobster integration via openclaw.invoke |
+| https://docs.openclaw.ai/pi.md | 2026-04-07 | Pi-coding-agent: Node.js SDK embedded in OpenClaw (not Raspberry Pi), createAgentSession/SessionManager/AuthStorage/ModelRegistry, runEmbeddedPiAgent() integration point, multi-profile auth rotation, JSONL session storage |
+| https://docs.openclaw.ai/pi-dev.md | 2026-04-07 | Pi dev workflow: 3 quality gates (pnpm check/build/test), 6 test areas, OPENCLAW_LIVE_TEST=1 flag, interactive dev flow (gateway:dev/agent --message/tui) |
+| https://docs.openclaw.ai/debug/node-issue.md | 2026-04-07 | Node.js issue: tsx + esbuild keepNames bug causing __name is not a function in Node 25.x and 22.22.0; workarounds: Bun, compile-first |
+| https://docs.openclaw.ai/reference/device-models.md | 2026-04-07 | Device models: Apple identifier→friendly name mapping, ios-device-identifiers.json + mac-device-identifiers.json, MIT-licensed kyle-seongwoo-jun source, macOS app Instances UI only |
+| https://docs.openclaw.ai/reference/rpc.md | 2026-04-07 | RPC adapters: 2 patterns (HTTP+SSE vs stdio JSON-RPC), core methods (watch.subscribe/unsubscribe/send/chats.list), gateway owns process lifecycle |
+| https://docs.openclaw.ai/tools/llm-task.md | 2026-04-07 | Confirmed — see llm-task-tool.md |
+| https://docs.openclaw.ai/platforms/mac/dev-setup.md | 2026-04-07 | macOS dev setup: Xcode 26.2+, Node 24+pnpm, package-mac-app.sh, ad-hoc signing (Abort trap 6 risk), tccutil reset for permission crashes |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/search-providers-reference.md | Per-provider deep-dive for all 8 web_search providers: Brave/DuckDuckGo/Exa/Gemini/Grok/Kimi/SearXNG/Ollama |
+| 01-getting-started/install-uninstall.md | Uninstall guide: CLI and manual methods, all platforms |
+| 03-optimal-setups/logging-guide.md | Logging: file paths, levels, console styles, JSONL format, redaction |
+| 04-security/auth-credential-semantics.md | Auth credential types, expiration, auth.order, reason codes, SecretRef policy |
+| 03-optimal-setups/llm-task-tool.md | LLM Task tool: JSON-only LLM calls with schema validation, Lobster integration |
+| 01-getting-started/install-vps.md | VPS deployment: provider options, security, systemd, ARM optimization, team setup |
+| 01-getting-started/platforms-linux.md | Linux platform: service management, Control UI access, feature matrix vs macOS |
+
+**Total files after Session 29**: 300 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+- CLI command pages: /cli/* individual command docs (not yet published)
+- platforms/mac/* most subpages still 404 (only dev-setup.md found)
+
+**Key areas now RESOLVED (previously gaps)**:
+- ✅ Web search provider deep-dives (all 8: Brave/DDG/Exa/Gemini/Grok/Kimi/SearXNG/Ollama)
+- ✅ Uninstall guide
+- ✅ Logging configuration reference
+- ✅ Auth credential semantics (types/expiry/auth.order/reason codes)
+- ✅ LLM Task tool
+- ✅ VPS deployment guide (meta-guide linking all VPS options)
+- ✅ Linux platform guide
+
+---
+
 ## Session 28 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai; llms.txt full index cross-reference
