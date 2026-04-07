@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 14 — 18 new docs: Gateway HTTP APIs, MITRE ATLAS threat model, formal verification, voice/audio docs, agent workspace, channel routing, broadcast groups, prompt caching, token use, delegate architecture, trusted proxy auth, agent loop, messages, streaming)
+**Last Updated**: 2026-04-07 (Session 15 — 23 new docs: context engine, command queue, retry policy, markdown formatting, gateway health checks, gateway configuration examples, network model, API usage costs, CLI backends, gateway lock, bridge protocol legacy, session pruning, plugin manifest, plugin SDK overview, plugin architecture, Kubernetes/Railway/DigitalOcean/Render install guides, Matrix/Mattermost/Teams/IRC channel docs)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -44,6 +44,14 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [audio-voice-notes.md](01-getting-started/audio-voice-notes.md) | Audio transcription: auto-detection order, provider config (OpenAI/Deepgram/Mistral/CLI), group mention preflight | Verified |
 | [talk-mode.md](01-getting-started/talk-mode.md) | Talk mode: continuous voice conversation loop, interrupt-on-speech, voice directives, macOS/iOS/Android | Verified |
 | [voice-wake.md](01-getting-started/voice-wake.md) | Voice wake words: global gateway-owned trigger list, RPC protocol, per-platform behavior | Verified |
+| [install-kubernetes.md](01-getting-started/install-kubernetes.md) | Kubernetes deployment: Kustomize manifests, Kind local testing, secrets, expose beyond port-forward | Verified |
+| [install-railway.md](01-getting-started/install-railway.md) | Railway deployment: one-click template, Blueprint config, persistent volume, Control UI access | Verified |
+| [install-digitalocean.md](01-getting-started/install-digitalocean.md) | DigitalOcean deployment: Droplet setup, Node.js install, systemd daemon, SSH tunnel / Tailscale access | Verified |
+| [install-render.md](01-getting-started/install-render.md) | Render deployment: Blueprint YAML, plan options, persistent disk, health check, custom domain | Verified |
+| [channel-matrix.md](01-getting-started/channel-matrix.md) | Matrix channel: matrix-js-sdk, E2EE, DMs, rooms, autoJoin config, env vars, multi-account, credential storage | Verified |
+| [channel-mattermost.md](01-getting-started/channel-mattermost.md) | Mattermost channel: bot token setup, chat modes, threading, native slash commands, interactive buttons, HMAC | Verified |
+| [channel-msteams.md](01-getting-started/channel-msteams.md) | Microsoft Teams channel: Azure Bot setup, App ID/password, SharePoint file sending, Adaptive Cards polls | Verified |
+| [channel-irc.md](01-getting-started/channel-irc.md) | IRC channel: TLS setup, access control (2 gates), mention-gating, tool restrictions per sender, NickServ | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -95,6 +103,15 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [agent-loop.md](03-optimal-setups/agent-loop.md) | Agent loop internals: loop phases, queueing/concurrency, hook points (plugin hooks), streaming, reply shaping, timeouts | Verified |
 | [messages-guide.md](03-optimal-setups/messages-guide.md) | Messages: inbound dedupe, debouncing, queue modes, body structure, history context, reply threading config | Verified |
 | [streaming-guide.md](03-optimal-setups/streaming-guide.md) | Streaming and chunking: block streaming, chunking algorithm, coalescing, human delay, preview streaming (Telegram/Discord/Slack) | Verified |
+| [context-engine.md](03-optimal-setups/context-engine.md) | Context engine: plugin slot, 4 lifecycle phases (ingest/assemble/compact/afterTurn), ownsCompaction flag, registration API | Verified |
+| [command-queue.md](03-optimal-setups/command-queue.md) | Command queue: lane-aware FIFO, queue modes (steer/followup/collect/steer-backlog), debounce, per-session overrides | Verified |
+| [retry-policy.md](03-optimal-setups/retry-policy.md) | Retry policy: per-request retries (not per-flow), Discord 429-only, Telegram transient errors, config reference | Verified |
+| [markdown-formatting.md](03-optimal-setups/markdown-formatting.md) | Markdown formatting: IR pipeline, per-channel rendering (Slack mrkdwn/Telegram HTML/Signal ranges), table modes, chunking | Verified |
+| [gateway-health-checks.md](03-optimal-setups/gateway-health-checks.md) | Gateway health checks: openclaw status/health commands, health monitor config, common failure scenarios | Verified |
+| [gateway-configuration-examples.md](03-optimal-setups/gateway-configuration-examples.md) | Gateway config examples: minimum, starter, multi-platform, secure DM mode, fallbacks, work bot, local models | Verified |
+| [network-model.md](03-optimal-setups/network-model.md) | Network model: one gateway per host, loopback-first, canvas host co-location, bind options | Verified |
+| [api-usage-costs.md](03-optimal-setups/api-usage-costs.md) | API usage & costs: features that spend API keys (chat/media/embeddings/web search/TTS), cost commands, key discovery | Verified |
+| [cli-backends-guide.md](03-optimal-setups/cli-backends-guide.md) | CLI backends: Codex CLI / Gemini CLI as fallback, config reference, sessions, bundle MCP, bundled plugin defaults | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -114,6 +131,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [secrets-management.md](04-security/secrets-management.md) | SecretRefs: env/file/exec providers, 1Password/Vault/sops integration, MCP env vars, SSH sandbox, audit + configure workflow | Verified |
 | [threat-model-atlas.md](04-security/threat-model-atlas.md) | MITRE ATLAS threat model v1.0: scope, formal model targets (gateway exposure, exec pipeline, pairing, ingress gating, routing isolation) | Verified |
 | [formal-verification.md](04-security/formal-verification.md) | Formal verification: TLA+/TLC models in vignesh07/openclaw-formal-models; full model inventory with green/red targets | Verified |
+| [gateway-lock.md](04-security/gateway-lock.md) | Gateway lock: exclusive TCP bind mechanism, GatewayLockError surface, no stale lock files, operational notes | Verified |
+| [bridge-protocol-legacy.md](04-security/bridge-protocol-legacy.md) | Bridge protocol (legacy, REMOVED): historical TCP bridge reference; migrate to Gateway Protocol WS | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
@@ -126,6 +145,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [memory-config-reference.md](05-memory-optimization/memory-config-reference.md) | Complete memory config: providers, hybrid search, MMR, temporal decay, Bedrock, local embeddings, QMD, dreaming config | Verified |
 | [prompt-caching.md](05-memory-optimization/prompt-caching.md) | Prompt caching deep dive: cacheRetention config, per-provider behavior (Anthropic/OpenAI/Gemini/Bedrock), system-prompt cache boundary, diagnostics | Verified |
 | [token-use.md](05-memory-optimization/token-use.md) | Token use and costs: system prompt composition, context window contents, viewing usage (/status//usage), cost estimation, reduction tips | Verified |
+| [session-pruning.md](05-memory-optimization/session-pruning.md) | Session pruning: in-memory tool result trimming, cache TTL mode, legacy image cleanup, comparison with compaction | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -153,6 +173,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [skill-troubleshooting.md](07-skills/skill-troubleshooting.md) | Debugging skill loading and behavior | Complete |
 | [clawhub-catalog.md](07-skills/clawhub-catalog.md) | ClawHub catalog, skill anatomy, SKILL.md format, per-agent scoping, publishing workflow; Control UI search (v2026.4.5) | Verified + Community |
 | [openprose.md](07-skills/openprose.md) | OpenProse plugin: markdown-first workflow format, /prose command, .prose file syntax, state modes, security | Verified |
+| [plugin-manifest.md](07-skills/plugin-manifest.md) | Plugin manifest (openclaw.plugin.json): field reference, contracts, modelSupport, uiHints, channelConfigs, package.json block | Verified |
+| [plugin-architecture.md](07-skills/plugin-architecture.md) | Plugin architecture: 4-layer load pipeline, capability model, plugin shapes, ownership model, channel plugins, legacy hooks | Verified |
+| [plugin-sdk-overview.md](07-skills/plugin-sdk-overview.md) | Plugin SDK overview: import convention, registration API, key subpaths (channel/provider/runtime/auth/media) | Verified |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |

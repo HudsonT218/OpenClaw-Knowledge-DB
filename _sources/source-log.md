@@ -4,6 +4,86 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 15 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Re-fetched full sitemap; identified 23 uncovered sections for this session |
+| https://docs.openclaw.ai/concepts/context-engine.md | 2026-04-07 | Context engine plugin slot: 4 lifecycle phases (ingest/assemble/compact/afterTurn), ownsCompaction flag, legacy engine behavior, plugin registration API, `AssembleResult` interface |
+| https://docs.openclaw.ai/concepts/session-pruning.md | 2026-04-07 | Session pruning: in-memory tool result trimming, soft-trim + hard-clear, legacy image cleanup, Anthropic auto-enable defaults, cache-TTL mode, pruning vs compaction table |
+| https://docs.openclaw.ai/concepts/retry.md | 2026-04-07 | Retry policy: per-request not per-flow, Discord 429-only retry, Telegram transient errors, retry_after usage, exponential backoff with jitter, config reference |
+| https://docs.openclaw.ai/concepts/queue.md | 2026-04-07 | Command queue: lane-aware FIFO, queue modes (steer/followup/collect/steer-backlog/interrupt), debounceMs/cap/drop options, per-session /queue overrides, lane architecture (main/cron/subagent) |
+| https://docs.openclaw.ai/concepts/markdown-formatting.md | 2026-04-07 | Markdown formatting: IR pipeline (parse→chunk→render), Slack mrkdwn / Telegram HTML / Signal style ranges, table handling modes, chunking rules, link policy per channel, spoilers |
+| https://docs.openclaw.ai/gateway/health.md | 2026-04-07 | Gateway health checks: openclaw status/status --all/status --deep/health/health --verbose, health monitor config (channelHealthCheckMinutes/channelStaleEventThresholdMinutes), per-channel overrides, failure scenarios |
+| https://docs.openclaw.ai/gateway/gateway-lock.md | 2026-04-07 | Gateway lock: exclusive TCP bind mechanism, GatewayLockError with EADDRINUSE, no stale lock file (OS-managed), macOS app PID guard |
+| https://docs.openclaw.ai/gateway/bridge-protocol.md | 2026-04-07 | Bridge protocol (legacy, REMOVED): historical TCP bridge reference, JSONL transport, handshake/pairing flow, exec lifecycle events; migrate to WebSocket gateway protocol |
+| https://docs.openclaw.ai/gateway/cli-backends.md | 2026-04-07 | CLI backends: Codex CLI / Gemini CLI / Claude CLI as text-only fallback; config reference (command/args/output/sessionMode/modelAliases/imageArg); bundled plugin defaults; bundleMcp overlay |
+| https://docs.openclaw.ai/gateway/network-model.md | 2026-04-07 | Network model: one gateway per host, loopback-first WS, canvas on same port, TCP bridge removed, bind options |
+| https://docs.openclaw.ai/gateway/configuration-examples.md | 2026-04-07 | Config examples: minimum/starter/multi-platform/secure DM mode/Anthropic+MiniMax fallback/work bot/local models/shared skill baseline; full expanded config with all major sections |
+| https://docs.openclaw.ai/reference/api-usage-costs.md | 2026-04-07 | API usage & costs: features that spend keys (chat/media understanding/image+video gen/embeddings/web search/web fetch/compaction/model scan/talk/skills); cost display commands; key discovery order |
+| https://docs.openclaw.ai/plugins/sdk-overview.md | 2026-04-07 | Plugin SDK overview: import convention (specific subpaths), 200+ subpath reference organized by category (plugin entry/channel/provider/auth/runtime/storage/capability/memory), Registration API with all api.register*() methods |
+| https://docs.openclaw.ai/plugins/architecture.md | 2026-04-07 | Plugin internals: 4-layer architecture, capability model with 11 capability types, plugin shapes (plain/hybrid/hook-only/non-capability), capability ownership model, channel plugins + shared message tool, load pipeline, legacy hooks |
+| https://docs.openclaw.ai/plugins/manifest.md | 2026-04-07 | Plugin manifest: full field reference (id/configSchema/contracts/modelSupport/providerAuthChoices/channelConfigs/uiHints); package.json openclaw block fields; validation behavior; manifest vs package.json distinction |
+| https://docs.openclaw.ai/install/kubernetes.md | 2026-04-07 | Kubernetes deployment: deploy.sh script, Kind local testing, what gets deployed (Namespace/Deployment/Service/PVC/ConfigMap/Secret), customization options, expose beyond port-forward, file structure |
+| https://docs.openclaw.ai/install/railway.md | 2026-04-07 | Railway deployment: one-click template, required variables (OPENCLAW_GATEWAY_PORT/TOKEN/STATE_DIR/WORKSPACE_DIR), persistent volume at /data, HTTP Proxy on port 8080 |
+| https://docs.openclaw.ai/install/digitalocean.md | 2026-04-07 | DigitalOcean deployment: Ubuntu 24.04 LTS Droplet, Node.js 24 install, openclaw onboard --install-daemon, swap for 1GB droplets, SSH tunnel / Tailscale Serve / tailnet bind options |
+| https://docs.openclaw.ai/install/render.md | 2026-04-07 | Render deployment: Blueprint YAML (generateValue for auto-token, disk config), plan tiers (free/starter/standard+), shell access, custom domain, health check at /health |
+| https://docs.openclaw.ai/channels/matrix.md | 2026-04-07 | Matrix channel: matrix-js-sdk, E2EE, DMs + rooms + threads, autoJoin (off/allowlist/always), credential storage at ~/.openclaw/credentials/matrix/, env var escaping for account IDs, multi-account |
+| https://docs.openclaw.ai/channels/mattermost.md | 2026-04-07 | Mattermost channel: bot token + WebSocket events, chatmode (oncall/onmessage/onchar), replyToMode threading, native slash commands with HMAC callback tokens, interactive buttons with HMAC-SHA256 verification, DM channel retry |
+| https://docs.openclaw.ai/channels/msteams.md | 2026-04-07 | Microsoft Teams channel: Azure Bot (App ID/password/tenant ID), Messaging Endpoint config, SharePoint site ID for file sending, Adaptive Cards polls, group/DM access control |
+| https://docs.openclaw.ai/channels/irc.md | 2026-04-07 | IRC channel: TLS config, 2-gate access control (channel access vs sender access), mention-gating, tool restriction per sender (tools/toolsBySender), NickServ integration, env vars |
+
+---
+
+## Session 15 Activity Log: 2026-04-07
+
+**Tools used**: Direct curl to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: Concepts (context-engine, session-pruning, retry, command-queue, markdown-formatting), gateway internals (health, lock, bridge, cli-backends, network-model, configuration-examples), API costs reference, plugin SDK (architecture, manifest, sdk-overview), cloud install guides (Kubernetes, Railway, DigitalOcean, Render), channel deep-dives (Matrix, Mattermost, Teams, IRC)
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/context-engine.md | Context engine: plugin slot, lifecycle phases, ownsCompaction, legacy engine |
+| 03-optimal-setups/command-queue.md | Command queue: lane-aware FIFO, queue modes, debounce, per-session overrides |
+| 03-optimal-setups/retry-policy.md | Retry policy: per-request, Discord/Telegram behavior, config reference |
+| 03-optimal-setups/markdown-formatting.md | Markdown formatting: IR pipeline, per-channel rendering, table modes, chunking |
+| 03-optimal-setups/gateway-health-checks.md | Gateway health checks: commands, health monitor config, failure scenarios |
+| 03-optimal-setups/gateway-configuration-examples.md | Config examples: minimum/starter/patterns/full expanded config |
+| 03-optimal-setups/network-model.md | Network model: gateway-centric, loopback-first, bind options |
+| 03-optimal-setups/api-usage-costs.md | API usage & costs: all features that spend keys, cost commands, discovery order |
+| 03-optimal-setups/cli-backends-guide.md | CLI backends: Codex/Gemini CLI fallback, config reference, bundled defaults |
+| 04-security/gateway-lock.md | Gateway lock: exclusive TCP bind, no lock file, GatewayLockError |
+| 04-security/bridge-protocol-legacy.md | Bridge protocol (legacy, removed): historical reference, migration note |
+| 05-memory-optimization/session-pruning.md | Session pruning: in-memory tool result trimming, cache TTL, pruning vs compaction |
+| 07-skills/plugin-manifest.md | Plugin manifest: full field reference, contracts, modelSupport, package.json block |
+| 07-skills/plugin-architecture.md | Plugin architecture: 4-layer load pipeline, capability model, ownership model |
+| 07-skills/plugin-sdk-overview.md | Plugin SDK overview: import convention, registration API, subpath reference |
+| 01-getting-started/install-kubernetes.md | Kubernetes: deploy.sh, Kind, what gets deployed, customization |
+| 01-getting-started/install-railway.md | Railway: one-click template, variables, volume, HTTP proxy |
+| 01-getting-started/install-digitalocean.md | DigitalOcean: Droplet setup, Node.js, systemd, SSH tunnel/Tailscale |
+| 01-getting-started/install-render.md | Render: Blueprint YAML, plans, health check, custom domain |
+| 01-getting-started/channel-matrix.md | Matrix: E2EE, autoJoin, credential storage, multi-account |
+| 01-getting-started/channel-mattermost.md | Mattermost: chatmode, threading, slash commands, interactive buttons |
+| 01-getting-started/channel-msteams.md | Teams: Azure Bot, SharePoint files, Adaptive Cards |
+| 01-getting-started/channel-irc.md | IRC: 2-gate access control, mention-gating, tool restrictions, NickServ |
+
+**Total files after Session 15**: 157 files
+
+**Key uncovered areas still remaining** (from llms.txt review):
+- Channel-specific docs: LINE, Nextcloud Talk, Nostr, QQ Bot, Tlon, Twitch, Zalo, Zalo Personal (individual channel pages)
+- Plugin SDK docs: building-plugins (tutorial), sdk-entrypoints, sdk-channel-plugins, sdk-provider-plugins, sdk-runtime, sdk-testing, bundles, community plugins
+- Install guides: Raspberry Pi, Oracle Cloud, Northflank, Azure, GCP, Hetzner, Fly.io, Ansible, Bun, exe.dev, macOS VMs
+- Concepts: context.md (context building), session.md (session management), features.md, typebox.md
+- Reference: templates (AGENTS.md/BOOT.md/BOOTSTRAP.md/HEARTBEAT.md/SOUL.md/TOOLS.md/USER.md), secretref-credential-surface, session-management-compaction, wizard.md
+- Gateway: configuration.md (main reference), protocol.md, pairing.md, authentication.md, logging.md, troubleshooting.md, doctor.md
+- Providers: many individual provider pages (Anthropic, OpenAI, Gemini, etc.)
+- CLI sub-commands: most individual cli/*.md pages
+- Start section: bootstrapping, docs-directory, lore, onboarding, hubs, wizard
+
+---
+
 ## Session 14 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
