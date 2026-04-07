@@ -4,6 +4,70 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 35 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai
+**Research method**: Re-fetched full llms.txt (415 URLs); cross-referenced against existing ~351 KB files; identified 10+ newly-live or previously-missed pages; fetched 18 pages across two parallel batches
+**Focus areas**: Security guide (gateway/security/index.md), macOS menu bar, browser login guide, personal assistant quickstart, developer testing suite, secrets plan contract, RPC adapters, macOS dev setup, Pi development workflow, onboarding wizard reference
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — 415 URLs; identified 10+ pages not yet in KB |
+| https://docs.openclaw.ai/gateway/security/index.md | 2026-04-07 | Comprehensive security guide: DM policies, auth modes, sandboxing, tool access control, exec security levels, browser SSRF, prompt injection, audit checks, incident response, trust boundary matrix |
+| https://docs.openclaw.ai/platforms/mac/menu-bar.md | 2026-04-07 | Menu bar status logic: SessionState model, IconState enum, glyph mapping, job/tool activity types, status row text format, debug icon override |
+| https://docs.openclaw.ai/tools/browser-login.md | 2026-04-07 | Browser login: chrome profile architecture (openclaw isolated profile), manual login workflow, X/Twitter bot-detection avoidance, sandboxed agent browser access config |
+| https://docs.openclaw.ai/start/openclaw.md | 2026-04-07 | Personal assistant quickstart: two-phone architecture, WhatsApp allowFrom requirement, workspace templates, session management, media handling, heartbeat config |
+| https://docs.openclaw.ai/help/testing.md | 2026-04-07 | Developer testing suite: 3 Vitest suites (unit/e2e/live), contract tests, Docker runners, live provider layers (direct model/gateway smoke/Android), media generation tests, ACP/CLI backend live tests, perf profiling |
+| https://docs.openclaw.ai/reference/test.md | 2026-04-07 | Additional test commands (test:force, test:changed, test:coverage:changed), performance benchmarks, Docker smoke runners |
+| https://docs.openclaw.ai/gateway/secrets-plan-contract.md | 2026-04-07 | Secrets apply plan contract: plan file structure (version/protocolVersion/targets), supported types, validation requirements (7 checks), exec provider controls |
+| https://docs.openclaw.ai/reference/rpc.md | 2026-04-07 | RPC adapters: Pattern A (HTTP daemon for signal-cli: SSE at /api/v1/events, health at /api/v1/check, autoStart lifecycle); Pattern B (stdio child process for legacy iMessage: watch.subscribe/send/chats.list) |
+| https://docs.openclaw.ai/platforms/mac/dev-setup.md | 2026-04-07 | macOS dev setup: Xcode 26.2+ required, pnpm install → package-mac-app.sh → dist/OpenClaw.app, ad-hoc signing, TCC cache fix for permission crashes, zombie process gateway diagnosis |
+| https://docs.openclaw.ai/pi-dev.md | 2026-04-07 | Pi development workflow: quality gates (check/build/test), Pi-specific Vitest patterns, live provider testing, interactive dev (gateway:dev, agent CLI, TUI), state directory structure |
+| https://docs.openclaw.ai/start/wizard-cli-reference.md | 2026-04-07 | Wizard CLI reference: 7 onboarding steps (config detection/model-auth/workspace/gateway/channels/daemon/health-skills), reset scope options, auth profile locations |
+| https://docs.openclaw.ai/start/wizard-cli-automation.md | 2026-04-07 | Wizard CLI automation: --non-interactive flag, provider-specific flags for 12+ providers (Anthropic/OpenAI/Gemini/ZAI/Vercel/Cloudflare/Moonshot/Mistral/Synthetic/OpenCode/Ollama/custom), SecretRef mode |
+| https://docs.openclaw.ai/reference/wizard.md | 2026-04-07 | Wizard reference: same as wizard-cli-reference content; cross-reference page |
+| https://docs.openclaw.ai/debug/node-issue.md | 2026-04-07 | Developer issue: tsx + Node 25.x crash "__ name is not a function" in subsystem logger; workarounds: revert to Bun, use tsc --watch, or compile and run openclaw.mjs |
+| https://docs.openclaw.ai/help/scripts.md | 2026-04-07 | Scripts directory guidance: optional tools, prefer CLI when available (e.g. openclaw models status --check), review before running on unfamiliar machines |
+| https://docs.openclaw.ai/reference/AGENTS.default.md | 2026-04-07 | AGENTS.md defaults: 4-step workspace init, safety guidelines, session pre-read requirements, memory architecture (daily + MEMORY.md), 15+ core skills — already covered by workspace-templates.md |
+| https://docs.openclaw.ai/reference/device-models.md | 2026-04-07 | Device model database: JSON mapping files at apps/macos/Sources/OpenClaw/Resources/DeviceModels/, sourced from kyle-seongwoo-jun/apple-device-identifiers (MIT), update via curl with commit SHAs |
+| https://docs.openclaw.ai/start/hubs.md | 2026-04-07 | Documentation navigation hub: 12 categories index, directs new users to Getting Started — navigation page only |
+| https://docs.openclaw.ai/start/docs-directory.md | 2026-04-07 | Docs directory: navigation page, points to llms.txt — navigation page only |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 04-security/gateway-security-guide.md | Comprehensive security reference: DM policies, auth, network exposure, sandbox, tool access, exec controls, browser risks, prompt injection, audit checks, incident response, trust boundary matrix |
+| 01-getting-started/macos-menu-bar.md | macOS menu bar status logic: session priority, IconState enum, glyph mapping, job/tool activity types, status text format, debug override |
+| 03-optimal-setups/browser-login-guide.md | Browser login: isolated Chrome profile architecture, manual login workflow, X/Twitter bot-detection, sandboxed agent browser access |
+| 01-getting-started/personal-assistant-quickstart.md | Personal assistant quickstart with WhatsApp: two-phone architecture, allowFrom config, workspace files, production config template, heartbeat, media handling |
+| 03-optimal-setups/developer-testing-guide.md | Developer testing suite: all 3 Vitest suites, contract tests, Docker runners, all live test layers (direct model/gateway smoke/Android/ACP/CLI/media), performance profiling |
+| 04-security/secrets-plan-contract.md | Secrets apply plan contract: plan JSON structure, supported target types, 7 validation rules, exec provider controls, operator loop |
+| 03-optimal-setups/rpc-adapters.md | RPC adapters: HTTP daemon (signal-cli), stdio child process (legacy iMessage imsg), general adapter principles |
+| 01-getting-started/macos-dev-setup.md | macOS developer setup: Xcode 26.2+ prereqs, build steps, CLI install, troubleshooting (build issues, permission crashes, zombie gateway) |
+| 01-getting-started/pi-dev-workflow.md | Pi development workflow: quality gates, Pi Vitest test patterns, live testing, interactive dev tools, state directory structure |
+| 01-getting-started/onboarding-wizard-reference.md | Onboarding wizard reference: all 7 wizard steps, non-interactive flags, 12+ provider-specific examples, SecretRef mode, multi-agent setup, reconfigure commands |
+
+**Total files after Session 35**: ~361 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ Comprehensive gateway security reference (DM policies, auth, exec controls, audit, incident response)
+- ✅ macOS menu bar status logic (session priority model, glyph mapping, debug overrides)
+- ✅ Browser login with isolated Chrome profile architecture and X/Twitter guidance
+- ✅ Personal assistant quickstart guide (WhatsApp two-phone setup, workspace templates, heartbeat)
+- ✅ Developer testing suite (all 3 Vitest suites, Docker runners, live provider test layers, perf profiling)
+- ✅ Secrets apply plan contract (plan format, validation rules, exec controls)
+- ✅ RPC adapters (signal-cli HTTP daemon + legacy iMessage stdio)
+- ✅ macOS developer setup from source (Xcode prereqs, build steps, troubleshooting)
+- ✅ Pi development workflow (quality gates, test patterns, state directory)
+- ✅ Onboarding wizard reference (all 7 steps, 12+ provider non-interactive examples, SecretRef)
+
+---
+
 ## Session 34 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai

@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 34 — 1 new doc: cli-node.md for `openclaw node` headless node host CLI; updated install-uninstall.md with scoped flags)
+**Last Updated**: 2026-04-07 (Session 35 — 10 new docs: gateway-security-guide.md, macos-menu-bar.md, browser-login-guide.md, personal-assistant-quickstart.md, developer-testing-guide.md, secrets-plan-contract.md, rpc-adapters.md, macos-dev-setup.md, pi-dev-workflow.md, onboarding-wizard-reference.md)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -123,6 +123,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [macos-voice-wake.md](01-getting-started/macos-voice-wake.md) | macOS voice wake & push-to-talk: timing params, overlay invariants, sticky overlay fix, forwarding | Verified |
 | [nodes-images.md](01-getting-started/nodes-images.md) | Node image/media handling: outbound resize/size limits, inbound context vars (MediaPath/MediaUrl/Transcript), understanding limits, Docker isolation, photos.latest | Verified |
 | [release-policy.md](01-getting-started/release-policy.md) | Release policy: stable/beta/dev channels, YYYY.M.D versioning (not zero-padded), beta-first strategy, preflight, npm workflow | Verified |
+| [personal-assistant-quickstart.md](01-getting-started/personal-assistant-quickstart.md) | Personal assistant quickstart: two-phone WhatsApp architecture, allowFrom config, workspace templates, heartbeat, media handling | Verified |
+| [onboarding-wizard-reference.md](01-getting-started/onboarding-wizard-reference.md) | Onboarding wizard reference: all 7 steps, non-interactive flags, 12+ provider examples, SecretRef mode, multi-agent setup | Verified |
+| [macos-menu-bar.md](01-getting-started/macos-menu-bar.md) | macOS menu bar status logic: session priority model, IconState enum, glyph mapping, activity types, debug override | Verified |
+| [macos-dev-setup.md](01-getting-started/macos-dev-setup.md) | macOS developer setup from source: Xcode 26.2+ prereqs, build steps, ad-hoc signing, permission crash fix | Verified |
+| [pi-dev-workflow.md](01-getting-started/pi-dev-workflow.md) | Pi integration development: quality gates, test patterns, live provider testing, interactive dev tools, state directory | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -236,6 +241,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [cli-qr-message.md](03-optimal-setups/cli-qr-message.md) | QR CLI: setup codes, bootstrap tokens, flags; Message CLI: send/react/edit/delete/pin/thread/emoji/role, platform targets, broadcast | Verified |
 | [cli-configure-docs-skills.md](03-optimal-setups/cli-configure-docs-skills.md) | Configure wizard (9 sections, provider prefs, SecretRef); Docs CLI (live search); Skills CLI (list/search/install/update, ClawHub) | Verified |
 | [cli-node.md](03-optimal-setups/cli-node.md) | `openclaw node` CLI: run/install headless node host, browser proxy, gateway auth resolution, pairing, exec approval canonicalization | Verified |
+| [browser-login-guide.md](03-optimal-setups/browser-login-guide.md) | Browser login: isolated Chrome profile architecture, manual login workflow, X/Twitter bot-detection avoidance, sandboxed agent browser access | Verified |
+| [developer-testing-guide.md](03-optimal-setups/developer-testing-guide.md) | Developer testing: 3 Vitest suites, Docker runners, live provider layers (direct model/gateway smoke/Android/ACP/CLI/media), perf profiling | Verified |
+| [rpc-adapters.md](03-optimal-setups/rpc-adapters.md) | RPC adapters: HTTP daemon (signal-cli), stdio child process (legacy iMessage imsg), general adapter principles | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -259,6 +267,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [bridge-protocol-legacy.md](04-security/bridge-protocol-legacy.md) | Bridge protocol (legacy, REMOVED): historical TCP bridge reference; migrate to Gateway Protocol WS | Verified |
 | [secretref-credential-surface.md](04-security/secretref-credential-surface.md) | SecretRef credential surface: canonical list of supported user-supplied credentials, scope boundaries, unsupported credentials | Verified |
 | [auth-credential-semantics.md](04-security/auth-credential-semantics.md) | Auth credential semantics: token vs OAuth types, expiration validation, auth.order exclusion, reason codes, SecretRef policy | Verified |
+| [gateway-security-guide.md](04-security/gateway-security-guide.md) | Comprehensive gateway security: trust model, DM policies, auth modes, network exposure, sandboxing, tool access, exec controls, browser SSRF, audit checks, incident response | Verified |
+| [secrets-plan-contract.md](04-security/secrets-plan-contract.md) | Secrets apply plan contract: plan JSON format, supported target types, validation rules, exec provider controls, operator loop | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |
