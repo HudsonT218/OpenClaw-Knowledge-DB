@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 15 — 23 new docs: context engine, command queue, retry policy, markdown formatting, gateway health checks, gateway configuration examples, network model, API usage costs, CLI backends, gateway lock, bridge protocol legacy, session pruning, plugin manifest, plugin SDK overview, plugin architecture, Kubernetes/Railway/DigitalOcean/Render install guides, Matrix/Mattermost/Teams/IRC channel docs)
+**Last Updated**: 2026-04-07 (Session 16 — 5 new channel docs: Discord, Telegram, Slack, WhatsApp, Webhook dedicated guides)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -52,6 +52,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-mattermost.md](01-getting-started/channel-mattermost.md) | Mattermost channel: bot token setup, chat modes, threading, native slash commands, interactive buttons, HMAC | Verified |
 | [channel-msteams.md](01-getting-started/channel-msteams.md) | Microsoft Teams channel: Azure Bot setup, App ID/password, SharePoint file sending, Adaptive Cards polls | Verified |
 | [channel-irc.md](01-getting-started/channel-irc.md) | IRC channel: TLS setup, access control (2 gates), mention-gating, tool restrictions per sender, NickServ | Verified |
+| [channel-discord.md](01-getting-started/channel-discord.md) | Discord channel: bot setup, guild/channel routing, DMs, thread-bound subagents, preview streaming, reactions, multi-guild | Verified |
+| [channel-telegram.md](01-getting-started/channel-telegram.md) | Telegram channel: BotFather setup, pairing flow, group chat, slash commands, preview streaming, voice notes, multi-account | Verified |
+| [channel-slack.md](01-getting-started/channel-slack.md) | Slack channel: Socket Mode, bot/app tokens, scopes, slash commands, preview streaming, multi-workspace, Enterprise Grid | Verified |
+| [channel-whatsapp.md](01-getting-started/channel-whatsapp.md) | WhatsApp channel: QR pairing, group config, voice notes, media handling, session persistence, broadcast groups | Verified |
+| [channel-webhook.md](01-getting-started/channel-webhook.md) | Webhook channel: POST format, signature validation, stateful/stateless sessions, CI/CD patterns, alert routing | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |

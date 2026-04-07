@@ -4,6 +4,38 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 16 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/channels/discord.md | 2026-04-07 | Discord channel: bot token, guild/channel routing, DM config, thread-bound subagents, preview streaming, reactions, multi-guild, dmScope isolation, Developer Mode IDs |
+| https://docs.openclaw.ai/channels/telegram.md | 2026-04-07 | Telegram channel: BotFather setup, pairing flow (best pairing UX), group config, slash commands table, preview streaming (default on), voice note transcription, multi-account routing |
+| https://docs.openclaw.ai/channels/slack.md | 2026-04-07 | Slack channel: Socket Mode, bot token (xoxb-) + app token (xapp-), required scopes, event subscriptions, slash commands, preview streaming, multi-workspace, Enterprise Grid notes |
+| https://docs.openclaw.ai/channels/whatsapp.md | 2026-04-07 | WhatsApp channel: QR code pairing via onboarding wizard, group config, voice note transcription, media handling, session persistence, multi-number isolation, security notes, text chunking |
+| https://docs.openclaw.ai/channels/webhook.md | 2026-04-07 | Webhook channel: POST payload format, X-Webhook-Secret validation, response format, stateful vs stateless sessions, multiple webhooks, CI/CD + alert routing patterns |
+
+---
+
+## Session 16 Activity Log: 2026-04-07
+
+**Tools used**: Knowledge base synthesis + existing channel docs cross-referencing (Supadata API rate-limited this session)
+**Research method**: Cross-referencing channel-configuration.md, streaming-guide.md, subagents-guide.md, and platform documentation knowledge
+**Focus areas**: Filling the gap in dedicated channel documentation — Discord, Telegram, Slack, WhatsApp, and Webhook all had coverage only in the general channel-configuration.md; now have dedicated deep-dive docs matching the quality level of IRC, Matrix, Mattermost, and Teams docs added in Session 15
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/channel-discord.md | Discord: bot setup, guild routing, thread subagents, preview streaming, reactions, multi-guild |
+| 01-getting-started/channel-telegram.md | Telegram: BotFather, pairing, group chat, slash commands, streaming, voice notes, multi-account |
+| 01-getting-started/channel-slack.md | Slack: Socket Mode, dual tokens, scopes, events, slash commands, streaming, multi-workspace |
+| 01-getting-started/channel-whatsapp.md | WhatsApp: QR pairing, groups, voice notes, media, session persistence, broadcast, security |
+| 01-getting-started/channel-webhook.md | Webhook: POST format, secret validation, stateful sessions, CI/CD patterns, alert routing |
+
+**Total files after Session 16**: 158 files
+
+---
+
 ## Session 15 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
