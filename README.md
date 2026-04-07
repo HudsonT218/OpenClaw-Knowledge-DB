@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 20 — 14 new docs: 5 provider pages (xAI/Groq/Ollama/GitHub Copilot/MiniMax), 3 channel pages (iMessage legacy/BlueBubbles/Google Chat), 3 plugin SDK pages (runtime/bundles/testing), lore, onboarding overview, Northflank install)
+**Last Updated**: 2026-04-07 (Session 22 — 18 new docs: 12 provider pages (Bedrock/DeepSeek/fal/Google/LiteLLM/Mistral/Moonshot/OpenRouter/Together/vLLM/Xiaomi/Z.AI), 4 install guides (Ansible/Bun/exe.dev/macOS VM), 1 channel (Tlon); exec tool updated with host param + security modes)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -78,6 +78,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-bluebubbles.md](01-getting-started/channel-bluebubbles.md) | BlueBubbles channel (recommended iMessage): HTTP server setup, webhook auth, full feature matrix, Tailscale setup | Verified |
 | [channel-googlechat.md](01-getting-started/channel-googlechat.md) | Google Chat channel: service account setup, webhook exposure (Tailscale/Caddy/Cloudflare), session routing, troubleshooting | Verified |
 | [install-northflank.md](01-getting-started/install-northflank.md) | Northflank deployment: one-click template, persistent volume, Control UI access, comparison with other cloud platforms | Verified |
+| [install-ansible.md](01-getting-started/install-ansible.md) | Ansible deployment: openclaw-ansible playbook, UFW + Tailscale + Docker hardening, idempotent provisioning | Verified |
+| [install-bun.md](01-getting-started/install-bun.md) | Bun runtime (experimental): dev/test use only, not for production gateway, pnpm lockfile incompatibility, lifecycle scripts | Verified |
+| [install-exe-dev.md](01-getting-started/install-exe-dev.md) | exe.dev deployment: Shelley automated setup, manual nginx proxy config, VM access pattern | Verified |
+| [install-macos-vm.md](01-getting-started/install-macos-vm.md) | macOS VM deployment: Lume-based Apple Silicon VMs, iMessage via BlueBubbles, hybrid VPS+Mac setup | Verified |
+| [channel-tlon.md](01-getting-started/channel-tlon.md) | Tlon (Urbit) channel: bundled plugin, DMs + group channels + threads, allowlist access control, private network opt-in | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -117,7 +122,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [typing-indicators.md](03-optimal-setups/typing-indicators.md) | Typing indicators: modes (never/instant/thinking/message), typingIntervalSeconds config, per-session override | Verified |
 | [bonjour-discovery.md](03-optimal-setups/bonjour-discovery.md) | Bonjour/mDNS discovery: LAN auto-discovery, wide-area over Tailscale, TXT keys, debugging, common failures | Verified |
 | [web-search-guide.md](03-optimal-setups/web-search-guide.md) | Web Search: 12 providers (Brave/DDG/Exa/Firecrawl/Gemini/Grok/Kimi/MiniMax/Ollama/Perplexity/SearXNG/Tavily), x_search, web_fetch, auto-detection order, config | Verified |
-| [background-exec-process-tool.md](03-optimal-setups/background-exec-process-tool.md) | Background exec + process tool: yieldMs, background flag, process actions (poll/log/write/send-keys/kill), config, examples | Verified |
+| [background-exec-process-tool.md](03-optimal-setups/background-exec-process-tool.md) | Background exec + process tool: yieldMs, background flag, host param (auto/sandbox/gateway/node), security modes (deny/allowlist/full), process actions (poll/log/write/send-keys/kill), apply_patch subtool, config examples | Verified |
 | [tailscale-integration.md](03-optimal-setups/tailscale-integration.md) | Tailscale integration: Serve/Funnel/bind modes, identity-header auth, prerequisites, CLI examples | Verified |
 | [multiple-gateways.md](03-optimal-setups/multiple-gateways.md) | Multiple gateways on same host: isolation requirements, profiles (--profile), rescue-bot guide, port mapping, CDP notes | Verified |
 | [remote-access.md](03-optimal-setups/remote-access.md) | Remote access via SSH/tailnet: SSH tunnel, CLI remote defaults, credential precedence, macOS LaunchAgent for persistent tunnel | Verified |
@@ -210,6 +215,18 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-ollama.md](06-models/provider-ollama.md) | Ollama provider: local LLM, native API (not /v1), auto-discovery, reasoning model support, remote Ollama | Verified |
 | [provider-github-copilot.md](06-models/provider-github-copilot.md) | GitHub Copilot provider: device OAuth login, model availability by tier, VS Code proxy option | Verified |
 | [provider-minimax.md](06-models/provider-minimax.md) | MiniMax provider: M2.7 reasoning model, image/TTS/music/video gen, OAuth + API key, regional endpoints | Verified |
+| [provider-google.md](06-models/provider-google.md) | Google (Gemini) provider: API key + Gemini CLI OAuth, Gemini 3.1 model family, image/video/music gen, web search, thinking, prompt caching | Verified |
+| [provider-bedrock.md](06-models/provider-bedrock.md) | Amazon Bedrock provider: AWS credential chain (env/profile/IMDS/bearer), auto-discovery, IAM policy, guardrails, memory embeddings | Verified |
+| [provider-deepseek.md](06-models/provider-deepseek.md) | DeepSeek provider: API key, deepseek-chat + deepseek-reasoner (chain-of-thought), 131K context | Verified |
+| [provider-mistral.md](06-models/provider-mistral.md) | Mistral provider: multimodal + code + reasoning models, Voxtral audio transcription, mistral-embed memory embeddings | Verified |
+| [provider-openrouter.md](06-models/provider-openrouter.md) | OpenRouter provider: 100+ models via unified API, auto routing, Anthropic cache preservation, thinking model support | Verified |
+| [provider-together.md](06-models/provider-together.md) | Together AI provider: open-source models (Llama/Kimi/DeepSeek/GLM), Wan video generation, ultra-high context Llama-4 | Verified |
+| [provider-litellm.md](06-models/provider-litellm.md) | LiteLLM provider: self-hosted proxy, consolidated cost tracking, spend-limited keys, automatic failover across backends | Verified |
+| [provider-vllm.md](06-models/provider-vllm.md) | vLLM provider: high-performance local inference, auto-discovery, manual baseUrl config, limitations vs native providers | Verified |
+| [provider-moonshot.md](06-models/provider-moonshot.md) | Moonshot AI (Kimi) provider: two separate providers (moonshot/kimi), Kimi K2 models, native thinking, Kimi web search | Verified |
+| [provider-fal.md](06-models/provider-fal.md) | fal provider: media generation (image + video), FLUX image models, queue-based video jobs, aspect ratio limitations | Verified |
+| [provider-zai.md](06-models/provider-zai.md) | Z.AI (GLM) provider: 13 GLM variants, global + China regional endpoints, Coding Plan OAuth, tool_stream default | Verified |
+| [provider-xiaomi.md](06-models/provider-xiaomi.md) | Xiaomi MiMo provider: mimo-v2-flash/pro/omni models, 1M context (pro), multimodal (omni), reasoning support | Verified |
 
 ### 07 - Skills
 | File | Description | Status |

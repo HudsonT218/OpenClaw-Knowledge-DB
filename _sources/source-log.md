@@ -4,6 +4,119 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 22 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/install/ansible.md | 2026-04-07 | Ansible deployment: openclaw-ansible playbook, quick-start script, Debian/Ubuntu requirement, UFW/Tailscale/Docker/Node security stack, SSH-only external exposure, idempotent re-run, post-deployment channel setup |
+| https://docs.openclaw.ai/install/bun.md | 2026-04-07 | Bun (experimental): NOT recommended for gateway runtime (WhatsApp/Telegram bugs), pnpm remains package manager (Bun ignores pnpm-lock.yaml), blocked lifecycle scripts (@whiskeysockets/baileys, protobufjs), some scripts require pnpm only |
+| https://docs.openclaw.ai/install/exe-dev.md | 2026-04-07 | exe.dev: Shelley automated setup (exe.new/openclaw), manual nginx proxy (port 8000→18789 with WebSocket), VM persistence at ~/.openclaw/, auth token retrieval, device approval workflow |
+| https://docs.openclaw.ai/install/macos-vm.md | 2026-04-07 | macOS VMs: Lume (Apple Silicon), macOS Sequoia host requirement, 60GB disk, iMessage via BlueBubbles ("killer feature"), hybrid VPS+Mac node pattern, snapshot/clone support |
+| https://docs.openclaw.ai/channels/tlon.md | 2026-04-07 | Tlon/Urbit: bundled plugin, ship/url/code/owner config, DMs + group channels + thread replies + markdown + image uploads, reactions/polls NOT supported, allowPrivateNetwork for localhost ships, approval-based owner notification |
+| https://docs.openclaw.ai/tools/exec.md | 2026-04-07 | exec tool: host param (auto/sandbox/gateway/node), PATH/LD_* rejected on gateway/node for security, enforcement modes (deny/allowlist/full), ask settings (off/on-miss/always), strictInlineEval, safeBins, pathPrepend, apply_patch (OpenAI-exclusive structured multi-file editing) |
+
+---
+
+## Session 22 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping (Supadata API plan limit exceeded; used WebFetch instead)
+**Focus areas**: Remaining gaps from Session 20 list — install guides (Ansible/Bun/exe.dev/macOS VM), channel (Tlon), exec tool deep dive
+
+**Attempts with 404 results** (pages not yet published or different URL):
+- `https://docs.openclaw.ai/start/persona-template.md` — 404
+- `https://docs.openclaw.ai/start/workspace-files.md` — 404
+- `https://docs.openclaw.ai/start/agent-workspace.md` — 404
+- `https://docs.openclaw.ai/memory/ram-management.md` — 404
+- `https://docs.openclaw.ai/memory/session-compaction.md` — 404
+- `https://docs.openclaw.ai/memory/compaction.md` — 404
+- `https://docs.openclaw.ai/security/secretref.md` — 404
+- `https://docs.openclaw.ai/security/secrets.md` — 404
+- `https://docs.openclaw.ai/gateway/typebox.md` — 404
+- `https://docs.openclaw.ai/channels/qq.md` — 404
+- `https://docs.openclaw.ai/memory/dreaming.md` — 404
+- `https://docs.openclaw.ai/gateway/secretrefs.md` — 404
+- `https://docs.openclaw.ai/gateway/concepts.md` — 404
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/install-ansible.md | Ansible deployment: playbook, security hardening, idempotent provisioning |
+| 01-getting-started/install-bun.md | Bun experimental runtime: dev only, not for gateway production |
+| 01-getting-started/install-exe-dev.md | exe.dev: Shelley automated + manual nginx setup |
+| 01-getting-started/install-macos-vm.md | macOS VM: Lume, iMessage BlueBubbles, hybrid setup |
+| 01-getting-started/channel-tlon.md | Tlon/Urbit channel: bundled plugin, DM + group, access control |
+
+**Documents updated** (existing):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/background-exec-process-tool.md | Added: host param (auto/sandbox/gateway/node), PATH security note, enforcement modes (deny/allowlist/full), ask settings, strictInlineEval, safeBins, pathPrepend, apply_patch subtool |
+
+**Total files after Session 22**: 224 files (219 after Session 21 + 5 new)
+
+**Key uncovered areas still remaining** (updated):
+- Channel docs: QQ Bot (404)
+- Provider pages: all major providers now covered
+- Workspace file templates: AGENTS.md, BOOT.md, BOOTSTRAP.md, HEARTBEAT.md, SOUL.md, TOOLS.md, USER.md format docs (404 on all attempted paths)
+- Install guides: Oracle Cloud (404)
+- Concepts: typebox.md schema validation (404), features.md (404)
+- Memory: ram-management deep dive (404), session compaction (404), dreaming deep dive (404)
+- Security: SecretRef credential surface (404), secretrefs.md (404)
+- Gateway: background-process.md content now covered in existing doc
+
+---
+
+## Session 21 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/providers/google.md | 2026-04-07 | Google provider: GEMINI_API_KEY + GOOGLE_API_KEY, Gemini CLI OAuth (unofficial, account restriction risk), Gemini 3.1 models (pro/flash-image/veo-video/lyria-music), image gen (4 per request), editing (single reference), video 4–8s, cachedContent cache reuse, /think→native reasoning |
+| https://docs.openclaw.ai/providers/bedrock.md | 2026-04-07 | Bedrock: AWS credential chain (env/profile/IMDS/bearer), Converse streaming API, discovery (ListFoundationModels+ListInferenceProfiles), inference profiles, IAM policy (InvokeModel+InvokeModelWithResponseStream+ListFoundation+ListInference), guardrails (guardrailId/guardrailVersion), Titan/Cohere embeddings for memory |
+| https://docs.openclaw.ai/providers/deepseek.md | 2026-04-07 | DeepSeek: DEEPSEEK_API_KEY, api.deepseek.com, deepseek-chat (131k/8k) + deepseek-reasoner (131k/65k reasoning), OpenAI-compatible |
+| https://docs.openclaw.ai/providers/mistral.md | 2026-04-07 | Mistral: MISTRAL_API_KEY, mistral-large/medium/small/pixtral/magistral-small/codestral/devstral models, Voxtral audio transcription, mistral-embed memory embeddings |
+| https://docs.openclaw.ai/providers/openrouter.md | 2026-04-07 | OpenRouter: OPENROUTER_API_KEY (sk-or-...), 100+ models as openrouter/<provider>/<model>, auto routing, HTTP-Referer header, Anthropic cache preservation on verified routes, /think→reasoning payloads, Gemini thought-signature sanitization |
+| https://docs.openclaw.ai/providers/together.md | 2026-04-07 | Together AI: TOGETHER_API_KEY, api.together.xyz/v1, Kimi K2.5/DeepSeek-R1/Llama-4-Scout(10M ctx)/Llama-4-Maverick(20M ctx)/GLM/DeepSeek-V3.1, Wan2.2 video generation |
+| https://docs.openclaw.ai/providers/litellm.md | 2026-04-07 | LiteLLM: self-hosted proxy, LITELLM_API_KEY, port 4000 default, consolidated cost tracking, spend-limited keys, failover, prompt caching/native formatting NOT forwarded through proxy |
+| https://docs.openclaw.ai/providers/vllm.md | 2026-04-07 | vLLM: VLLM_API_KEY (any value for unauthenticated), openai-completions API, auto-discovery via /v1/models, manual baseUrl/contextWindow config, no service_tier/Responses API/prompt-cache/reasoning through proxy |
+| https://docs.openclaw.ai/providers/moonshot.md | 2026-04-07 | Moonshot AI: two providers (moonshot/ and kimi/), MOONSHOT_API_KEY (global/CN), KIMI_API_KEY, Kimi K2.5/K2-thinking/K2-thinking-turbo/K2-turbo, binary thinking (enabled/disabled), Kimi web search needs separate API key |
+| https://docs.openclaw.ai/providers/fal.md | 2026-04-07 | fal.ai: FAL_KEY/FAL_API_KEY, fal/fal-ai/flux/dev (image default), fal/fal-ai/minimax/video-01-live (video default), 4 images/request, single reference edit, queue-based video (submit→poll→result), aspectRatio NOT supported for edit (use size/resolution) |
+| https://docs.openclaw.ai/providers/zai.md | 2026-04-07 | Z.AI (GLM): ZAI_API_KEY, --auth-choice variants (zai-api-key/zai-coding-global/zai-coding-cn/zai-global/zai-cn), 13 GLM variants (glm-5.1 through glm-4.5v), tool_stream: true default, forward-resolve for unknown GLM-5 IDs, bigmodel.cn API |
+| https://docs.openclaw.ai/providers/xiaomi.md | 2026-04-07 | Xiaomi MiMo: XIAOMI_API_KEY, api.xiaomimimo.com/v1, mimo-v2-flash(262k/8k)/mimo-v2-pro(1M/32k reasoning)/mimo-v2-omni(262k/32k vision+reasoning), /think directive mapping |
+
+---
+
+## Session 21 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: 12 remaining provider pages from Session 20 gaps list
+
+**Attempts with 404 results**:
+- None — all 12 provider pages fetched successfully
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 06-models/provider-google.md | Google (Gemini) provider: API key + OAuth, Gemini 3.1 family, image/video/music/search/thinking |
+| 06-models/provider-bedrock.md | Amazon Bedrock: AWS credential chain, discovery, IAM, guardrails, embeddings |
+| 06-models/provider-deepseek.md | DeepSeek: API key, chat + reasoner models, 131K context |
+| 06-models/provider-mistral.md | Mistral: model family, Voxtral TTS, mistral-embed |
+| 06-models/provider-openrouter.md | OpenRouter: unified API, 100+ models, cache preservation, thinking support |
+| 06-models/provider-together.md | Together AI: open-source models, Wan video, ultra-high Llama-4 context |
+| 06-models/provider-litellm.md | LiteLLM: self-hosted proxy, cost tracking, failover |
+| 06-models/provider-vllm.md | vLLM: local inference, auto-discovery, manual config |
+| 06-models/provider-moonshot.md | Moonshot/Kimi: two providers, K2 models, thinking, web search |
+| 06-models/provider-fal.md | fal.ai: FLUX image, video queue, edit limitations |
+| 06-models/provider-zai.md | Z.AI (GLM): 13 GLM variants, global/CN regions, Coding Plan |
+| 06-models/provider-xiaomi.md | Xiaomi MiMo: flash/pro/omni, 1M context, vision, reasoning |
+
+**Total files after Session 21**: 219 files (207 after Session 20 + 12 new)
+
+---
+
 ## Session 20 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

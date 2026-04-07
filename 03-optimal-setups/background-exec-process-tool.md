@@ -1,9 +1,10 @@
 # Background Exec and Process Tool
 
-**Last Updated**: 2026-04-07
+**Last Updated**: 2026-04-07 (Session 22)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/gateway/background-process.md
+- https://docs.openclaw.ai/tools/exec.md (2026-04-07)
 
 ## Overview
 
@@ -29,6 +30,20 @@ OpenClaw runs shell commands via the `exec` tool. For long-running tasks, the `p
 | `pty` | Allocate a real TTY (set `true` if needed) |
 | `workdir` | Working directory |
 | `env` | Extra environment variables |
+| `host` | Execution location: `auto`, `sandbox`, `gateway`, `node` |
+
+### Execution Host (`host` Parameter)
+
+The `host` parameter controls where the command runs:
+
+| Value | Behavior |
+|-------|---------|
+| `auto` (default) | Runs in sandbox when active, falls back to gateway |
+| `sandbox` | Forces sandbox execution |
+| `gateway` | Runs directly on the gateway host |
+| `node` | Runs on a paired companion node (iOS/Android/macOS/headless) |
+
+> **Security**: Host execution (`gateway`/`node`) rejects `env.PATH` and loader overrides (`LD_*`/`DYLD_*`) to prevent binary hijacking.
 
 ### Behavior
 
@@ -50,15 +65,34 @@ OpenClaw runs shell commands via the `exec` tool. For long-running tasks, the `p
 {
   tools: {
     exec: {
-      backgroundMs: 10000,     // auto-background threshold (ms)
-      timeoutSec: 1800,        // kill timeout (seconds)
-      cleanupMs: 1800000,      // TTL for finished sessions in memory
-      notifyOnExit: true,      // enqueue system event when backgrounded exec exits
+      backgroundMs: 10000,              // auto-background threshold (ms)
+      timeoutSec: 1800,                 // kill timeout (seconds)
+      cleanupMs: 1800000,               // TTL for finished sessions in memory
+      notifyOnExit: true,               // enqueue system event when backgrounded exec exits
       notifyOnExitEmptySuccess: false,  // also notify for clean exits with no output
+      strictInlineEval: false,          // require approval for inline code execution
+      safeBins: ["jq", "grep", "awk"],  // trusted stream filter binaries
+      pathPrepend: "/usr/local/custom/bin",  // prepend to PATH for exec
     },
   },
 }
 ```
+
+### Security Enforcement Modes
+
+For gateway/node execution, three enforcement levels apply:
+
+| Mode | Behavior |
+|------|---------|
+| `deny` | Block all gateway/node exec |
+| `allowlist` | Permit only approved binaries (`safeBins`) |
+| `full` | Unrestricted execution |
+
+The `ask` setting controls approval prompts: `off` (never ask), `on-miss` (ask when not in allowlist), `always` (ask every time).
+
+### apply_patch Subtool
+
+The `exec` tool includes `apply_patch` — an OpenAI-exclusive structured multi-file editing subtool for applying diffs across multiple files atomically. Available only on OpenAI provider routes.
 
 **Environment overrides** (less preferred than config):
 - `PI_BASH_YIELD_MS` — default yield in ms
