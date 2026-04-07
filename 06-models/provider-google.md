@@ -1,9 +1,10 @@
 # Google (Gemini) Provider
 
-**Last Updated**: 2026-04-07 (Session 21)
+**Last Updated**: 2026-04-07 (Session 45)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/google.md (2026-04-07)
+- https://docs.openclaw.ai/concepts/model-providers (2026-04-07)
 
 ---
 
@@ -37,7 +38,47 @@ Obtain a key from Google AI Studio (aistudio.google.com).
 
 Provider ID: `google-gemini-cli`
 
-Uses PKCE flow via the local Gemini CLI installation. **Note:** This is an unofficial integration with reported account restrictions — use API key path for production.
+Uses PKCE flow via the local Gemini CLI installation.
+
+> **Warning:** This is an **unofficial** integration. Some users have reported Google account restrictions after using third-party clients. Review Google's terms of service and use a non-critical account if you choose to proceed. For production, use API key auth.
+
+#### Setup steps
+
+1. Install the Gemini CLI:
+   ```bash
+   # macOS (Homebrew)
+   brew install gemini-cli
+
+   # npm
+   npm install -g @google/gemini-cli
+   ```
+
+2. Enable the bundled Google plugin:
+   ```bash
+   openclaw plugins enable google
+   ```
+
+3. Log in and set as default:
+   ```bash
+   openclaw models auth login --provider google-gemini-cli --set-default
+   ```
+   Or via onboarding:
+   ```bash
+   openclaw onboard --auth-choice google-gemini-cli
+   ```
+
+4. Default model is `google-gemini-cli/gemini-3-flash-preview`.
+
+5. If requests fail after login, set the project env var on the gateway host:
+   ```bash
+   export GOOGLE_CLOUD_PROJECT="your-project-id"
+   # or
+   export GOOGLE_CLOUD_PROJECT_ID="your-project-id"
+   ```
+
+**Token storage**: tokens are stored in auth profiles on the gateway host (`~/.openclaw/agents/<agentId>/agent/auth-profiles.json`). Do **not** paste client IDs or secrets into `openclaw.json`.
+
+**Response parsing**: Gemini CLI JSON replies are parsed from `response`; usage falls back to `stats`, with `stats.cached` normalized to `cacheRead`.
 
 ---
 

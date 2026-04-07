@@ -4,6 +4,46 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 45 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched llms.txt; compared against KB; fetched concepts/model-providers.md to identify undocumented providers; found BytePlus International, Cerebras, Gemini CLI detailed setup, and copilot-proxy auth choice as gaps
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — confirmed KB at ~388 files; identified provider gaps |
+| https://docs.openclaw.ai/concepts/model-providers.md | 2026-04-07 | BytePlus International: BYTEPLUS_API_KEY, byteplus/byteplus-plan prefixes, full model catalog (Seed/Kimi/GLM), Seedance video gen; Cerebras: CEREBRAS_API_KEY, OpenAI-compat at api.cerebras.ai/v1, GLM zai-glm-4.7/4.6 IDs; Gemini CLI: detailed setup steps, GOOGLE_CLOUD_PROJECT env var, token storage details; copilot-proxy: new auth choice `openclaw onboard --auth-choice copilot-proxy` |
+| https://docs.openclaw.ai/providers/models.md | 2026-04-07 | Confirmed copilot-proxy and google-gemini-cli as named onboarding auth choices; BytePlus quick description |
+| https://docs.openclaw.ai/providers/fireworks.md | 2026-04-07 | Confirmed KB provider-fireworks.md is accurate — no updates needed |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 06-models/provider-byteplus.md | BytePlus International: ARK-based provider for international users, byteplus/byteplus-plan prefixes, full model catalog (Seed/Kimi/GLM), Seedance video gen, auth + setup |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 06-models/provider-google.md | Gemini CLI OAuth section expanded with full setup steps: install CLI, enable google plugin, login command, GOOGLE_CLOUD_PROJECT env var requirement, token storage location, response parsing details; added warning about unofficial integration |
+| 06-models/provider-github-copilot.md | Option B updated to document new `copilot-proxy` auth choice: `openclaw onboard --auth-choice copilot-proxy` as a first-class native option |
+| 06-models/providers-reference.md | Added Cerebras section: CEREBRAS_API_KEY, OpenAI-compat base URL, GLM special IDs, config snippet |
+
+**Total files after Session 45**: ~389 files (1 new, 3 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Dedicated provider pages: BytePlus (`/providers/byteplus.md` → 404), Cerebras (`/providers/cerebras.md` → 404) — both documented via concepts/model-providers only
+
+**Key areas now RESOLVED**:
+- ✅ provider-byteplus.md created (BytePlus International ARK provider — separate from Volcengine domestic)
+- ✅ provider-google.md expanded with full Gemini CLI OAuth setup (install → enable → login → env vars)
+- ✅ provider-github-copilot.md updated with `copilot-proxy` native auth choice
+- ✅ providers-reference.md updated with Cerebras provider details
+
+---
+
 ## Session 44 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)

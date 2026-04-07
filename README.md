@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 44 — new default-agents-personal-assistant.md with full personal assistant skill roster; workspace-templates-reference.md expanded with full AGENTS.md Red Lines/External-vs-Internal/Group-Chats/Heartbeat details; release-policy.md updated with full NPM workflow inputs table)
+**Last Updated**: 2026-04-07 (Session 45 — new provider-byteplus.md (BytePlus International ARK provider); provider-google.md expanded with detailed Gemini CLI OAuth setup; provider-github-copilot.md updated with copilot-proxy auth choice; providers-reference.md updated with Cerebras provider)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -378,6 +378,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [provider-local-models.md](06-models/provider-local-models.md) | Local models guide: LM Studio recommended setup, hybrid hosted+local config, proxy-style limitations | Verified |
 | [provider-synthetic.md](06-models/provider-synthetic.md) | Synthetic provider: Anthropic-compat API, 21 models (Kimi/GLM/Qwen/Llama/DeepSeek), zero-cost, 524K+ context options | Verified |
 | [provider-opencode-go.md](06-models/provider-opencode-go.md) | OpenCode Go: Go catalog (opencode-go/ prefix), kimi-k2.5/glm-5/minimax-m2.5, shares OPENCODE_API_KEY with Zen catalog | Verified |
+| [provider-byteplus.md](06-models/provider-byteplus.md) | BytePlus International: ARK-based provider for international users, byteplus/byteplus-plan prefixes, Seed/Kimi/GLM catalog, Seedance video gen | Verified |
 | [session-tools-reference.md](06-models/session-tools-reference.md) | Session tools reference: 7 tools (sessions_list/history/send/spawn/yield/subagents/session_status), visibility scoping, orchestration hierarchy | Verified |
 
 ### 07 - Skills

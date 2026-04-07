@@ -1,10 +1,11 @@
 # Providers Reference
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-07 (Session 45 — added Cerebras)
 **Confidence**: Verified (from providers doc) + Community-reported
 **Sources**:
 - https://docs.openclaw.ai/providers
 - https://docs.openclaw.ai/concepts/models
+- https://docs.openclaw.ai/concepts/model-providers
 - https://docs.openclaw.ai/concepts/model-failover
 - https://github.com/openclaw/openclaw (README)
 
@@ -135,6 +136,31 @@ openclaw onboard --provider openai-codex  # initiates OAuth browser flow
 ```
 
 Community recommendation: Put Groq's `llama-3.3-70b-versatile` as the last fallback in your chain — it's near-free, fast, and handles simple queries well when Anthropic/OpenAI are unavailable.
+
+---
+
+### Cerebras
+
+- **Config key**: `cerebras`
+- **Auth types**: API key (`CEREBRAS_API_KEY`)
+- **API style**: OpenAI-compatible
+- **Base URL**: `https://api.cerebras.ai/v1`
+- **CLI setup**: `openclaw onboard --auth-choice cerebras-api-key`
+- **Strengths**: High-speed inference via Cerebras Wafer-Scale Engine hardware; no dedicated docs page — configured via `models.providers`
+- **Special note**: GLM models on Cerebras use provider-scoped IDs `zai-glm-4.7` and `zai-glm-4.6`
+
+```json5
+{
+  models: {
+    providers: {
+      cerebras: {
+        apiKey: "csk-...",
+        baseUrl: "https://api.cerebras.ai/v1",
+      },
+    },
+  },
+}
+```
 
 ---
 

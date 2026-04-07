@@ -1,9 +1,10 @@
 # GitHub Copilot Provider
 
-**Last Updated**: 2026-04-07 (Session 20)
+**Last Updated**: 2026-04-07 (Session 45)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/github-copilot.md (2026-04-07)
+- https://docs.openclaw.ai/providers/models.md (2026-04-07)
 
 ---
 
@@ -64,9 +65,17 @@ Or in config:
 
 ---
 
-## Option B: Copilot Proxy (VS Code Extension)
+## Option B: Copilot Proxy (VS Code Extension — Native Auth Choice)
 
-The [Copilot Proxy extension](https://marketplace.visualstudio.com/items?itemName=copilot-proxy) exposes a local `/v1` endpoint that proxies requests to GitHub Copilot APIs. Configure OpenClaw to point to this local proxy.
+OpenClaw supports the VS Code Copilot Proxy bridge as a first-class auth choice:
+
+```bash
+openclaw onboard --auth-choice copilot-proxy
+```
+
+This configures OpenClaw to use a locally-running VS Code Copilot Proxy bridge. The extension exposes a local `/v1` endpoint that proxies requests to GitHub Copilot APIs.
+
+For manual configuration, point OpenClaw at the local proxy:
 
 ```json5
 {
