@@ -1,6 +1,6 @@
 # API Usage and Costs
 
-**Last Updated**: 2026-04-07
+**Last Updated**: 2026-04-07 (Session 39)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/reference/api-usage-costs.md
@@ -90,22 +90,22 @@ Uses **embedding APIs** when configured for remote providers:
 
 ### 5. Web Search Tool
 
-`web_search` may incur usage charges depending on your provider:
+`web_search` may incur usage charges depending on your provider. All web search providers now use `plugins.entries.<name>.config.webSearch.*` as the preferred config path (legacy `tools.web.search.*` still works via compatibility shim but is not the recommended surface):
 
-| Provider | API Key | Notes |
-|---------|---------|-------|
-| Brave Search | `BRAVE_API_KEY` | Free tier: $5/month (1,000 requests). Set usage limit in Brave Dashboard to avoid charges. |
-| Exa | `EXA_API_KEY` | Paid API |
-| Firecrawl | `FIRECRAWL_API_KEY` | Paid API |
-| Gemini (Google Search) | `GEMINI_API_KEY` | Paid API |
-| Grok (xAI) | `XAI_API_KEY` | Paid API |
-| Kimi (Moonshot) | `KIMI_API_KEY` | Paid API |
-| MiniMax Search | `MINIMAX_API_KEY` | Paid API |
-| Perplexity | `PERPLEXITY_API_KEY` | Paid API |
-| Tavily | `TAVILY_API_KEY` | Paid API |
+| Provider | Auth | Notes |
+|---------|------|-------|
+| Brave Search | `BRAVE_API_KEY` or `plugins.entries.brave.config.webSearch.apiKey` | Free tier: $5/month (1,000 requests). Set usage limit in Brave Dashboard to avoid charges. |
+| Exa | `EXA_API_KEY` or `plugins.entries.exa.config.webSearch.apiKey` | Paid API |
+| Firecrawl (search) | `FIRECRAWL_API_KEY` or `plugins.entries.firecrawl.config.webSearch.apiKey` | Paid API |
+| Gemini (Google Search) | `GEMINI_API_KEY` or `plugins.entries.google.config.webSearch.apiKey` | Paid API |
+| Grok (xAI) | `XAI_API_KEY` or `plugins.entries.xai.config.webSearch.apiKey` | Paid API |
+| Kimi (Moonshot) | `KIMI_API_KEY`, `MOONSHOT_API_KEY`, or `plugins.entries.moonshot.config.webSearch.apiKey` | Paid API |
+| MiniMax Search | `MINIMAX_CODE_PLAN_KEY`, `MINIMAX_CODING_API_KEY`, `MINIMAX_API_KEY`, or `plugins.entries.minimax.config.webSearch.apiKey` | Paid API |
+| Perplexity | `PERPLEXITY_API_KEY`, `OPENROUTER_API_KEY` (Sonar compat), or `plugins.entries.perplexity.config.webSearch.apiKey` | Native Search API (`pplx-`) returns structured results; OpenRouter key (`sk-or-`) returns AI-synthesized answers |
+| Tavily | `TAVILY_API_KEY` or `plugins.entries.tavily.config.webSearch.apiKey` | Paid API |
 | DuckDuckGo | None | Key-free fallback (unofficial, HTML-based) |
-| SearXNG | `SEARXNG_BASE_URL` | Self-hosted; no hosted API billing |
-| Ollama Web Search | None by default | Key-free; requires reachable Ollama host + `ollama signin` |
+| SearXNG | `SEARXNG_BASE_URL` or `plugins.entries.searxng.config.webSearch.baseUrl` | Self-hosted; no hosted API billing |
+| Ollama Web Search | None by default | Key-free; requires reachable Ollama host + `ollama signin`; can reuse Ollama bearer auth when the host requires it |
 
 ### 6. Web Fetch Tool (Firecrawl)
 

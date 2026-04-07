@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 38 — added node-js-requirements.md, pi-integration-architecture.md, date-time-config.md; expanded logging-guide.md with OTel/diagnostics export; added contributing-threat-model.md to security section)
+**Last Updated**: 2026-04-07 (Session 39 — added search-perplexity.md; updated api-usage-costs.md with plugins.entries.* config paths for all web search providers)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -262,6 +262,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [search-grok.md](03-optimal-setups/search-grok.md) | Grok Search: xAI web-grounded answers, x_search integration for Twitter/X posts, XAI_API_KEY setup | Verified |
 | [search-kimi.md](03-optimal-setups/search-kimi.md) | Kimi Search: Moonshot web search, China/international region setup, kimi-k2.5 model, baseUrl inheritance | Verified |
 | [search-ollama.md](03-optimal-setups/search-ollama.md) | Ollama Web Search: key-free setup, ollama signin requirement, experimental endpoint, host config reuse | Verified |
+| [search-perplexity.md](03-optimal-setups/search-perplexity.md) | Perplexity Search: native Search API vs OpenRouter/Sonar compat, transport auto-selection, all tool parameters (country/language/freshness/date/domain), domain filter rules | Verified |
 | [search-searxng.md](03-optimal-setups/search-searxng.md) | SearXNG Search: self-hosted key-free provider, Docker setup, categories/language config, auto-detection last | Verified |
 
 ### 04 - Security

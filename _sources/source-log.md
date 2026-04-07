@@ -4,6 +4,42 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 39 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai
+**Research method**: Re-fetched full llms.txt; systematically compared all URLs against existing KB files; identified missing Perplexity Search tool page and stale api-usage-costs.md web search section; fetched official pages to verify and fill gaps
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked; confirmed KB comprehensive; identified missing `tools/perplexity-search.md` and outdated plugin config paths in api-usage-costs.md |
+| https://docs.openclaw.ai/tools/perplexity-search.md | 2026-04-07 | Perplexity Search: native Search API vs OpenRouter/Sonar compat, transport auto-selection by key prefix, all tool parameters (country/language/freshness/date/domain filters, max_tokens, max_tokens_per_page), domain filter rules, config examples |
+| https://docs.openclaw.ai/reference/api-usage-costs.md | 2026-04-07 | Updated web search key table: all providers now use `plugins.entries.*` config paths; MiniMax has 3 key variants (CODE_PLAN/CODING_API/API); Perplexity accepts OPENROUTER_API_KEY for Sonar compat; legacy `tools.web.search.*` paths still work via compat shim |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/search-perplexity.md | Perplexity Search: native API vs Sonar/OpenRouter compat, transport auto-selection, all tool parameters and filter options, usage examples, domain filter rules |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/api-usage-costs.md | Updated web search table: added `plugins.entries.*` config paths for all providers; expanded MiniMax key variants; added OPENROUTER_API_KEY for Perplexity Sonar; added note about legacy `tools.web.search.*` compat shim |
+
+**Total files after Session 39**: ~383 files (1 new file, 2 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ Perplexity Search tool page (native Search API, Sonar compat, all parameters)
+- ✅ Web search provider config paths updated to `plugins.entries.*` structure
+- ✅ MiniMax key variants documented (MINIMAX_CODE_PLAN_KEY, MINIMAX_CODING_API_KEY, MINIMAX_API_KEY)
+
+---
+
 ## Session 38 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai
