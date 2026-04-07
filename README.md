@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 36 — 16 new docs: soul-md-guide.md, features-overview.md, installer-internals.md, updating-guide.md, matrix-migration.md, workspace-templates-reference.md, media-overview.md, remote-gateway-setup.md, search-brave.md, search-duckduckgo.md, search-exa.md, search-gemini.md, search-grok.md, search-kimi.md, search-ollama.md, search-searxng.md; updated transcript-hygiene.md)
+**Last Updated**: 2026-04-07 (Session 37 — updated community-showcase.md with 30+ official showcase projects; updated lore.md with credits/etymology section; fixed personal-finance.md deprecated heartbeat.quiet → activeHours)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -72,7 +72,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [install-fly.md](01-getting-started/install-fly.md) | Fly.io deployment: persistent volume, fly.toml config, secrets setup, private hardened deployment option | Verified |
 | [onboarding-cli.md](01-getting-started/onboarding-cli.md) | CLI onboarding: QuickStart vs Advanced mode, all 7 steps, remote mode, re-run behavior, non-interactive flags | Verified |
 | [bootstrapping.md](01-getting-started/bootstrapping.md) | Agent bootstrapping: first-run workspace seeding, Q&A ritual, AGENTS.md/SOUL.md/USER.md creation | Verified |
-| [lore.md](01-getting-started/lore.md) | OpenClaw lore: project history, name evolution (Clawd→Molty→OpenClaw), The Great Molt, key figures, community philosophy | Verified |
+| [lore.md](01-getting-started/lore.md) | OpenClaw lore: project history, name evolution (Clawd→Molty→OpenClaw), The Great Molt, key figures, community philosophy, name etymology (CLAW+TARDIS), core contributors | Verified |
 | [onboarding-overview.md](01-getting-started/onboarding-overview.md) | Onboarding overview: CLI vs macOS App paths, what gets configured, custom providers, next steps | Verified |
 | [channel-imessage.md](01-getting-started/channel-imessage.md) | iMessage channel (legacy): imsg JSON-RPC integration, local and remote Mac setup, access control, pairing | Verified |
 | [channel-bluebubbles.md](01-getting-started/channel-bluebubbles.md) | BlueBubbles channel (recommended iMessage): HTTP server setup, webhook auth, full feature matrix, Tailscale setup | Verified |
@@ -406,8 +406,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [development-workflows.md](08-creative-use-cases/development-workflows.md) | Dev assistant workflows with Claude Code/Codex | Complete |
 | [research-assistant.md](08-creative-use-cases/research-assistant.md) | Using OpenClaw as a research tool | Complete |
 | [home-automation.md](08-creative-use-cases/home-automation.md) | Home automation integrations | Complete |
-| [community-showcase.md](08-creative-use-cases/community-showcase.md) | Notable community use case examples | Complete |
-| [personal-finance.md](08-creative-use-cases/personal-finance.md) | Finance/business automation — autonomous dispute resolution, etc. | Community-reported |
+| [community-showcase.md](08-creative-use-cases/community-showcase.md) | Official showcase: 30+ community projects across dev/automation/knowledge/voice/hardware categories; YouTube walkthroughs; submission guide | Verified |
+| [personal-finance.md](08-creative-use-cases/personal-finance.md) | Finance/business automation: autonomous dispute resolution, invoice tracking, market research cron, business comms; config patterns verified | Verified |
 | [media-generation.md](08-creative-use-cases/media-generation.md) | Image/video/music generation and TTS: all providers, async flow, ComfyUI local hosting | Verified |
 | [image-generation-guide.md](08-creative-use-cases/image-generation-guide.md) | Image generation deep dive: 6 providers, params, editing, capability matrix, fallback order | Verified |
 | [video-generation-guide.md](08-creative-use-cases/video-generation-guide.md) | Video generation deep dive: 12 providers, 3 runtime modes, async lifecycle, capability matrix | Verified |

@@ -4,6 +4,36 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 37 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai
+**Research method**: Compared llms.txt against existing KB; fetched official showcase and credits pages; identified 3 out-of-date documents needing update
+**Focus areas**: community-showcase.md (major expansion with 30+ official projects), lore.md (credits/etymology from reference/credits.md), personal-finance.md (deprecated config fix)
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Re-checked index; confirmed KB comprehensive; identified showcase page as significantly richer than existing doc |
+| https://docs.openclaw.ai/start/showcase.md | 2026-04-07 | 30+ community projects in 8 categories; 3 YouTube walkthroughs; project submission guide; community skill links |
+| https://docs.openclaw.ai/reference/credits.md | 2026-04-07 | Name etymology (OpenClaw = CLAW + TARDIS), creator credits, 3 core contributors, MIT license, tagline |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 08-creative-use-cases/community-showcase.md | Complete rewrite — replaced 8 testimonials with 30+ official showcase projects across 8 categories; added YouTube walkthroughs, ClawHub links, submission guide; upgraded confidence to Verified |
+| 01-getting-started/lore.md | Added name etymology section (OpenClaw = CLAW + TARDIS) and credits table (6 named contributors) from reference/credits.md |
+| 08-creative-use-cases/personal-finance.md | Fixed deprecated `heartbeat.quiet` config key → `heartbeat.activeHours`; upgraded confidence from Community-reported to Verified |
+
+**Total files after Session 37**: ~377 files (no new files, 3 updated)
+
+**Key areas now RESOLVED**:
+- ✅ Community showcase fully updated to official showcase page (30+ projects vs previous 8 testimonials)
+- ✅ Name etymology documented: OpenClaw = CLAW + TARDIS
+- ✅ Core contributors list added to lore.md (Steinberger, Zechner, Vovshin, Iacovino, Koc)
+- ✅ personal-finance.md config corrected (heartbeat.activeHours, not heartbeat.quiet)
+
+---
+
 ## Session 36 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)

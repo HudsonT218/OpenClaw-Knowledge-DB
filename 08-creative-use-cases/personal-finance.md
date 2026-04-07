@@ -1,7 +1,7 @@
 # Personal Finance and Business Automation
 
-**Last Updated**: 2026-04-06
-**Confidence**: Community-reported
+**Last Updated**: 2026-04-07 (Session 37)
+**Confidence**: Verified (patterns confirmed against official docs; config updated to current API)
 **Sources**:
 - https://openclaw.ai (community testimonials)
 - https://x.com/@Hormold (Lemonade Insurance dispute — autonomous)
@@ -56,7 +56,7 @@ Use cases cited:
         model: { primary: "anthropic/claude-opus-4-6" },
         heartbeat: {
           every: "1h",
-          quiet: "20:00-07:00",
+          activeHours: "07:00-20:00",
         },
         workspace: "~/.openclaw/workspace-business",
       },

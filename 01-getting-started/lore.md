@@ -1,9 +1,10 @@
 # OpenClaw Lore
 
-**Last Updated**: 2026-04-07 (Session 20)
+**Last Updated**: 2026-04-07 (Session 37)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/start/lore.md (2026-04-07)
+- https://docs.openclaw.ai/reference/credits.md (2026-04-07)
 
 ---
 
@@ -74,3 +75,28 @@ The lobster/crustacean theme permeates OpenClaw's culture:
 - The `clawhub` is the community skill registry
 
 OpenClaw represents the idea that your AI assistant should be yours — running on your hardware, with your data, under your control. The claw is the law.
+
+---
+
+## Name Etymology
+
+**OpenClaw = CLAW + TARDIS** — because every space lobster needs a time and space machine.
+
+The name is both a pun on the lobster claw and an acronym-like nod to expansiveness: the TARDIS is bigger on the inside, and OpenClaw is meant to be bigger than it looks.
+
+---
+
+## Credits & Core Contributors
+
+| Name | Handle | Role |
+|------|--------|------|
+| Peter Steinberger | [@steipete](https://x.com/steipete) | Creator, lobster whisperer |
+| Mario Zechner | [@badlogicc](https://x.com/badlogicgames) | Pi creator, security pen tester |
+| Clawd | — | The space lobster who demanded a better name |
+| Maxim Vovshin | @Hyaxia | Blogwatcher skill |
+| Nacho Iacovino | @nachoiacovino | Location parsing (Telegram and WhatsApp) |
+| Vincent Koc | [@vincentkoc](https://github.com/vincentkoc) | Agents, Telemetry, Hooks, Security |
+
+**License**: MIT — Free as a lobster in the ocean.
+
+> "We are all just playing with our own prompts." — An AI, probably high on tokens
