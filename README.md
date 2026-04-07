@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 45 — new provider-byteplus.md (BytePlus International ARK provider); provider-google.md expanded with detailed Gemini CLI OAuth setup; provider-github-copilot.md updated with copilot-proxy auth choice; providers-reference.md updated with Cerebras provider)
+**Last Updated**: 2026-04-07 (Session 46 — corrected Cloudflare AI Gateway non-interactive flags; corrected Vercel AI Gateway auth-choice; expanded tui-guide.md with full slash commands, all CLI options, terminal colors, and connection details)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai

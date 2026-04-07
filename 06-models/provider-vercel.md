@@ -1,6 +1,6 @@
 # Vercel AI Gateway Provider
 
-**Last Updated**: 2026-04-07 (Session 25)
+**Last Updated**: 2026-04-07 (Session 46 — corrected auth-choice flag name)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/vercel-ai-gateway.md (2026-04-07)
@@ -29,7 +29,7 @@ Vercel AI Gateway aggregates hundreds of AI models behind a single endpoint with
 Interactive:
 
 ```bash
-openclaw onboard --auth-choice vercel-ai-gateway-api-key
+openclaw onboard --auth-choice ai-gateway-api-key
 ```
 
 Non-interactive:
@@ -37,7 +37,7 @@ Non-interactive:
 ```bash
 openclaw onboard --non-interactive \
   --mode local \
-  --auth-choice vercel-ai-gateway-api-key \
+  --auth-choice ai-gateway-api-key \
   --ai-gateway-api-key "$AI_GATEWAY_API_KEY"
 ```
 

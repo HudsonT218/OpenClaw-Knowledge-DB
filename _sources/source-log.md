@@ -4,6 +4,39 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 46 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched full llms.txt; compared all provider and tool docs against existing KB; found two accuracy bugs in provider docs and significant gaps in tui-guide.md
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — confirmed KB at ~389 files; identified accuracy bugs in provider-cloudflare and provider-vercel |
+| https://docs.openclaw.ai/providers/cloudflare-ai-gateway.md | 2026-04-07 | **Accuracy fix**: non-interactive flags are `--cloudflare-ai-gateway-account-id` and `--cloudflare-ai-gateway-gateway-id` (KB had shorter incorrect names) |
+| https://docs.openclaw.ai/providers/vercel-ai-gateway.md | 2026-04-07 | **Accuracy fix**: auth-choice is `ai-gateway-api-key` not `vercel-ai-gateway-api-key` (both interactive and non-interactive) |
+| https://docs.openclaw.ai/web/tui.md | 2026-04-07 | Full TUI reference: all keyboard shortcuts (Ctrl+C, Ctrl+T missing from KB), full slash command table with options (/think off\|minimal\|low\|medium\|high, /fast status\|on\|off, /verbose on\|full\|off, /reasoning on\|off\|stream, /usage off\|tokens\|full, /elevated on\|off\|ask\|full, /activation mention\|always), all CLI flags (--password, --session, --thinking, --message, --timeout-ms, --history-limit), terminal color env vars (OPENCLAW_THEME=light\|dark), connection registration detail (mode: "tui") |
+
+**Documents updated** (accuracy corrections + expansions):
+
+| File | What Changed |
+|------|-------------|
+| 06-models/provider-cloudflare.md | **Critical fix**: non-interactive flags corrected — `--cloudflare-account-id` → `--cloudflare-ai-gateway-account-id`; `--cloudflare-gateway-id` → `--cloudflare-ai-gateway-gateway-id` |
+| 06-models/provider-vercel.md | **Critical fix**: auth-choice corrected — `vercel-ai-gateway-api-key` → `ai-gateway-api-key` (both interactive and non-interactive examples) |
+| 03-optimal-setups/tui-guide.md | Major expansion: added `--password` flag; added Ctrl+C (clear input) and Ctrl+T (toggle thinking) shortcuts; expanded all slash commands with their option values; added `/elevated`, `/activation`, `/usage`, `/settings` commands; added all 9 CLI options table; added terminal colors section (OPENCLAW_THEME); added connection details (mode: "tui"); added history+streaming section |
+
+**Total files after Session 46**: ~389 files (0 new, 3 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ provider-cloudflare.md flags corrected (`--cloudflare-ai-gateway-account-id`, `--cloudflare-ai-gateway-gateway-id`)
+- ✅ provider-vercel.md auth-choice corrected (`ai-gateway-api-key`)
+- ✅ tui-guide.md expanded to full coverage (shortcuts, slash command options, all CLI flags, terminal colors, connection details)
+
+---
+
 ## Session 45 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)

@@ -1,6 +1,6 @@
 # Cloudflare AI Gateway Provider
 
-**Last Updated**: 2026-04-07 (Session 25)
+**Last Updated**: 2026-04-07 (Session 46 — corrected non-interactive flag names)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/providers/cloudflare-ai-gateway.md (2026-04-07)
@@ -39,8 +39,8 @@ Non-interactive:
 openclaw onboard --non-interactive \
   --mode local \
   --auth-choice cloudflare-ai-gateway-api-key \
-  --cloudflare-account-id "YOUR_ACCOUNT_ID" \
-  --cloudflare-gateway-id "YOUR_GATEWAY_ID" \
+  --cloudflare-ai-gateway-account-id "YOUR_ACCOUNT_ID" \
+  --cloudflare-ai-gateway-gateway-id "YOUR_GATEWAY_ID" \
   --cloudflare-ai-gateway-api-key "YOUR_ANTHROPIC_KEY"
 ```
 
