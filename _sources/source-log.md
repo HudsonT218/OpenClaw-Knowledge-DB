@@ -4,6 +4,88 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 31 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai
+**Research method**: Cross-referenced full llms.txt URL list against existing KB files; found 40+ previously-404 pages now live; fetched 18 pages across parallel batches
+**Focus areas**: macOS platform subpages (10 new pages), CLI command pages now live, plugin SDK migration/setup, browser troubleshooting (Linux + WSL2), channel groups policy, install channels, Matrix migration, node troubleshooting, CI pipeline, gateway discovery, ClawHub CLI, creating skills
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — 40+ previously-404 pages now live, especially mac/*, cli/*, tools/browser-*, plugins/sdk-*, channels/groups, install/development-channels, install/migrating-matrix, nodes/troubleshooting, ci.md, gateway/discovery |
+| https://docs.openclaw.ai/platforms/macos.md | 2026-04-07 | macOS overview: local/remote modes, capabilities, deep links, launchd management, version compatibility |
+| https://docs.openclaw.ai/platforms/mac/bundled-gateway.md | 2026-04-07 | Bundled gateway: external CLI requirement (no bundled Node), LaunchAgent label/plist path, attach-to-existing behavior |
+| https://docs.openclaw.ai/platforms/mac/signing.md | 2026-04-07 | Signing: package-mac-app.sh, stable debug bundle ID, build metadata (timestamp+commit), SIGN_IDENTITY/ALLOW_ADHOC_SIGNING/SKIP_TEAM_ID_CHECK vars, ad-hoc caveats |
+| https://docs.openclaw.ai/platforms/mac/voice-overlay.md | 2026-04-07 | Voice overlay: VoiceSessionCoordinator, session adoption (wake-word + push-to-talk merges), cooldown, debugging with `log stream` |
+| https://docs.openclaw.ai/platforms/mac/xpc.md | 2026-04-07 | XPC/IPC: Unix socket, Gateway+node transport, IPC channel for exec approvals, PeekabooBridge, security measures (0600/peer-UID/HMAC/TeamID) |
+| https://docs.openclaw.ai/platforms/mac/health.md | 2026-04-07 | Health checks: menu bar status dot (green/orange/red), Settings health card, channels tab (WhatsApp/Telegram probe), 60s auto-probe via ShellExecutor |
+| https://docs.openclaw.ai/platforms/mac/logging.md | 2026-04-07 | Logging: rolling diagnostics JSONL at ~/Library/Logs/OpenClaw/, unified logging plist override for private data, log locations table |
+| https://docs.openclaw.ai/platforms/mac/remote.md | 2026-04-07 | Remote control: SSH tunnel vs direct WS, Settings setup, PATH for non-interactive shells (exit code 127), WebChat forwarding, TCC for remote node |
+| https://docs.openclaw.ai/platforms/mac/webchat.md | 2026-04-07 | Native WebChat: SwiftUI component, local/remote connection modes, main session default, Gateway WS methods, --webchat CLI flag |
+| https://docs.openclaw.ai/channels/groups.md | 2026-04-07 | Group access policies: groupPolicy (open/allowlist/disabled), groupAllowFrom, mention gating default, DM vs group auth distinction |
+| https://docs.openclaw.ai/install/development-channels.md | 2026-04-07 | Dev channels: stable/beta/dev npm dist-tags, --channel persistence, --tag one-time, downgrade protection, plugin sync, macOS app availability |
+| https://docs.openclaw.ai/install/migrating-matrix.md | 2026-04-07 | Matrix migration: in-place upgrade (no renames needed), auto-migration scope, encrypted state recovery, doctor flow, common messages |
+| https://docs.openclaw.ai/nodes/troubleshooting.md | 2026-04-07 | Node troubleshooting: command ladder, three-layer auth (pairing/policy/exec), foreground requirements, permissions matrix, 15+ error codes |
+| https://docs.openclaw.ai/ci.md | 2026-04-07 | CI pipeline: 16 jobs, scope detection (ci-changed-scope.mjs), fail-fast ordering, Ubuntu/Windows/macOS runners |
+| https://docs.openclaw.ai/gateway/discovery.md | 2026-04-07 | Gateway discovery: Bonjour _openclaw-gw._tcp, TXT records as hints only, Tailnet MagicDNS, transport priority, security model |
+| https://docs.openclaw.ai/tools/browser-linux-troubleshooting.md | 2026-04-07 | Browser Linux: snap Chromium conflict, .deb Chrome fix, executablePath config, attachOnly+systemd workaround, CDP vs user profile feature matrix |
+| https://docs.openclaw.ai/tools/browser-wsl2-windows-remote-cdp-troubleshooting.md | 2026-04-07 | Browser WSL2: split-host architecture, 5-layer validation (Windows CDP → WSL2 → config → Control UI → e2e), use localhost not LAN IP rule |
+| https://docs.openclaw.ai/tools/clawhub.md | 2026-04-07 | ClawHub CLI: separate CLI for publishing, openclaw skills search/install, vector search, CLAWHUB_NO_TELEMETRY, ClawHub-first then npm fallback |
+| https://docs.openclaw.ai/tools/creating-skills.md | 2026-04-07 | Creating skills: SKILL.md format (name/description required), requires.bins/config, skill precedence (workspace > extra > bundled), /new to reload |
+| https://docs.openclaw.ai/plugins/sdk-migration.md | 2026-04-07 | Plugin SDK migration: plugin-sdk/compat + extension-api deprecated, focused imports table, extension-api migration table, removal timeline, suppress warnings env vars |
+| https://docs.openclaw.ai/plugins/sdk-setup.md | 2026-04-07 | Plugin SDK setup: package.json openclaw fields (extensions/setupEntry/channel/install/startup), manifest schema, channel config schema, setup wizards, deferred loading |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/macos-overview.md | macOS platform overview: modes, capabilities, launchd, deep links, version compat |
+| 01-getting-started/macos-bundled-gateway.md | macOS Gateway: external CLI requirement, LaunchAgent, version compat |
+| 01-getting-started/macos-signing.md | macOS signing: package script, metadata, ad-hoc caveats, TCC stability |
+| 01-getting-started/macos-voice-overlay.md | Voice overlay: session coordinator, adoption model, cooldown, debugging |
+| 01-getting-started/macos-xpc-ipc.md | XPC/IPC: Unix socket architecture, exec approval flow, security measures |
+| 01-getting-started/macos-health.md | Health checks: menu bar, Settings card, channels tab, probe mechanism |
+| 01-getting-started/macos-logging.md | macOS logging: rolling JSONL diagnostics, unified logging private data unredaction |
+| 01-getting-started/macos-remote-control.md | Remote control: SSH tunnel vs direct WS, setup, PATH issue, WebChat |
+| 01-getting-started/macos-webchat.md | Native WebChat: SwiftUI, connection modes, Gateway WS methods |
+| 01-getting-started/channel-groups-policy.md | Group access policies: groupPolicy, mention gating, DM vs group auth |
+| 01-getting-started/install-development-channels.md | Dev/beta channels: stable/beta/dev, --channel, --tag, dry-run, plugin sync |
+| 01-getting-started/install-migrating-matrix.md | Matrix migration: auto upgrade, encrypted state recovery, doctor flow |
+| 01-getting-started/nodes-troubleshooting.md | Node troubleshooting: command ladder, three-layer auth, error codes |
+| 03-optimal-setups/ci-integration.md | CI pipeline: 16 jobs, scope detection, fail-fast order, local replication |
+| 03-optimal-setups/gateway-discovery.md | Gateway discovery: Bonjour, Tailnet, SSH, transport priority, security |
+| 03-optimal-setups/browser-linux-troubleshooting.md | Browser Linux: snap conflict, .deb fix, attachOnly, CDP vs user profile |
+| 03-optimal-setups/browser-wsl2-troubleshooting.md | Browser WSL2/Windows: 5-layer validation, remote CDP, common errors |
+| 07-skills/clawhub-cli.md | ClawHub CLI: publishing, search, auth, env vars, ClawHub-first fallback |
+| 07-skills/creating-skills-guide.md | Creating skills: SKILL.md format, metadata, precedence, publishing |
+| 07-skills/plugin-sdk-migration.md | Plugin SDK migration: compat deprecation, focused imports, removal timeline |
+| 07-skills/plugin-sdk-setup-config.md | Plugin SDK setup: package.json, manifest, setup-entry, config schema, wizards |
+
+**Total files after Session 31**: 330 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+- CLI individual command pages: `/cli/*` pages exist in llms.txt but were not fetched this session (50+ pages)
+- Some mac/* subpages still not fetched this session: mac/icon, mac/child-process, mac/skills, mac/voicewake
+
+**Key areas now RESOLVED**:
+- ✅ macOS platform overview and 9 macOS subpages (bundled-gateway, signing, voice-overlay, xpc-ipc, health, logging, remote-control, webchat)
+- ✅ Channel group access policies
+- ✅ Development/beta release channels
+- ✅ Matrix plugin migration guide
+- ✅ Node troubleshooting (three-layer auth model)
+- ✅ CI pipeline reference
+- ✅ Gateway discovery and transports
+- ✅ Browser Linux troubleshooting (snap Chromium conflict)
+- ✅ Browser WSL2/Windows CDP troubleshooting
+- ✅ ClawHub CLI reference
+- ✅ Creating custom skills guide
+- ✅ Plugin SDK migration from deprecated compat/extension-api
+- ✅ Plugin SDK setup and config (package.json, manifest, setup-entry)
+
+---
+
 ## Session 30 Sources: 2026-04-07
 
 **Tools used**: WebFetch — live scraping of docs.openclaw.ai

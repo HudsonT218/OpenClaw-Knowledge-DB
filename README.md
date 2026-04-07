@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 30 — 9 new docs: install-nix, channel-pairing, channel-group-messages, channel-troubleshooting, install-docker-vm-runtime, macos-permissions, skills-config-reference, session-management-compaction; updated search-providers-reference + environment-variables)
+**Last Updated**: 2026-04-07 (Session 31 — 19 new docs: macOS platform subpages (overview, bundled-gateway, signing, voice-overlay, xpc-ipc, health, logging, remote-control, webchat), channel-groups-policy, install-development-channels, install-migrating-matrix, nodes-troubleshooting, ci-integration, gateway-discovery, browser-linux-troubleshooting, browser-wsl2-troubleshooting, clawhub-cli, creating-skills-guide, plugin-sdk-migration, plugin-sdk-setup-config)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -103,6 +103,19 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-troubleshooting.md](01-getting-started/channel-troubleshooting.md) | Channel troubleshooting: diagnostic sequence, platform-specific fixes (WhatsApp/Telegram/Discord/Slack/Signal/Matrix/QQ) | Verified |
 | [install-docker-vm-runtime.md](01-getting-started/install-docker-vm-runtime.md) | Docker VM runtime: building custom images with external binaries, persistence architecture, ARM notes, update workflow | Verified |
 | [macos-permissions.md](01-getting-started/macos-permissions.md) | macOS permissions: stable identity requirements, permission types, troubleshooting missing dialogs, TCC reset, file access | Verified |
+| [macos-overview.md](01-getting-started/macos-overview.md) | macOS platform overview: local/remote modes, core capabilities, launchd management, deep links, version compatibility | Verified |
+| [macos-bundled-gateway.md](01-getting-started/macos-bundled-gateway.md) | macOS Gateway setup: external CLI requirement, LaunchAgent management, version compatibility, smoke check | Verified |
+| [macos-signing.md](01-getting-started/macos-signing.md) | macOS app signing: package script, build metadata, ad-hoc signing caveats, TCC permission stability | Verified |
+| [macos-voice-overlay.md](01-getting-started/macos-voice-overlay.md) | macOS voice overlay: session coordinator, wake-word + push-to-talk adoption, cooldown, debugging | Verified |
+| [macos-xpc-ipc.md](01-getting-started/macos-xpc-ipc.md) | macOS IPC (XPC): Unix socket architecture, exec approval flow, PeekabooBridge, security measures | Verified |
+| [macos-health.md](01-getting-started/macos-health.md) | macOS health checks: menu bar indicators, Settings health card, channels tab, probe mechanism | Verified |
+| [macos-logging.md](01-getting-started/macos-logging.md) | macOS diagnostics logging: rolling file log, unified logging private data, plist config, log locations | Verified |
+| [macos-remote-control.md](01-getting-started/macos-remote-control.md) | macOS remote control: SSH tunnel vs direct WS, setup steps, WebChat, TCC requirements for remote node | Verified |
+| [macos-webchat.md](01-getting-started/macos-webchat.md) | macOS native WebChat: SwiftUI component, connection modes, session behavior, Gateway WS methods | Verified |
+| [channel-groups-policy.md](01-getting-started/channel-groups-policy.md) | Channel group access policies: groupPolicy (open/allowlist/disabled), mention gating, per-group customization | Verified |
+| [install-development-channels.md](01-getting-started/install-development-channels.md) | Development/beta release channels: stable/beta/dev, --channel flag, --tag one-time, dry-run, plugin sync | Verified |
+| [install-migrating-matrix.md](01-getting-started/install-migrating-matrix.md) | Matrix plugin migration: in-place upgrade, auto migration, encrypted state recovery, common messages | Verified |
+| [nodes-troubleshooting.md](01-getting-started/nodes-troubleshooting.md) | Node troubleshooting: command ladder, three-layer auth, foreground requirements, permissions matrix, error codes | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -202,6 +215,10 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [logging-guide.md](03-optimal-setups/logging-guide.md) | Logging configuration: file paths, levels, console styles (pretty/compact/json), JSONL format, sensitive data redaction | Verified |
 | [llm-task-tool.md](03-optimal-setups/llm-task-tool.md) | LLM Task tool: JSON-only LLM calls with schema validation, allowedModels, Lobster workflow integration, security model | Verified |
 | [skills-config-reference.md](03-optimal-setups/skills-config-reference.md) | Skills config: load.extraDirs/watch, install.nodeManager, per-agent allow lists, per-skill env/apiKey, sandboxed skills | Verified |
+| [ci-integration.md](03-optimal-setups/ci-integration.md) | CI pipeline: 16 jobs, scope detection, fail-fast order, runner types, local CI replication | Verified |
+| [gateway-discovery.md](03-optimal-setups/gateway-discovery.md) | Gateway discovery and transports: Bonjour DNS-SD, Tailnet MagicDNS, SSH fallback, transport priority, security model | Verified |
+| [browser-linux-troubleshooting.md](03-optimal-setups/browser-linux-troubleshooting.md) | Browser tool Linux troubleshooting: snap Chromium conflict, .deb Chrome fix, attachOnly config, CDP vs user profile | Verified |
+| [browser-wsl2-troubleshooting.md](03-optimal-setups/browser-wsl2-troubleshooting.md) | Browser tool WSL2/Windows troubleshooting: split-host CDP, 5-layer validation, common errors, quick checklist | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -332,6 +349,10 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [voice-call-plugin.md](07-skills/voice-call-plugin.md) | Voice Call plugin: 4 providers (Twilio/Telnyx/Plivo/Mock), streaming transcription, inbound policy, CLI commands, webhook security | Verified |
 | [plugin-bundles.md](07-skills/plugin-bundles.md) | Plugin bundles: external format mapping (Codex/Claude/Cursor), supported mappings, security model, install workflow | Verified |
 | [plugin-sdk-testing.md](07-skills/plugin-sdk-testing.md) | Plugin SDK testing: Vitest utilities, installCommonResolveTargetErrorCases, channel/provider testing patterns, linting rules | Verified |
+| [plugin-sdk-migration.md](07-skills/plugin-sdk-migration.md) | Plugin SDK migration: compat/extension-api deprecation, focused imports, extension-api migration table, removal timeline | Verified |
+| [plugin-sdk-setup-config.md](07-skills/plugin-sdk-setup-config.md) | Plugin SDK setup and config: package.json openclaw fields, manifest, setup-entry, config schema, setup wizards, publishing | Verified |
+| [clawhub-cli.md](07-skills/clawhub-cli.md) | ClawHub CLI: publishing skills/plugins, search, auth, environment variables, ClawHub vs npm fallback | Verified |
+| [creating-skills-guide.md](07-skills/creating-skills-guide.md) | Creating custom skills: SKILL.md format, metadata fields, precedence, writing guidelines, ClawHub publishing | Verified |
 | [zalouser-plugin.md](07-skills/zalouser-plugin.md) | Zalo Personal plugin: unofficial zca-js automation, npm install, login/logout, message/image/friend/group operations | Verified |
 | [webhooks-plugin.md](07-skills/webhooks-plugin.md) | Webhooks plugin: authenticated HTTP routes → TaskFlows, 13 actions (create_flow/run_task/etc.), SecretRef secrets | Verified |
 
