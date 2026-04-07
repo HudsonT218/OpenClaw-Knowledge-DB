@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 11 — 7 new docs: nodes guide, macOS companion, CLI reference, secrets management, OAuth guide, usage tracking, typing indicators)
+**Last Updated**: 2026-04-07 (Session 12 — 4 new docs: Android companion, iOS companion, Linux setup, Bonjour discovery)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -33,6 +33,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [persona-files.md](01-getting-started/persona-files.md) | SOUL.md, AGENTS.md, USER.md — format, examples, and best practices | Verified + Community |
 | [nodes-guide.md](01-getting-started/nodes-guide.md) | Node hosts (iOS/Android/macOS/headless): pairing, canvas, camera, screen recording, location, Android features, exec routing | Verified |
 | [macos-companion.md](01-getting-started/macos-companion.md) | macOS menu bar app: local/remote mode, launchd, node capabilities, exec approvals, deep links, SSH tunnels | Verified |
+| [ios-companion.md](01-getting-started/ios-companion.md) | iOS companion node: canvas, voice wake, discovery paths, relay-backed push, APNs config, common errors | Verified |
+| [android-companion.md](01-getting-started/android-companion.md) | Android companion node: canvas, camera, notification forwarding, SMS/contacts/calendar, assistant entrypoints | Verified |
+| [linux-setup.md](01-getting-started/linux-setup.md) | Linux gateway: VPS quick path, systemd user unit, service install options, Node vs Bun note | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -70,6 +73,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [mcp-integration.md](03-optimal-setups/mcp-integration.md) | MCP integration via mcporter bridge: why bridge model, setup, call syntax, OAuth, integration patterns, exec config | Verified |
 | [cli-reference.md](03-optimal-setups/cli-reference.md) | Complete CLI reference: all commands with flags, global options, command tree, RPC calls, browser/node/models/cron/security commands | Verified |
 | [typing-indicators.md](03-optimal-setups/typing-indicators.md) | Typing indicators: modes (never/instant/thinking/message), typingIntervalSeconds config, per-session override | Verified |
+| [bonjour-discovery.md](03-optimal-setups/bonjour-discovery.md) | Bonjour/mDNS discovery: LAN auto-discovery, wide-area over Tailscale, TXT keys, debugging, common failures | Verified |
 
 ### 04 - Security
 | File | Description | Status |

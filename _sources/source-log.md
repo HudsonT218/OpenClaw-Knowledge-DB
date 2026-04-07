@@ -4,6 +4,42 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 12 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/platforms/android | 2026-04-07 | Full Android companion guide: role (node, not gateway), connection runbook (mDNS/NSD + WebSocket), prerequisites, connect flow, canvas/A2UI, camera commands, voice, Android command surface (device/notifications/contacts/SMS/calendar/photos/motion), assistant entrypoints, notification forwarding config |
+| https://docs.openclaw.ai/platforms/ios | 2026-04-07 | Full iOS companion guide: what it does, requirements, quick start, relay-backed push (App Attest, gateway delegation, APNs), discovery paths (Bonjour/Tailnet/manual), canvas + A2UI (WKWebView), voice wake + talk mode, common errors |
+| https://docs.openclaw.ai/platforms/linux | 2026-04-07 | Linux platform guide: Node vs Bun recommendation, VPS quick path (5 steps), service install options (3 methods), systemd user unit config, useful systemd commands, supported VPS providers |
+| https://docs.openclaw.ai/gateway/bonjour | 2026-04-07 | Bonjour/mDNS discovery: LAN-only multicast, wide-area Bonjour over Tailscale (unicast DNS-SD), `openclaw dns setup --apply`, Tailscale split DNS config, TXT record keys (14 keys), security notes, debugging tools (macOS dns-sd, gateway logs, iOS Discovery Debug Logs), common failure modes, escape sequences, disable/config options |
+
+---
+
+## Session 12 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping of docs.openclaw.ai
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Platform companion apps (Android, iOS, Linux) and Bonjour/mDNS discovery — all 4 pages were accessible but undocumented
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/android-companion.md | Android app guide: node role, connection runbook, canvas, camera, voice, Android command families, notification forwarding |
+| 01-getting-started/ios-companion.md | iOS app guide: node role, quick start, relay-backed push flow, discovery paths, canvas + A2UI, common errors |
+| 01-getting-started/linux-setup.md | Linux gateway: VPS quick path, 3 service install methods, minimal systemd user unit, no companion app note |
+| 03-optimal-setups/bonjour-discovery.md | Full Bonjour reference: mDNS, wide-area over Tailscale, CoreDNS setup, TXT keys, security notes, debug tools |
+
+**Total files after Session 12**: 108 files
+
+**URLs returning 404** (still not published):
+- docs.openclaw.ai/concepts/canvas (not published; canvas commands covered in nodes-guide.md and platform docs)
+- docs.openclaw.ai/concepts/computer-use (not published)
+- docs.openclaw.ai/gateway/discovery (empty response; details in bonjour-discovery.md)
+- docs.openclaw.ai/tools/web-search (not published; covered in tools overview)
+
+---
+
 ## Session 11 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
