@@ -4,6 +4,52 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 44 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched full llms.txt (384 URLs); cross-referenced against KB; identified 3 missing/underdocumented areas: AGENTS.default.md (personal assistant template), workspace-templates-reference.md (needed richer detail), and release-policy.md (NPM workflow inputs missing)
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — confirmed KB at 387 files; identified AGENTS.default, start/docs-directory, start/hubs as uncovered |
+| https://docs.openclaw.ai/reference/AGENTS.default.md | 2026-04-07 | Personal assistant AGENTS.md: first-run setup steps, safety defaults, session start requirements, What OpenClaw Does description, full Core Skills roster (16 skills: mcporter, Peekaboo, camsnap, oracle, eightctl, imsg, wacli, discord, gog, spotify-player, sag, Sonos CLI, blucli, OpenHue CLI, OpenAI Whisper, Gemini CLI, agent-tools), usage notes for Canvas/browser, backup tip |
+| https://docs.openclaw.ai/reference/templates/AGENTS.md | 2026-04-07 | Full AGENTS.md template content: Red Lines section (trash > rm), External vs Internal safety rules, Know When to Speak full rules, React Like a Human (emoji reactions), avoid triple-tap, Heartbeat proactive checks with heartbeat-state.json tracking, when to reach out/stay quiet, Memory Maintenance during heartbeats |
+| https://docs.openclaw.ai/reference/templates/SOUL.md | 2026-04-07 | Full SOUL.md template: Core Truths (5 principles with detail), Boundaries, Vibe, Continuity |
+| https://docs.openclaw.ai/reference/templates/TOOLS.md | 2026-04-07 | Full TOOLS.md template: What Goes Here section, Why Separate section |
+| https://docs.openclaw.ai/reference/RELEASING.md | 2026-04-07 | Full NPM workflow inputs: tag/preflight_only/preflight_run_id/npm_dist_tag/promote_beta_to_latest with rules; stable release 4-step sequence; promotion mode constraints |
+| https://docs.openclaw.ai/cli/backup.md | 2026-04-07 | Backup CLI: already covered in cli-maintenance.md (size/performance and invalid config sections already present) |
+| https://docs.openclaw.ai/cli/approvals.md | 2026-04-07 | Approvals CLI: already covered in exec-tool-and-approvals.md |
+| https://docs.openclaw.ai/cli/clawbot.md | 2026-04-07 | clawbot: legacy alias namespace; `openclaw clawbot qr` = `openclaw qr`; already noted in cli-reference.md |
+| https://docs.openclaw.ai/start/docs-directory.md | 2026-04-07 | Curated navigation index — navigation page only, no new content worth documenting |
+| https://docs.openclaw.ai/start/hubs.md | 2026-04-07 | Docs hubs — full docs map navigation page; low documentation value, all linked content already covered |
+| https://docs.openclaw.ai/reference/credits.md | 2026-04-07 | Credits: Creator Peter Steinberger (@steipete), Pi creator Mario Zechner (@badlogicc), core contributors Maxim Vovshin (blogwatcher), Nacho Iacovino (location parsing), Vincent Koc (agents/telemetry/hooks/security). MIT license. |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/default-agents-personal-assistant.md | Default AGENTS.md personal assistant config: first-run setup, safety defaults, 16-skill roster, usage notes, backup tip |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 01-getting-started/workspace-templates-reference.md | Expanded AGENTS.md section with Red Lines, External vs Internal, Group Chats/React Like a Human/triple-tap rules, full Heartbeat proactive details including heartbeat-state.json and Memory Maintenance; expanded SOUL.md with numbered Core Truths; added TOOLS.md Why Separate section |
+| 01-getting-started/release-policy.md | NPM Release Workflow section rewritten with full parameter table (tag/preflight_only/preflight_run_id/npm_dist_tag/promote_beta_to_latest), promotion mode constraints, stable release 4-step sequence |
+
+**Total files after Session 44**: ~388 files (1 new, 2 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ default-agents-personal-assistant.md created (AGENTS.default personal assistant variant with full skill roster)
+- ✅ workspace-templates-reference.md expanded with full AGENTS.md template content (Red Lines, Group Chats, Heartbeat, Memory Maintenance)
+- ✅ release-policy.md updated with complete NPM workflow inputs and stable release sequence
+
+---
+
 ## Session 43 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)

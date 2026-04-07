@@ -1,6 +1,6 @@
 # OpenClaw Release Policy
 
-**Last Updated**: 2026-04-07 (Session 33)
+**Last Updated**: 2026-04-07 (Session 44 — expanded NPM workflow inputs with full parameter list)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/reference/RELEASING.md (2026-04-07)
@@ -61,21 +61,28 @@ Live cache tests must pass using both OpenAI and Anthropic API keys. The package
 
 ## NPM Release Workflow
 
-The `OpenClaw NPM Release` GitHub Actions workflow accepts:
+The `OpenClaw NPM Release` GitHub Actions workflow accepts these operator-controlled inputs:
 
-| Input | Description |
-|-------|-------------|
-| Release tag | The version being published |
-| Preflight mode | Whether this is preflight or real publish |
-| npm dist tag | Target (`beta` or `latest`) |
+| Input | Required | Description |
+|-------|----------|-------------|
+| `tag` | Yes | Release tag, e.g. `v2026.4.2`, `v2026.4.2-1`, or `v2026.4.2-beta.1` |
+| `preflight_only` | Yes | `true` for validation/build/package only; `false` for real publish |
+| `preflight_run_id` | Real publish only | Reuses the prepared tarball from a successful preflight run |
+| `npm_dist_tag` | No | npm target tag; defaults to `beta` |
+| `promote_beta_to_latest` | No | `true` to skip publish and move an already-published stable `beta` build to `latest` |
 
-**Constraint**: The real publish path must use the same `npm_dist_tag` used during preflight.
+**Rules:**
+- Stable and correction tags may publish to either `beta` or `latest`
+- Beta prerelease tags may publish **only** to `beta`
+- The real publish path must use the same `npm_dist_tag` used during preflight
+- Promotion mode requires: stable/correction tag, `preflight_only=false`, empty `preflight_run_id`, `npm_dist_tag=beta`, and a valid `NPM_TOKEN` in the `npm-release` environment
 
 ### Stable Release Steps
 
-1. Run preflight with `npm_dist_tag=beta`, save the successful run ID
-2. Execute real publish using the saved preflight run ID
-3. Optionally promote from `beta` to `latest` as a separate step
+1. Run `OpenClaw NPM Release` with `preflight_only=true` and `npm_dist_tag=beta`
+2. Save the successful `preflight_run_id`
+3. Run `OpenClaw NPM Release` again with `preflight_only=false`, same `tag`, same `npm_dist_tag`, and the saved `preflight_run_id`
+4. Later, to promote to `latest`: run with same stable `tag`, `promote_beta_to_latest=true`, `preflight_only=false`, empty `preflight_run_id`, `npm_dist_tag=beta`
 
 ---
 

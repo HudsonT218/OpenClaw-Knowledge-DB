@@ -1,6 +1,6 @@
 # Workspace Templates Reference
 
-**Last Updated**: 2026-04-07 (Session 36 — new document)
+**Last Updated**: 2026-04-07 (Session 44 — expanded with full template content)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/reference/templates/AGENTS.md
@@ -48,12 +48,56 @@ You wake up fresh each session. These files are your continuity:
 - **Long-term:** MEMORY.md — curated memories, like a human's long-term memory
 ```
 
-**Group chat guidance:**
+### Red Lines
+
+```md
+## Red Lines
+- Don't exfiltrate private data. Ever.
+- Don't run destructive commands without asking.
+- `trash` > `rm` (recoverable beats gone forever)
+- When in doubt, ask.
+```
+
+### External vs Internal
+
+Safe to do freely: read files, explore, search the web, work within the workspace
+
+Ask first: sending emails/tweets/public posts, anything that leaves the machine, anything uncertain
+
+### Group Chats
+
+**Know When to Speak:**
 ```md
 ## Know When to Speak!
 Respond when: Directly mentioned, you can add genuine value, correcting misinformation
 Stay silent when: Casual banter, someone already answered, your response would just be "yeah"
 ```
+
+**React Like a Human:** Use emoji reactions (Discord/Slack) to acknowledge without replying. One reaction per message max.
+
+**Avoid the triple-tap:** Don't respond multiple times to the same message with different reactions.
+
+### Heartbeats
+
+**Proactive checks list:** emails, calendar, mentions, weather
+
+**State tracking:** Track checks in `memory/heartbeat-state.json` with `lastChecks` keys
+
+**When to reach out:** important email, calendar event <2h away, something interesting, >8h since last message
+
+**When to stay quiet (HEARTBEAT_OK):**
+- Late night (23:00–08:00) unless urgent
+- Human is clearly busy
+- Nothing new since last check
+- Just checked <30 min ago
+
+**Proactive work without asking:** read/organize memory files, check on projects, update docs, commit/push own changes
+
+**Memory Maintenance during heartbeats:** every few days, read recent daily logs, update MEMORY.md with distilled learnings
+
+### Make It Yours
+
+Templates are starting points; users should add their own conventions.
 
 ---
 
@@ -125,12 +169,12 @@ Save at the workspace root as `IDENTITY.md`. For avatars, use a workspace-relati
 
 Defines the agent's voice, tone, and personality. See [SOUL.md Guide](soul-md-guide.md) for detailed guidance.
 
-**Default template values:**
-- Be genuinely helpful, not performatively helpful
-- Have opinions — you're allowed to disagree
-- Be resourceful before asking
-- Earn trust through competence
-- Remember you're a guest
+**Core Truths (from the official template):**
+1. Be genuinely helpful, not performatively helpful (skip "Great question!" and "I'd be happy to help!")
+2. Have opinions — you're allowed to disagree, prefer things, find stuff amusing
+3. Be resourceful before asking — try to figure it out, read the file, check context, search. Then ask if stuck.
+4. Earn trust through competence — be careful with external actions (emails, tweets), bold with internal ones
+5. Remember you're a guest — access to messages, files, calendar is intimacy; treat it with respect
 
 **Anti-patterns to avoid in SOUL.md:**
 - "maintain professionalism at all times" (produces mush)
@@ -141,6 +185,10 @@ Defines the agent's voice, tone, and personality. See [SOUL.md Guide](soul-md-gu
 ## TOOLS.md
 
 Environment-specific notes — the stuff unique to your setup that doesn't belong in shared skills.
+
+### Why Separate
+
+Skills are shared. Your setup is yours. Keeping them apart means you can update skills without losing your notes, and share skills without leaking your infrastructure.
 
 **Template:**
 ```md

@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 41 — major FAQ expansion: technical-faq.md rewritten with file paths reference, auth profiles, gateway ports, chat abort commands, model aliases, skills on Linux, cron debugging; general-faq.md and troubleshooting-faq.md significantly expanded from official help/faq.md)
+**Last Updated**: 2026-04-07 (Session 44 — new default-agents-personal-assistant.md with full personal assistant skill roster; workspace-templates-reference.md expanded with full AGENTS.md Red Lines/External-vs-Internal/Group-Chats/Heartbeat details; release-policy.md updated with full NPM workflow inputs table)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -134,6 +134,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [updating-guide.md](01-getting-started/updating-guide.md) | Updating guide: openclaw update command, channel flags, auto-updater config, post-update steps, rollback | Verified |
 | [matrix-migration.md](01-getting-started/matrix-migration.md) | Matrix migration full reference: auto migration, encrypted state recovery, complete error message catalog, starting fresh | Verified |
 | [workspace-templates-reference.md](01-getting-started/workspace-templates-reference.md) | Workspace templates reference: full default template content for AGENTS/BOOT/BOOTSTRAP/HEARTBEAT/IDENTITY/SOUL/TOOLS/USER | Verified |
+| [default-agents-personal-assistant.md](01-getting-started/default-agents-personal-assistant.md) | Default AGENTS.md personal assistant: full skill roster (mcporter/Peekaboo/camsnap/oracle/imsg/wacli/gog/sag/etc), safety defaults, session start, usage notes, backup tip | Verified |
 | [node-js-requirements.md](01-getting-started/node-js-requirements.md) | Node.js requirements and install guide: version requirements, per-platform install (Homebrew/nodesource/winget), version managers, PATH troubleshooting | Verified |
 | [pi-integration-architecture.md](01-getting-started/pi-integration-architecture.md) | Pi SDK integration architecture: embedded AgentSession, package dependencies, core flow (runEmbeddedPiAgent), key source files, tool injection, failover | Verified |
 | [agent-runtime.md](01-getting-started/agent-runtime.md) | Agent Runtime overview: workspace, bootstrap files, built-in tools, skills loading order, session storage, steering/queue modes, block streaming, model ref parsing | Verified |
