@@ -45,6 +45,42 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 10 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/tools/tts | 2026-04-07 | Full TTS reference: 4 providers (ElevenLabs/OpenAI/Microsoft/MiniMax), auto modes (off/always/inbound/tagged), complete config schema, model-driven `[[tts:...]]` directives, per-user prefs, per-channel output formats, slash commands, gateway RPC methods |
+| https://docs.openclaw.ai/tools/thinking | 2026-04-07 | Full thinking levels reference: all levels (off/minimal/low/medium/high/xhigh/adaptive), resolution order, session default setting, fast mode provider behavior (OpenAI priority/Anthropic service tiers/MiniMax highspeed), verbose directives, reasoning visibility (/reasoning on/stream/off), web chat picker behavior |
+| https://raw.githubusercontent.com/openclaw/openclaw/main/VISION.md | 2026-04-07 | MCP support via mcporter bridge model (flexible/decoupled, won't add first-class MCP to core), companion apps as next priority (macOS/iOS/Android/Windows/Linux not yet shipped), computer-use improvements as next priority |
+| https://github.com/steipete/mcporter | 2026-04-07 | mcporter README: zero-config MCP server discovery (Cursor/Claude/Codex/VS Code imports), CLI call syntax, OAuth server auth flow, typed tool client generation, 3.8k stars |
+
+---
+
+## Session 10 Activity Log: 2026-04-07
+
+**Tools used**: Bash/curl with Supadata API (sd_f6c5aa2fca094ee7f6169fd31c964157) — live scraping
+**Research method**: Direct official doc scraping — highest confidence
+**Focus areas**: Filling remaining tool documentation gaps (TTS deep dive, thinking levels reference, MCP bridge documentation)
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/tts-guide.md | TTS deep dive: 4 providers, auto modes, model directives, per-user prefs, channel formats |
+| 03-optimal-setups/thinking-levels.md | Thinking levels + fast mode + verbose + reasoning visibility — full reference |
+| 03-optimal-setups/mcp-integration.md | MCP integration via mcporter bridge: setup, patterns, exec config, troubleshooting |
+
+**Total files after Session 10**: 97 files
+
+**URLs returning 404** (pages not yet published or at different paths):
+- docs.openclaw.ai/tools/web-search (no dedicated page; content may be in tools overview)
+- docs.openclaw.ai/concepts/mcp (not published; mcporter GitHub is the reference)
+- docs.openclaw.ai/platforms/companion-apps (not published; listed as "next priority" in VISION.md)
+- docs.openclaw.ai/concepts/computer-use (not published; listed as "next priority" in VISION.md)
+- docs.openclaw.ai/concepts/canvas (not published)
+
+---
+
 ## Session 9 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
@@ -248,7 +284,7 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ## Sources Not Yet Consulted (Future Research)
 
-All previously-listed low-priority gaps have now been covered through Session 9. Remaining optional areas (community/secondary sources only):
+All previously-listed low-priority gaps have now been covered through Session 10. Remaining optional areas (community/secondary sources only):
 
 | URL | Priority | Reason |
 |-----|---------|--------|
@@ -258,6 +294,8 @@ All previously-listed low-priority gaps have now been covered through Session 9.
 | https://deepwiki.com/openclaw/openclaw | Very Low | DeepWiki AI-generated docs |
 | https://docs.openclaw.ai/concepts/compaction (deep dive) | Very Low | Full advanced compaction config — reserve tokens, custom context engines |
 | https://docs.openclaw.ai/reference/session-management-compaction | Very Low | Session store schema, transcripts, send policy, advanced config |
+| https://docs.openclaw.ai/plugins/community | Very Low | Community plugin listing — referenced in VISION.md but not yet scraped |
+| https://docs.openclaw.ai/tools/plugin | Very Low | Plugin development docs — referenced in VISION.md as docs/tools/plugin.md |
 
 ---
 

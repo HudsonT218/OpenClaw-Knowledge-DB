@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 9 — 10 new docs: slash commands reference, agent-send CLI, PDF tool, diffs plugin, apply_patch tool, reactions tool, code execution tool, browser tool, multi-agent sandbox/tools config, OpenProse)
+**Last Updated**: 2026-04-07 (Session 10 — 3 new docs: TTS guide, thinking levels guide, MCP integration via mcporter)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -63,6 +63,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [reactions-tool.md](03-optimal-setups/reactions-tool.md) | Reactions tool: react/remove emoji reactions, per-channel behavior matrix, reactionLevel config | Verified |
 | [code-execution-tool.md](03-optimal-setups/code-execution-tool.md) | code_execution tool: xAI remote Python sandbox, setup, use cases, limits | Verified |
 | [browser-tool.md](03-optimal-setups/browser-tool.md) | Browser tool: OpenClaw-managed Chromium profile, remote CDP providers, profiles, security, config | Verified |
+| [tts-guide.md](03-optimal-setups/tts-guide.md) | TTS deep dive: 4 providers (ElevenLabs/OpenAI/Microsoft/MiniMax), auto modes, config, model directives, per-user prefs, channel output formats | Verified |
+| [thinking-levels.md](03-optimal-setups/thinking-levels.md) | Thinking levels: all levels, directives, fast mode, verbose, reasoning visibility, web chat picker, config reference | Verified |
+| [mcp-integration.md](03-optimal-setups/mcp-integration.md) | MCP integration via mcporter bridge: why bridge model, setup, call syntax, OAuth, integration patterns, exec config | Verified |
 
 ### 04 - Security
 | File | Description | Status |
