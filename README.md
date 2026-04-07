@@ -121,6 +121,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [macos-icon.md](01-getting-started/macos-icon.md) | macOS menu bar icon states: idle/paused/voice-trigger/working animations, wiring points | Verified |
 | [macos-skills.md](01-getting-started/macos-skills.md) | macOS skills via Gateway: install actions, installer preference, API key config, remote mode | Verified |
 | [macos-voice-wake.md](01-getting-started/macos-voice-wake.md) | macOS voice wake & push-to-talk: timing params, overlay invariants, sticky overlay fix, forwarding | Verified |
+| [nodes-images.md](01-getting-started/nodes-images.md) | Node image/media handling: outbound resize/size limits, inbound context vars (MediaPath/MediaUrl/Transcript), understanding limits, Docker isolation, photos.latest | Verified |
+| [release-policy.md](01-getting-started/release-policy.md) | Release policy: stable/beta/dev channels, YYYY.M.D versioning (not zero-padded), beta-first strategy, preflight, npm workflow | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -231,6 +233,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [cli-maintenance.md](03-optimal-setups/cli-maintenance.md) | Maintenance CLI: backup, reset, doctor, health, status, logs, update — all flags and behaviors | Verified |
 | [cli-browser-mcp-acp.md](03-optimal-setups/cli-browser-mcp-acp.md) | Browser/MCP/ACP CLI: browser lifecycle/profiles, mcp serve bridge, acp compatibility matrix | Verified |
 | [cli-setup-misc.md](03-optimal-setups/cli-setup-misc.md) | Setup + misc CLI: config/setup/onboard/pairing/memory/system/directory/dns/completion/webhooks/voicecall/tui/sandbox | Verified |
+| [cli-qr-message.md](03-optimal-setups/cli-qr-message.md) | QR CLI: setup codes, bootstrap tokens, flags; Message CLI: send/react/edit/delete/pin/thread/emoji/role, platform targets, broadcast | Verified |
+| [cli-configure-docs-skills.md](03-optimal-setups/cli-configure-docs-skills.md) | Configure wizard (9 sections, provider prefs, SecretRef); Docs CLI (live search); Skills CLI (list/search/install/update, ClawHub) | Verified |
 
 ### 04 - Security
 | File | Description | Status |

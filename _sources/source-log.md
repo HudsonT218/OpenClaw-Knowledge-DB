@@ -4,6 +4,57 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 33 Sources: 2026-04-07
+
+**Tools used**: WebFetch — live scraping of docs.openclaw.ai
+**Research method**: Re-fetched full llms.txt URL list (now 450+ URLs); cross-referenced against existing KB files (~346 files); identified 4 newly-live pages and 1 confirmed existing coverage; fetched 14 pages to verify coverage and create new docs
+**Focus areas**: Newly-live CLI pages (qr, message, configure, docs, skills), reference templates verification (BOOT/HEARTBEAT/IDENTITY/TOOLS/USER), nodes/images media handling, release policy
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — now 450+ URLs; confirmed many new CLI pages live since Session 32 |
+| https://docs.openclaw.ai/cli/qr.md | 2026-04-07 | QR CLI: --remote/--url/--public-url/--token/--password/--setup-code-only/--no-ascii/--json flags; bootstrap token scope model; wss:// requirement |
+| https://docs.openclaw.ai/cli/message.md | 2026-04-07 | Message CLI: send/react/edit/delete/pin/history/thread/emoji/role/moderate subcommands; target format per platform; broadcast multi-target; poll syntax |
+| https://docs.openclaw.ai/cli/configure.md | 2026-04-07 | Configure wizard: 9 sections (workspace/model/web/gateway/daemon/channels/plugins/skills/health); provider preferences; Volcengine/BytePlus pairing; SecretRef validation |
+| https://docs.openclaw.ai/cli/docs.md | 2026-04-07 | Docs CLI: search live docs index, multi-word queries, opens interactive entrypoint without args |
+| https://docs.openclaw.ai/cli/skills.md | 2026-04-07 | Skills CLI: list/info/check/search/install/update subcommands; ClawHub-first then npm fallback; --force flag; default = list |
+| https://docs.openclaw.ai/reference/templates/BOOT.md | 2026-04-07 | BOOT.md template: hooks.internal.enabled for startup behavior; message tool + NO_REPLY pattern — already covered in workspace-templates.md |
+| https://docs.openclaw.ai/reference/templates/HEARTBEAT.md | 2026-04-07 | HEARTBEAT.md: empty=skip heartbeat calls; light/dark theme config — already covered in workspace-templates.md |
+| https://docs.openclaw.ai/reference/templates/IDENTITY.md | 2026-04-07 | IDENTITY.md: name/creature/vibe/emoji/avatar fields; workspace-relative or URL avatar — already covered in workspace-templates.md |
+| https://docs.openclaw.ai/reference/templates/TOOLS.md | 2026-04-07 | TOOLS.md: local infra notes (cameras, SSH, TTS, device nicknames); skills-shared, setup-is-yours principle — already covered in workspace-templates.md |
+| https://docs.openclaw.ai/reference/templates/USER.md | 2026-04-07 | USER.md: name/pronouns/timezone/context; "learning about a person, not building a dossier" — already covered in workspace-templates.md |
+| https://docs.openclaw.ai/nodes/images.md | 2026-04-07 | Node images: WhatsApp media handling (outbound 2048px/50MB JPEG, audio/video 16MB, docs 100MB); inbound MediaPath/MediaUrl/Transcript vars; media understanding limits; Docker isolation; photos.latest command |
+| https://docs.openclaw.ai/reference/RELEASING.md | 2026-04-07 | Release policy: 3 channels (stable/beta/dev), YYYY.M.D versioning (not zero-padded), beta-first strategy, preflight requirements, npm dist-tag workflow, downgrade protection |
+| https://docs.openclaw.ai/reference/credits.md | 2026-04-07 | Credits: creator Peter Steinberger, Pi creator Mario Zechner, MIT license; team contributors (Maxim Vovshin, Nacho Iacovino, Vincent Koc) |
+| https://docs.openclaw.ai/start/showcase.md | 2026-04-07 | Showcase: community projects listing (PR automation, wine cellar, grocery autopilot, screenshot-to-markdown, voice notes, home automation, etc.); submit via Discord/X |
+| https://docs.openclaw.ai/channels/location.md | 2026-04-07 | Confirmed existing channel-location-handling.md is comprehensive |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/cli-qr-message.md | QR CLI: setup codes, flags, bootstrap tokens; Message CLI: all subcommands, platform targets, broadcast, polls |
+| 03-optimal-setups/cli-configure-docs-skills.md | Configure wizard (9 sections, provider prefs); Docs CLI (live search); Skills CLI (list/install/update/ClawHub) |
+| 01-getting-started/nodes-images.md | Node image/media handling: outbound resize/limits, inbound vars, media understanding limits, Docker isolation, photos.latest |
+| 01-getting-started/release-policy.md | Release policy: channels, YYYY.M.D versioning, beta-first, preflight, npm workflow, channel switching |
+
+**Total files after Session 33**: ~350 files
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI native docs, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ QR code generation CLI (flags, bootstrap tokens, wss:// requirement)
+- ✅ Message send CLI (all subcommands, platform-specific targets, broadcast)
+- ✅ Configure wizard sections and provider preference logic
+- ✅ Docs CLI (live search interface)
+- ✅ Skills CLI (list/search/install/update, ClawHub integration)
+- ✅ Node media/image handling (size limits, context vars, Docker isolation)
+- ✅ Release policy (channels, versioning, beta-first, npm workflow)
+
+---
+
 ## Session 32 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai
