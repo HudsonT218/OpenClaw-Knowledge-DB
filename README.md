@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 40 — added agent-runtime.md, device-models-database.md, node-tsx-crash.md; updated zalouser-plugin.md with bundled plugin, multi-account, group mention gating, reactions/delivery ack)
+**Last Updated**: 2026-04-07 (Session 41 — major FAQ expansion: technical-faq.md rewritten with file paths reference, auth profiles, gateway ports, chat abort commands, model aliases, skills on Linux, cron debugging; general-faq.md and troubleshooting-faq.md significantly expanded from official help/faq.md)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -424,9 +424,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 ### 09 - FAQ
 | File | Description | Status |
 |------|-------------|--------|
-| [general-faq.md](09-faq/general-faq.md) | General questions about OpenClaw | Complete |
-| [technical-faq.md](09-faq/technical-faq.md) | Technical Q&A from official docs | Complete |
-| [troubleshooting-faq.md](09-faq/troubleshooting-faq.md) | Troubleshooting-focused FAQ | Complete |
+| [general-faq.md](09-faq/general-faq.md) | General questions: value proposition, VPS requirements, subscription auth, Bun warning, switching install methods | Verified |
+| [technical-faq.md](09-faq/technical-faq.md) | Technical Q&A: file paths reference, auth profiles, gateway ports, model aliases, chat abort commands, cron debugging, skills on Linux | Verified |
+| [troubleshooting-faq.md](09-faq/troubleshooting-faq.md) | Troubleshooting: first-60-seconds ladder, heartbeat skip reasons, cron not firing, subagent delivery, dashboard auth | Verified |
 
 ### 10 - Tips and Tricks
 | File | Description | Status |

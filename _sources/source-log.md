@@ -4,6 +4,42 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 41 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai (Supadata API rate-limited; fell back to direct curl)
+**Research method**: Re-fetched full llms.txt; compared 384 URLs against existing ~387 KB files; verified all previously-documented pages still covered; identified help/faq.md as significantly under-documented (3149 lines vs 277 lines in KB FAQ files); fetched full FAQ page and extracted key unique content
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked — 384 URLs; confirmed KB comprehensive; identified FAQ as major gap (official FAQ 3149 lines vs KB's 277 lines) |
+| https://docs.openclaw.ai/help/faq.md | 2026-04-07 | Comprehensive FAQ: "Where things live on disk" (full file path table), auth profile IDs and ordering CLI, gateway ports and "already running" troubleshooting, Control UI auth guide, chat abort triggers (20+ phrases), queue modes, model aliases (/model sonnet/opus/gpt/gemini), cron debugging checklist, subagent delivery debugging, macOS skills on Linux (3 patterns), skill installation on Linux, heartbeat skip reasons (correct key: `heartbeat.activeHours` not `heartbeat.quiet`), session idle minutes, context-too-large strategies |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 09-faq/technical-faq.md | Complete rewrite — from 180 lines to ~400 lines; added full file paths reference table, auth profiles section (IDs, ordering CLI, cooldowns), gateway ports section (ports, already-running, remote mode, Control UI auth), chat commands/abort section (20+ abort triggers, queue modes, cross-context messaging), models section (aliases, switching safely, openai-codex vs openai routes), sessions section (idle minutes, context too large, reset), skills section (macOS skills on Linux — 3 patterns, Linux skill install CLI, cron debugging checklist) |
+| 09-faq/troubleshooting-faq.md | Expanded from 143 lines to ~180 lines; added first-60-seconds ladder as heading; fixed heartbeat skip reason config key (`heartbeat.activeHours` not `heartbeat.quiet`); expanded heartbeat skip reasons table; added cron not firing checklist; added subagent delivery debugging section; added dashboard auth guide; added "it will not stop" section |
+| 09-faq/general-faq.md | Expanded from 97 lines to ~150 lines; added value proposition section; VPS requirements (min vs recommended); subscription auth details (Claude Max, Codex, Gemini CLI OAuth); Bun warning; Mac requirement clarification (not required, BlueBubbles for iMessage); stable/beta/dev channels; npm vs hackable git install comparison; switching between install methods |
+
+**Total files after Session 41**: ~387 files (no new files, 3 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ FAQ documents dramatically expanded (from 277 lines combined to ~730 lines combined)
+- ✅ Heartbeat skip reason bug fixed: `heartbeat.activeHours` (not `heartbeat.quiet`)
+- ✅ File paths reference table added (complete disk layout)
+- ✅ Auth profiles section added (IDs, ordering CLI, cooldowns)
+- ✅ Chat abort triggers documented (20+ phrases that stop a running task)
+- ✅ Model aliases documented (/model sonnet, opus, gpt, gemini, etc.)
+- ✅ macOS skills on Linux: 3 supported patterns documented
+- ✅ Cron debugging checklist added
+
+---
+
 ## Session 40 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai
