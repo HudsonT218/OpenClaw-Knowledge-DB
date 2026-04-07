@@ -4,6 +4,91 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 24 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/start/hubs.md | 2026-04-07 | Complete URL map: discovered correct paths for qqbot (/channels/qqbot), nodes (voicewake/location-command/images/talk), reference/templates/* paths, plugins/community, plugins/voice-call, concepts/* |
+| https://docs.openclaw.ai/channels/qqbot.md | 2026-04-07 | QQ Bot: AppID+AppSecret auth, 3 message target types (c2c/group/guild), multi-account accounts config, built-in /bot-ping/version/help/upgrade/logs commands, clientSecretFile path support |
+| https://docs.openclaw.ai/nodes/camera.md | 2026-04-07 | Camera capture: camera.list/snap/clip commands, all params (facing/maxWidth/quality/delayMs/durationMs/includeAudio), iOS/Android/macOS support matrix, 5MB payload limit, NODE_BACKGROUND_UNAVAILABLE |
+| https://docs.openclaw.ai/nodes/location-command.md | 2026-04-07 | Location command: location.get params (timeoutMs/maxAgeMs/desiredAccuracy), full response payload (lat/lng/accuracy/altitude/speed/heading/source/isPrecise), 5 error codes, platform notes |
+| https://docs.openclaw.ai/nodes/media-understanding.md | 2026-04-07 | Media understanding: auto-detection hierarchy (5 levels), provider matrix (image: 8 providers, audio: 5, video: 3), attachment modes (first/all), scope gating, per-capability overrides |
+| https://docs.openclaw.ai/nodes/voicewake.md | 2026-04-07 | Voice wake: single global list owned by gateway, voicewake.json storage, voicewake.get/set RPC, voicewake.changed event, platform support (macOS/iOS full, Android disabled) |
+| https://docs.openclaw.ai/nodes/audio.md | 2026-04-07 | Audio detailed fields: tools.media.audio.* config, per-entry model fields (provider/model/type/command/args/timeoutSeconds/maxChars), supported providers/models, preflight transcription detail |
+| https://docs.openclaw.ai/nodes/talk.md | 2026-04-07 | Talk mode: voice directives (JSON prefix controls voice/speed/stability), config fields (voiceId/modelId/outputFormat/silenceTimeoutMs/interruptOnSpeech), platform notes (PCM formats per platform) |
+| https://docs.openclaw.ai/concepts/agent-workspace.md | 2026-04-07 | Agent workspace: full file map, NOT hard sandbox, bootstrapMaxChars (20k) + bootstrapTotalMaxChars (150k), git backup workflow, symlink security note, config override |
+| https://docs.openclaw.ai/reference/templates.md | 2026-04-07 | Template files: AGENTS/SOUL/USER/IDENTITY/TOOLS/HEARTBEAT/BOOT/BOOTSTRAP/MEMORY/MEMORY.md purpose/content summary, heartbeat-state.json, SKILL.md per-skill pattern |
+| https://docs.openclaw.ai/reference/templates/AGENTS.md | 2026-04-07 | Default AGENTS.md template: startup ritual, memory principles, red lines, group chat protocol, heartbeat batching, "Don't ask permission. Just do it." |
+| https://docs.openclaw.ai/reference/templates/SOUL.md | 2026-04-07 | Default SOUL.md template: authentic helpfulness ethos, "Skip the 'Great question!'", genuine opinions, privacy as absolute, memory/evolution principle |
+| https://docs.openclaw.ai/reference/templates/USER.md | 2026-04-07 | Default USER.md template: name/pronouns/timezone/notes fields, learning vs dossier distinction |
+| https://docs.openclaw.ai/reference/templates/HEARTBEAT.md | 2026-04-07 | Default HEARTBEAT.md template: empty = skip heartbeat API calls, add task lines to trigger periodic checks |
+| https://docs.openclaw.ai/reference/templates/TOOLS.md | 2026-04-07 | Default TOOLS.md template: camera/SSH/TTS/speaker examples, skills vs local-config distinction |
+| https://docs.openclaw.ai/reference/templates/BOOTSTRAP.md | 2026-04-07 | Default BOOTSTRAP.md template: "You just woke up", casual Q&A approach, 4 identity elements, delete on completion |
+| https://docs.openclaw.ai/start/bootstrapping.md | 2026-04-07 | Bootstrapping: workspace files created (AGENTS/BOOTSTRAP/IDENTITY/USER/SOUL), always runs on gateway host, skipBootstrap config |
+| https://docs.openclaw.ai/concepts/typebox.md | 2026-04-07 | TypeBox: 3 frame types (req/res/event), schema source locations (schema.ts/protocol/index/server-methods-list/server.impl/dist/swift), methods/events, 5-step add-method process, generation commands |
+| https://docs.openclaw.ai/concepts/presence.md | 2026-04-07 | Presence: 9 data fields (instanceId/host/ip/version/deviceFamily/modelIdentifier/mode/lastInputSeconds/reason/ts), 4 producers, TTL 5min, max 200 entries, system-presence method |
+| https://docs.openclaw.ai/concepts/agent-loop.md | 2026-04-07 | Agent loop: 5 phases (intake/context assembly/model inference/tool execution/persistence), 11+ plugin hooks, 48h default timeout, compaction retry |
+| https://docs.openclaw.ai/concepts/compaction.md | 2026-04-07 | Compaction: auto/error/manual triggers, model config, notifyUser, before/after_compaction hooks, memory save before compact, disk persistence |
+| https://docs.openclaw.ai/concepts/model-failover.md | 2026-04-07 | Model failover: triggers (auth/rate/overload/timeout/billing), cooldown backoff (1m→5m→25m→1h rate, 5h→24h billing), auth ordering rules, session stickiness |
+| https://docs.openclaw.ai/concepts/timezone.md | 2026-04-07 | Timezone: envelopeTimezone/envelopeTimestamp/envelopeElapsed config, "local|utc|user|IANA" values, userTimezone in system prompt, timeFormat (auto/12/24) |
+| https://docs.openclaw.ai/gateway/discovery.md | 2026-04-07 | Discovery: _openclaw-gw._tcp Bonjour service, TXT record keys (role/transport/displayName/lanHost/gatewayPort/tailnetDns), transport priority (direct>discovery>tailnet>SSH), OPENCLAW_DISABLE_BONJOUR |
+| https://docs.openclaw.ai/gateway/pairing.md | 2026-04-07 | Gateway pairing: 5-step flow, device vs node pairing distinction, breaking change 2026.3.31 (commands disabled until approval), 5 RPC methods, storage at paired.json/pending.json |
+| https://docs.openclaw.ai/gateway/heartbeat.md | 2026-04-07 | Heartbeat: 30min default (1h OAuth), every/"0m" disable, target (last/none/channel), isolatedSession+lightContext cost optimization (~100K→~2-5K), activeHours window |
+| https://docs.openclaw.ai/gateway/doctor.md | 2026-04-07 | Doctor: --yes/--repair/--repair--force/--non-interactive/--deep flags, 7 check categories (config/state/auth/gateway/plugins/features/advanced), Chrome MCP prereqs |
+| https://docs.openclaw.ai/gateway/tailscale.md | 2026-04-07 | Tailscale: serve/funnel/off modes, allowTailscale identity-header auth (tailscale-user-login), loopback/tailnet/auto bind, resetOnExit, API endpoints do NOT use identity-header auth |
+| https://docs.openclaw.ai/gateway/remote.md | 2026-04-07 | Remote gateway: SSH tunnel (ssh -N -L), credential precedence (flags>env>config), TLS fingerprint pinning, LaunchAgent persistent tunnel |
+| https://docs.openclaw.ai/gateway/background-process.md | 2026-04-07 | Background process: exec yields after yieldMs, process tool (list/poll/write/send-keys/kill/clear), in-memory only (no disk persist), PI_BASH_MAX_OUTPUT_CHARS, TTL (1-3h) |
+| https://docs.openclaw.ai/plugins/community.md | 2026-04-07 | Community plugins: 6 featured (Codex-app-server/DingTalk/LosslessClaw/Opik/QQbot/wecom), ClawHub quality requirements |
+| https://docs.openclaw.ai/plugins/voice-call.md | 2026-04-07 | Voice Call plugin: 4 providers (Twilio/Telnyx/Plivo/Mock), config fields, streaming transcription (gpt-4o-transcribe, 800ms silence), inbound policy, webhook security, staleCallReaperSeconds |
+| https://docs.openclaw.ai/start/wizard.md | 2026-04-07 | CLI onboarding wizard: QuickStart vs Advanced modes, 7 setup steps, openclaw agents add, non-interactive flag, web search providers include Perplexity |
+| https://docs.openclaw.ai/start/onboarding.md | 2026-04-07 | macOS app onboarding: system permissions, gateway location selection, TCC permissions (camera/mic/screen/location), CLI install options (npm/pnpm/bun) |
+| https://docs.openclaw.ai/start/docs-directory.md | 2026-04-07 | Docs directory: brief index page pointing to llms.txt; 5 main documentation categories |
+
+---
+
+## Session 24 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping; discovered correct URL paths via start/hubs.md sitemap
+**Focus areas**: Node capabilities (camera/location/voice wake/media understanding), workspace template files, gateway presence/TypeBox, compaction, community plugins, voice-call plugin, and many concept/gateway pages
+
+**Key discovery**: `start/hubs.md` contains the authoritative URL map for all docs. This revealed correct paths that had been 404 when guessed (e.g., `/channels/qqbot.md` not `/channels/qq.md`, `/nodes/voicewake.md` not `/nodes/voice-wake.md`, `/nodes/location-command.md` not `/nodes/location.md`)
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/channel-qqbot.md | QQ Bot: AppID/AppSecret auth, target types, multi-account, commands |
+| 01-getting-started/nodes-camera.md | Camera capture: snap/clip/list params, all platforms, size limits |
+| 01-getting-started/nodes-location-command.md | Location command: params, response payload, error codes, platforms |
+| 01-getting-started/nodes-media-understanding.md | Media understanding: auto-detection, provider matrix, attachment policy |
+| 01-getting-started/workspace-templates.md | All 8 template files: purpose, default content, memory architecture |
+| 03-optimal-setups/gateway-presence.md | Presence system: data fields, producers, TTL/capacity, query |
+| 03-optimal-setups/gateway-typebox-protocol.md | TypeBox: frame types, schema locations, methods/events, versioning |
+| 05-memory-optimization/compaction-guide.md | Compaction: triggers, config, hooks, memory integration, vs pruning |
+| 07-skills/community-plugins.md | Community plugins catalog: 6 featured plugins, quality requirements |
+| 07-skills/voice-call-plugin.md | Voice Call plugin: providers, streaming TTS, inbound, security |
+
+**Total files after Session 24**: 241 files (231 after Session 23 + 10 new)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram (all still 404)
+- Install guides: Oracle Cloud (still 404)
+- Providers: Cerebras, Perplexity, Azure OpenAI, Vertex AI, SiliconFlow, Cohere, Replicate, SambaNova (all still 404)
+- nodes/voice-wake.md → correct path is nodes/voicewake.md (already covered in existing voice-wake.md)
+- nodes/location.md → correct path is nodes/location-command.md (new doc created)
+- nodes/screen.md → no dedicated page, screen recording mentioned in camera.md
+- web/canvas.md → still 404
+- channels/qq.md → correct path is channels/qqbot.md (new doc created)
+
+**Key uncovered areas still remaining** (updated):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs
+- Install guides: Oracle Cloud
+- Providers: Cerebras, Perplexity, Azure OpenAI, Vertex AI, SiliconFlow, Cohere, Replicate, SambaNova
+- Web interfaces: web/canvas.md
+
+---
+
 ## Session 23 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

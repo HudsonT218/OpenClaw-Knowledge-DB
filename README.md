@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 23 — 7 new docs: 3 provider pages (Fireworks/NVIDIA/HuggingFace), 1 install guide (Podman), 3 web interface/setup guides (WebChat/TUI/Dashboard))
+**Last Updated**: 2026-04-07 (Session 24 — 10 new docs: QQ Bot channel, camera/location/media-understanding nodes deep dives, workspace templates, gateway presence, TypeBox protocol schema, compaction guide, community plugins, voice-call plugin)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -84,6 +84,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [install-macos-vm.md](01-getting-started/install-macos-vm.md) | macOS VM deployment: Lume-based Apple Silicon VMs, iMessage via BlueBubbles, hybrid VPS+Mac setup | Verified |
 | [channel-tlon.md](01-getting-started/channel-tlon.md) | Tlon (Urbit) channel: bundled plugin, DMs + group channels + threads, allowlist access control, private network opt-in | Verified |
 | [install-podman.md](01-getting-started/install-podman.md) | Podman deployment: rootless container, host CLI control plane, persistent ~/.openclaw state, Quadlet systemd service, SELinux support | Verified |
+| [channel-qqbot.md](01-getting-started/channel-qqbot.md) | QQ Bot channel: AppID/AppSecret auth, three message target types (c2c/group/guild), multi-account, built-in commands | Verified |
+| [nodes-camera.md](01-getting-started/nodes-camera.md) | Camera capture: camera.snap/clip/list commands, all params, iOS/Android/macOS support, 5MB payload limit | Verified |
+| [nodes-location-command.md](01-getting-started/nodes-location-command.md) | Location command: location.get params, response payload, error codes, platform support (iOS/Android/macOS) | Verified |
+| [nodes-media-understanding.md](01-getting-started/nodes-media-understanding.md) | Media understanding: auto-detection hierarchy, provider matrix (image/audio/video), attachment policy, scope gating | Verified |
+| [workspace-templates.md](01-getting-started/workspace-templates.md) | Workspace template files: AGENTS.md/SOUL.md/USER.md/IDENTITY.md/TOOLS.md/HEARTBEAT.md/BOOT.md/BOOTSTRAP.md full reference | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -161,6 +166,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [webchat-guide.md](03-optimal-setups/webchat-guide.md) | WebChat: native Gateway chat UI, chat.history/send/inject operations, history bounds, display normalization, auth, read-only offline mode | Verified |
 | [tui-guide.md](03-optimal-setups/tui-guide.md) | TUI (Terminal UI): openclaw tui, agents/sessions, keyboard shortcuts, slash commands, local shell (! prefix), delivery mode, pickers | Verified |
 | [dashboard-guide.md](03-optimal-setups/dashboard-guide.md) | Dashboard access: auth methods (token/password/Tailscale/trusted-proxy), unauthorized/1008 troubleshooting, token drift, language picker | Verified |
+| [gateway-presence.md](03-optimal-setups/gateway-presence.md) | Presence system: presence data fields, producers, TTL/capacity limits, query method, connection modes | Verified |
+| [gateway-typebox-protocol.md](03-optimal-setups/gateway-typebox-protocol.md) | TypeBox protocol schema: frame types, schema source locations, core methods/events, versioning, generation pipeline | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -195,6 +202,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [prompt-caching.md](05-memory-optimization/prompt-caching.md) | Prompt caching deep dive: cacheRetention config, per-provider behavior (Anthropic/OpenAI/Gemini/Bedrock), system-prompt cache boundary, diagnostics | Verified |
 | [token-use.md](05-memory-optimization/token-use.md) | Token use and costs: system prompt composition, context window contents, viewing usage (/status//usage), cost estimation, reduction tips | Verified |
 | [session-pruning.md](05-memory-optimization/session-pruning.md) | Session pruning: in-memory tool result trimming, cache TTL mode, legacy image cleanup, comparison with compaction | Verified |
+| [compaction-guide.md](05-memory-optimization/compaction-guide.md) | Compaction deep dive: triggers (auto/error/manual), config (model/notifyUser), memory integration, plugin hooks, disk persistence | Verified |
 
 ### 06 - Models
 | File | Description | Status |
@@ -252,6 +260,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [plugin-sdk-channel-plugins.md](07-skills/plugin-sdk-channel-plugins.md) | Channel plugin SDK: channel plugin anatomy (config/security/pairing/outbound/threading), approvals, narrow SDK subpaths | Verified |
 | [plugin-sdk-provider-plugins.md](07-skills/plugin-sdk-provider-plugins.md) | Provider plugin SDK: full walkthrough, manifest fields, API registration, defineSingleProviderPluginEntry, model metadata | Verified |
 | [plugin-sdk-runtime.md](07-skills/plugin-sdk-runtime.md) | Plugin SDK runtime helpers: api.runtime namespaces (agents/subagents/taskflows/media/search/config), createPluginRuntimeStore | Verified |
+| [community-plugins.md](07-skills/community-plugins.md) | Community plugins catalog: 6 featured plugins (Codex bridge/DingTalk/Lossless Claw/Opik/QQbot/wecom), quality requirements | Verified |
+| [voice-call-plugin.md](07-skills/voice-call-plugin.md) | Voice Call plugin: 4 providers (Twilio/Telnyx/Plivo/Mock), streaming transcription, inbound policy, CLI commands, webhook security | Verified |
 | [plugin-bundles.md](07-skills/plugin-bundles.md) | Plugin bundles: external format mapping (Codex/Claude/Cursor), supported mappings, security model, install workflow | Verified |
 | [plugin-sdk-testing.md](07-skills/plugin-sdk-testing.md) | Plugin SDK testing: Vitest utilities, installCommonResolveTargetErrorCases, channel/provider testing patterns, linting rules | Verified |
 
