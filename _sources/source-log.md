@@ -4,6 +4,59 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 17 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/gateway/configuration.md | 2026-04-07 | Config overview: editing methods, strict validation, common task patterns (channels/models/sessions/sandbox), hot reload modes + what needs restart, env var handling, `$include`, Config RPC (`config.get`/`config.patch`/`config.apply`) |
+| https://docs.openclaw.ai/gateway/logging.md | 2026-04-07 | File logger: rolling path, level config; console output: consoleLevel/consoleStyle; WS log modes (normal/verbose/compact/full); tool summary redaction with patterns; tailing via CLI/Control UI |
+| https://docs.openclaw.ai/gateway/troubleshooting.md | 2026-04-07 | Deep runbook: command ladder, no-replies/Control UI/service-not-running/Anthropic 429/message-flow/cron-heartbeat/node-tools/browser/gateway-probe/post-upgrade scenarios; auth detail code table |
+| https://docs.openclaw.ai/gateway/doctor.md | 2026-04-07 | Doctor: all 19+ check categories, legacy config migration table (routing.allowFrom → channels.whatsapp etc.), disk layout migrations, state integrity checks, security warnings, supervisor config audit |
+| https://docs.openclaw.ai/gateway/protocol.md | 2026-04-07 | WS protocol v3: challenge/connect/hello-ok handshake, frame format, roles/scopes, all RPC method families (system/models/sessions/config/automation/pairing/approvals/skills), event families, device auth v2 migration errors, node command gating (2026.3.31+) |
+| https://docs.openclaw.ai/gateway/authentication.md | 2026-04-07 | Model provider auth: API key setup, Anthropic specifics (claude-cli sanctioned), SecretRef auth profiles, key rotation priority order, rate-limit retry behavior, per-session and per-agent auth order control |
+| https://docs.openclaw.ai/gateway/pairing.md | 2026-04-07 | Gateway-owned node pairing: concepts, pairing flow, CLI workflow, approval scope requirements, node command gating breaking change (2026.3.31), node event trust boundaries, auto-approval, storage locations |
+| https://docs.openclaw.ai/concepts/session.md | 2026-04-07 | Session management: message routing table (DM/group/cron/webhook), dmScope options, DM isolation warning, session lifecycle (daily/idle/manual reset), state file locations, maintenance config (enforce mode), inspection commands |
+| https://docs.openclaw.ai/channels/line.md | 2026-04-07 | LINE channel: bundled plugin, webhook setup (HTTPS required), HMAC signature verification, channelAccessToken/channelSecret config, env vars, file-based credentials, multi-account, access control (dmPolicy/allowFrom/groupPolicy), message chunking (5000 chars), Flex/template messages, quick replies, ACP support, outbound media |
+| https://docs.openclaw.ai/channels/twitch.md | 2026-04-07 | Twitch channel: IRC connection, Token Generator setup (chat:read/chat:write scopes), username vs user ID importance, allowFrom vs allowedRoles (moderator/owner/vip/subscriber/all), requireMention default (true), token refresh (clientSecret+refreshToken), multi-account, message limit (500 chars) |
+
+---
+
+## Session 17 Activity Log: 2026-04-07
+
+**Tools used**: Direct curl to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: Gateway internals (configuration overview, logging, troubleshooting runbook, doctor, WS protocol, model provider auth, node pairing), session management concept doc, LINE and Twitch channel deep-dives
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 03-optimal-setups/gateway-configuration.md | Config overview: editing, validation, common tasks, hot reload, env vars, RPC |
+| 03-optimal-setups/gateway-logging.md | Logging: file logger, console, WS log modes, redaction, tailing |
+| 03-optimal-setups/gateway-troubleshooting.md | Troubleshooting runbook: command ladder, all failure scenarios |
+| 03-optimal-setups/gateway-doctor.md | Doctor: all check categories, migration table, repair modes |
+| 03-optimal-setups/gateway-protocol.md | WS protocol: handshake, roles/scopes, all RPC families, events |
+| 03-optimal-setups/gateway-authentication.md | Model provider auth: API keys, key rotation, auth order control |
+| 03-optimal-setups/gateway-pairing.md | Node pairing: flow, CLI, scope requirements, 2026.3.31 changes |
+| 01-getting-started/session-management.md | Session management: routing, dmScope, lifecycle, maintenance |
+| 01-getting-started/channel-line.md | LINE channel: webhook, access control, Flex messages, ACP |
+| 01-getting-started/channel-twitch.md | Twitch channel: IRC, token refresh, role-based access, multi-account |
+
+**Total files after Session 17**: 168 files
+
+**Key uncovered areas still remaining** (from llms.txt review):
+- Channel-specific docs: Nextcloud Talk, Nostr, QQ Bot, Tlon, Zalo, Zalo Personal, Signal, iMessage, Feishu, Google Chat, Lark
+- Plugin SDK docs: building-plugins (tutorial), sdk-entrypoints, sdk-channel-plugins, sdk-provider-plugins, sdk-runtime, sdk-testing, bundles, community plugins
+- Install guides: Raspberry Pi, Oracle Cloud, Northflank, Azure, GCP, Hetzner, Fly.io, Ansible, Bun, exe.dev, macOS VMs
+- Concepts: context.md (context building), features.md, typebox.md
+- Reference: templates (AGENTS.md/BOOT.md/BOOTSTRAP.md/HEARTBEAT.md/SOUL.md/TOOLS.md/USER.md), secretref-credential-surface, session-management-compaction, wizard.md
+- Gateway: configuration-reference.md (full field reference), sandboxing.md (detailed), background-process.md
+- Providers: many individual provider pages (Anthropic, OpenAI, Gemini, xAI, etc.)
+- CLI sub-commands: most individual cli/*.md pages (devices, channels, sessions, nodes, cron, models, etc.)
+- Start section: bootstrapping, docs-directory, lore, onboarding, hubs, wizard
+
+---
+
 ## Session 16 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

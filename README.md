@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 16 — 5 new channel docs: Discord, Telegram, Slack, WhatsApp, Webhook dedicated guides)
+**Last Updated**: 2026-04-07 (Session 17 — 10 new docs: gateway config/logging/troubleshooting/doctor/protocol/auth/pairing, session management, LINE and Twitch channels)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -57,6 +57,9 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-slack.md](01-getting-started/channel-slack.md) | Slack channel: Socket Mode, bot/app tokens, scopes, slash commands, preview streaming, multi-workspace, Enterprise Grid | Verified |
 | [channel-whatsapp.md](01-getting-started/channel-whatsapp.md) | WhatsApp channel: QR pairing, group config, voice notes, media handling, session persistence, broadcast groups | Verified |
 | [channel-webhook.md](01-getting-started/channel-webhook.md) | Webhook channel: POST format, signature validation, stateful/stateless sessions, CI/CD patterns, alert routing | Verified |
+| [channel-line.md](01-getting-started/channel-line.md) | LINE channel: Messaging API webhook setup, access control, Flex/template messages, quick replies, ACP support | Verified |
+| [channel-twitch.md](01-getting-started/channel-twitch.md) | Twitch channel: IRC connection, token setup/refresh, role-based access, multi-account, troubleshooting | Verified |
+| [session-management.md](01-getting-started/session-management.md) | Session management: routing table, dmScope options, session lifecycle, maintenance, inspection commands | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -117,6 +120,13 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [network-model.md](03-optimal-setups/network-model.md) | Network model: one gateway per host, loopback-first, canvas host co-location, bind options | Verified |
 | [api-usage-costs.md](03-optimal-setups/api-usage-costs.md) | API usage & costs: features that spend API keys (chat/media/embeddings/web search/TTS), cost commands, key discovery | Verified |
 | [cli-backends-guide.md](03-optimal-setups/cli-backends-guide.md) | CLI backends: Codex CLI / Gemini CLI as fallback, config reference, sessions, bundle MCP, bundled plugin defaults | Verified |
+| [gateway-configuration.md](03-optimal-setups/gateway-configuration.md) | Gateway configuration overview: editing methods, strict validation, common tasks, hot reload, env vars, RPC | Verified |
+| [gateway-logging.md](03-optimal-setups/gateway-logging.md) | Gateway logging: file logger config, console output, WS log modes, tool summary redaction, log tailing | Verified |
+| [gateway-troubleshooting.md](03-optimal-setups/gateway-troubleshooting.md) | Gateway troubleshooting runbook: command ladder, all failure scenarios, auth detail codes | Verified |
+| [gateway-doctor.md](03-optimal-setups/gateway-doctor.md) | Gateway doctor: all 19+ check categories, legacy config migration table, state migrations, repair modes | Verified |
+| [gateway-protocol.md](03-optimal-setups/gateway-protocol.md) | Gateway WebSocket protocol: handshake flow, roles/scopes, auth flow, all RPC method families, event families | Verified |
+| [gateway-authentication.md](03-optimal-setups/gateway-authentication.md) | Gateway authentication (model providers): API keys, Claude CLI reuse, key rotation, per-session/per-agent auth order | Verified |
+| [gateway-pairing.md](03-optimal-setups/gateway-pairing.md) | Gateway node pairing: pairing flow, CLI workflow, approval scope requirements, command gating (2026.3.31+) | Verified |
 
 ### 04 - Security
 | File | Description | Status |
