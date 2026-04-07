@@ -4,6 +4,78 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 19 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/install/raspberry-pi.md | 2026-04-07 | Raspberry Pi: 64-bit OS Lite, Node.js 24 via nodesource, swap setup (2 GB), systemd daemon, SSH tunnel to Control UI, ARM perf tips (USB SSD, GPU mem reduction, compile cache), troubleshooting (OOM, ARM binaries, WiFi power management) |
+| https://docs.openclaw.ai/install/hetzner.md | 2026-04-07 | Hetzner Docker: apt-get Docker install, git clone, persistent ~/.openclaw mount, .env setup, docker-compose.yml, update workflow, security model notes |
+| https://docs.openclaw.ai/install/gcp.md | 2026-04-07 | GCP Compute Engine: gcloud CLI, project/billing setup, e2-small Debian VM, Docker install, SSH tunnel, cost tiers (e2-micro free tier, e2-small, e2-medium) |
+| https://docs.openclaw.ai/install/azure.md | 2026-04-07 | Azure: NSG creation (AllowSshFromBastionSubnet/DenyInternetSsh rules), VNet/subnet creation, VM with no public IP, Azure Bastion native SSH tunneling, full Azure CLI step-by-step |
+| https://docs.openclaw.ai/install/fly.md | 2026-04-07 | Fly.io: fly apps create, volume creation, fly.toml config (--bind lan, --allow-unconfigured, internal_port=3000), fly secrets set, fly deploy, fly ssh console for config creation, private deployment option |
+| https://docs.openclaw.ai/start/bootstrapping.md | 2026-04-07 | Agent bootstrapping: first-run workspace seed (AGENTS.md/BOOTSTRAP.md/IDENTITY.md/USER.md), one-question-at-a-time Q&A, writes IDENTITY.md/USER.md/SOUL.md, removes BOOTSTRAP.md on completion, runs on gateway host |
+| https://docs.openclaw.ai/start/wizard.md | 2026-04-07 | CLI onboarding: QuickStart defaults (loopback, port 18789, auto-token, coding tool profile, per-channel-peer dmScope, Tailscale off), Advanced mode, 7 onboarding steps (model/workspace/gateway/channels/daemon/health/skills), remote mode, --reset/--non-interactive flags |
+| https://docs.openclaw.ai/providers/anthropic.md | 2026-04-07 | Anthropic provider: API key + Claude CLI auth (both sanctioned), adaptive thinking default for Claude 4.6, /fast → service_tier:auto, prompt caching (short=5min/long=1h, API-only), 1M context beta (context-1m-2025-08-07), Bedrock pass-through, troubleshooting (401/no API key/cooldown) |
+| https://docs.openclaw.ai/providers/openai.md | 2026-04-07 | OpenAI provider: API key (openai/*) vs Codex OAuth (openai-codex/*) routes, personality overlay (friendly/off), image generation (gpt-image-1, edit mode), video generation (sora-2), WebSocket transport (auto/sse/websocket, ws-warmup), Codex context cap (1M native, 272k runtime), priority processing (serviceTier param) |
+| https://docs.openclaw.ai/cli/devices.md | 2026-04-07 | openclaw devices CLI: list/approve/reject/remove/clear/rotate/revoke commands, token drift recovery checklist (AUTH_TOKEN_MISMATCH), scope requirements (operator.pairing/admin), self-only vs admin cross-device rules |
+| https://docs.openclaw.ai/cli/channels.md | 2026-04-07 | openclaw channels CLI: status/capabilities/resolve/logs, add (per-channel flags: token/signal/googlechat/matrix/nostr/tlon), login/logout, multi-account promotion behavior, troubleshooting (403 user:profile, SecretRef degraded) |
+| https://docs.openclaw.ai/cli/sessions.md | 2026-04-07 | openclaw sessions CLI: list (--agent/--all-agents/--active/--store), cleanup (--dry-run/--enforce/--fix-missing/--active-key), scope note (not cron run logs), JSON output format |
+| https://docs.openclaw.ai/cli/nodes.md | 2026-04-07 | openclaw nodes CLI: list/pending/approve/reject/rename/status commands, --connected/--last-connected filters, approval scope requirements (pairing/write/admin by command type), invoke (--params/--invoke-timeout/--idempotency-key), system.run blocked (use exec tool instead) |
+| https://docs.openclaw.ai/cli/cron.md | 2026-04-07 | openclaw cron CLI: delivery defaults (--announce), --no-deliver, one-shot --at/--keep-after-run, session types, timezone handling, retry backoff (30s→1m→5m→15m→60m), run enqueues immediately (use cron runs to follow), model precedence (Gmail>per-job>session>default), failure destination chain, retention config |
+| https://docs.openclaw.ai/cli/models.md | 2026-04-07 | openclaw models CLI: status (--probe/--check/--agent, usage-window providers), list/set/scan, probe status buckets and detail reason codes, aliases/fallbacks, auth profiles (add/login/list/remove), model ref parsing (split on first /) |
+| https://docs.openclaw.ai/plugins/building-plugins.md | 2026-04-07 | Plugin building: package.json structure, openclaw.plugin.json manifest, definePluginEntry tool plugin quickstart, plugin API surface (registerTool/Provider/Channel/Service/Cli/GatewayMethod), plugin shapes (plain-capability/hybrid/hook-only/non-capability), ClawHub publishing |
+| https://docs.openclaw.ai/plugins/sdk-entrypoints.md | 2026-04-07 | SDK entry points: definePluginEntry (id/kind/configSchema), defineChannelPluginEntry (setRuntime/registerCliMetadata/registerFull), defineSetupPluginEntry, registration modes (full/setup-only/setup-runtime/cli-metadata), plugin shapes table |
+| https://docs.openclaw.ai/plugins/sdk-channel-plugins.md | 2026-04-07 | Channel plugin SDK: what channel plugin owns (config/security/pairing/session grammar/outbound/threading), resolveSessionConversation hook, approvalCapability fields, narrow SDK subpath table (account-core/inbound-envelope/messaging-targets/outbound-media/approval-*), channelEnvVars manifest |
+| https://docs.openclaw.ai/plugins/sdk-provider-plugins.md | 2026-04-07 | Provider plugin SDK: providerAuthEnvVars/modelSupport manifest fields, createProviderApiKeyAuthMethod, registerProvider (id/label/auth/catalog), catalog.run with ctx.resolveProviderApiKey, defineSingleProviderPluginEntry shorthand, model metadata fields (cost/contextWindow/maxTokens/input types) |
+| https://docs.openclaw.ai/gateway/configuration-reference.md | 2026-04-07 | Full config reference: DM/group policy tables (pairing/allowlist/open/disabled), channels.defaults (groupPolicy/contextVisibility/heartbeat), WhatsApp/Telegram/Discord/Slack/Google Chat/Signal/Matrix/iMessage/Mattermost/IRC channel config, multi-account patterns, commands config, agents.defaults (workspace/repoRoot/skills/skipBootstrap), group mention gating, self-chat mode |
+
+---
+
+## Session 19 Activity Log: 2026-04-07
+
+**Tools used**: Direct curl to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: 20 gap areas from Session 18 remaining gaps list — install guides, provider pages, CLI subcommands, plugin SDK, onboarding flow, bootstrapping, config reference
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/install-raspberry-pi.md | Raspberry Pi: OS flash, Node.js 24, swap, daemon, perf tips, ARM troubleshooting |
+| 01-getting-started/install-hetzner.md | Hetzner Docker deployment with persistent state |
+| 01-getting-started/install-gcp.md | GCP Compute Engine with Docker and gcloud CLI |
+| 01-getting-started/install-azure.md | Azure Linux VM with NSG hardening and Bastion SSH |
+| 01-getting-started/install-fly.md | Fly.io deployment with persistent volume |
+| 01-getting-started/onboarding-cli.md | CLI onboarding: QuickStart/Advanced, all 7 steps, non-interactive flags |
+| 01-getting-started/bootstrapping.md | Agent bootstrapping: first-run workspace seeding |
+| 06-models/provider-anthropic.md | Anthropic: API key/Claude CLI auth, thinking, caching, 1M context |
+| 06-models/provider-openai.md | OpenAI: API key/Codex OAuth, personality, image/video gen, WS transport |
+| 03-optimal-setups/cli-devices.md | openclaw devices CLI reference |
+| 03-optimal-setups/cli-channels.md | openclaw channels CLI reference |
+| 03-optimal-setups/cli-sessions.md | openclaw sessions CLI reference |
+| 03-optimal-setups/cli-nodes.md | openclaw nodes CLI reference |
+| 03-optimal-setups/cli-cron.md | openclaw cron CLI reference |
+| 03-optimal-setups/cli-models.md | openclaw models CLI reference |
+| 07-skills/plugin-building-guide.md | Plugin building guide: tool plugin quickstart |
+| 07-skills/plugin-sdk-entrypoints.md | SDK entry points reference |
+| 07-skills/plugin-sdk-channel-plugins.md | Channel plugin building guide |
+| 07-skills/plugin-sdk-provider-plugins.md | Provider plugin building guide |
+| 03-optimal-setups/gateway-configuration-reference.md | Full gateway config field reference |
+
+**Total files after Session 19**: 193 files
+
+**Key uncovered areas still remaining** (updated):
+- Channel-specific docs: iMessage (dedicated page), Google Chat (dedicated page), Tlon, QQ Bot, BlueBubbles (dedicated page) — some 404 on docs fetch
+- Plugin SDK docs: sdk-runtime, sdk-testing, bundles, community plugins pages
+- Install guides: Oracle Cloud, Northflank, Ansible, Bun, exe.dev, macOS VMs
+- Concepts: typebox.md, features.md
+- Reference: templates (AGENTS.md/BOOT.md/BOOTSTRAP.md/HEARTBEAT.md/SOUL.md/TOOLS.md/USER.md), secretref-credential-surface, session-management-compaction, wizard-cli-reference
+- Gateway: background-process.md
+- Providers: Gemini, xAI, MiniMax, Groq, Ollama, GitHub Copilot, and other individual provider pages
+- Start section: lore, docs-directory, hubs, onboarding-overview
+
+---
+
 ## Session 18 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 18 — 5 new channel docs: Signal, Nostr, Zalo, Nextcloud Talk, Feishu/Lark)
+**Last Updated**: 2026-04-07 (Session 19 — 20 new docs: install guides (Raspberry Pi/Hetzner/GCP/Azure/Fly.io), Anthropic/OpenAI provider pages, 6 CLI subcommand pages, 4 plugin SDK guides, onboarding CLI, bootstrapping, config reference)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -65,6 +65,13 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-zalo.md](01-getting-started/channel-zalo.md) | Zalo channel: Bot API, long-poll vs webhook, DM access control, capabilities table, config reference | Verified |
 | [channel-nextcloud-talk.md](01-getting-started/channel-nextcloud-talk.md) | Nextcloud Talk channel: webhook bot setup, room allowlist, DM pairing, capabilities, config reference | Verified |
 | [channel-feishu.md](01-getting-started/channel-feishu.md) | Feishu/Lark channel: WebSocket events, app creation, access control, ACP sessions, Drive comments, multi-agent routing | Verified |
+| [install-raspberry-pi.md](01-getting-started/install-raspberry-pi.md) | Raspberry Pi deployment: OS flash, Node.js 24, swap setup, daemon, Control UI access, performance tips, ARM troubleshooting | Verified |
+| [install-hetzner.md](01-getting-started/install-hetzner.md) | Hetzner VPS: Docker deployment, persistent ~/.openclaw state, env vars, security notes | Verified |
+| [install-gcp.md](01-getting-started/install-gcp.md) | GCP Compute Engine: Docker deployment, gcloud CLI, SSH tunnel, cost notes (e2-small/medium) | Verified |
+| [install-azure.md](01-getting-started/install-azure.md) | Azure Linux VM: NSG hardening, Azure Bastion SSH, no public IP, full Azure CLI walkthrough | Verified |
+| [install-fly.md](01-getting-started/install-fly.md) | Fly.io deployment: persistent volume, fly.toml config, secrets setup, private hardened deployment option | Verified |
+| [onboarding-cli.md](01-getting-started/onboarding-cli.md) | CLI onboarding: QuickStart vs Advanced mode, all 7 steps, remote mode, re-run behavior, non-interactive flags | Verified |
+| [bootstrapping.md](01-getting-started/bootstrapping.md) | Agent bootstrapping: first-run workspace seeding, Q&A ritual, AGENTS.md/SOUL.md/USER.md creation | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -132,6 +139,13 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [gateway-protocol.md](03-optimal-setups/gateway-protocol.md) | Gateway WebSocket protocol: handshake flow, roles/scopes, auth flow, all RPC method families, event families | Verified |
 | [gateway-authentication.md](03-optimal-setups/gateway-authentication.md) | Gateway authentication (model providers): API keys, Claude CLI reuse, key rotation, per-session/per-agent auth order | Verified |
 | [gateway-pairing.md](03-optimal-setups/gateway-pairing.md) | Gateway node pairing: pairing flow, CLI workflow, approval scope requirements, command gating (2026.3.31+) | Verified |
+| [gateway-configuration-reference.md](03-optimal-setups/gateway-configuration-reference.md) | Full config field reference: channels (WhatsApp/Telegram/Discord/Slack/Google Chat/Signal/Matrix/iMessage), DM/group policies, multi-account, commands, agents | Verified |
+| [cli-devices.md](03-optimal-setups/cli-devices.md) | `openclaw devices` CLI: list/approve/reject/rotate/revoke device tokens, token drift recovery | Verified |
+| [cli-channels.md](03-optimal-setups/cli-channels.md) | `openclaw channels` CLI: status/capabilities/resolve/logs, add/remove accounts, multi-account promotion | Verified |
+| [cli-sessions.md](03-optimal-setups/cli-sessions.md) | `openclaw sessions` CLI: list sessions, cleanup/pruning, dry-run, all scope flags | Verified |
+| [cli-nodes.md](03-optimal-setups/cli-nodes.md) | `openclaw nodes` CLI: list/approve/reject nodes, invoke capabilities, approval scope requirements | Verified |
+| [cli-cron.md](03-optimal-setups/cli-cron.md) | `openclaw cron` CLI: add/edit/remove/run jobs, delivery flags, retry backoff, model precedence, retention | Verified |
+| [cli-models.md](03-optimal-setups/cli-models.md) | `openclaw models` CLI: status/list/set/scan, probe options, aliases, fallbacks, auth profiles | Verified |
 
 ### 04 - Security
 | File | Description | Status |
@@ -183,6 +197,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [oauth-guide.md](06-models/oauth-guide.md) | OAuth token sink, storage (auth-profiles.json), PKCE flow, refresh/expiry, multiple accounts + profiles | Verified |
 | [usage-tracking.md](06-models/usage-tracking.md) | Provider usage/quota tracking: where it shows up, per-provider notes (Anthropic/Codex/MiniMax/GitHub Copilot/Gemini/Xiaomi/z.ai) | Verified |
 | [delegate-architecture.md](06-models/delegate-architecture.md) | Delegate architecture: capability tiers (read-only/send-on-behalf/proactive), hardening prerequisites, Microsoft 365 + Google Workspace setup | Verified |
+| [provider-anthropic.md](06-models/provider-anthropic.md) | Anthropic provider: API key + Claude CLI auth, adaptive thinking, fast mode, prompt caching (short/long), 1M context beta | Verified |
+| [provider-openai.md](06-models/provider-openai.md) | OpenAI provider: API key + Codex OAuth routes, personality overlay, image/video generation, WebSocket transport, priority processing | Verified |
 
 ### 07 - Skills
 | File | Description | Status |
@@ -196,6 +212,10 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [plugin-manifest.md](07-skills/plugin-manifest.md) | Plugin manifest (openclaw.plugin.json): field reference, contracts, modelSupport, uiHints, channelConfigs, package.json block | Verified |
 | [plugin-architecture.md](07-skills/plugin-architecture.md) | Plugin architecture: 4-layer load pipeline, capability model, plugin shapes, ownership model, channel plugins, legacy hooks | Verified |
 | [plugin-sdk-overview.md](07-skills/plugin-sdk-overview.md) | Plugin SDK overview: import convention, registration API, key subpaths (channel/provider/runtime/auth/media) | Verified |
+| [plugin-building-guide.md](07-skills/plugin-building-guide.md) | Building plugins: tool plugin quickstart, package/manifest setup, plugin API (registerTool/Provider/Channel/Service/Cli), plugin shapes | Verified |
+| [plugin-sdk-entrypoints.md](07-skills/plugin-sdk-entrypoints.md) | Plugin SDK entry points: definePluginEntry/defineChannelPluginEntry/defineSetupPluginEntry, registration modes, CLI best practices | Verified |
+| [plugin-sdk-channel-plugins.md](07-skills/plugin-sdk-channel-plugins.md) | Channel plugin SDK: channel plugin anatomy (config/security/pairing/outbound/threading), approvals, narrow SDK subpaths | Verified |
+| [plugin-sdk-provider-plugins.md](07-skills/plugin-sdk-provider-plugins.md) | Provider plugin SDK: full walkthrough, manifest fields, API registration, defineSingleProviderPluginEntry, model metadata | Verified |
 
 ### 08 - Creative Use Cases
 | File | Description | Status |
