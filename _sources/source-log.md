@@ -4,6 +4,49 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 18 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/channels/signal.md | 2026-04-07 | Signal channel: signal-cli setup (2 paths: QR link + SMS register), daemon modes (auto-spawn vs httpUrl), DM/group access control (dmPolicy/groupPolicy/allowFrom), reactions tool syntax, delivery targets (E.164/UUID/group), config reference (all fields), security notes |
+| https://docs.openclaw.ai/channels/nostr.md | 2026-04-07 | Nostr channel: keypair generation, relay config (defaults + paid relays), NIP-01 profile metadata, DM access policies (pairing/allowlist/open/disabled), NIP support table (NIP-04 supported; NIP-17/44 planned), local relay testing (strfry), security enforcement order |
+| https://docs.openclaw.ai/channels/zalo.md | 2026-04-07 | Zalo Bot API: experimental status, bundled plugin, capabilities table (Marketplace bot limitations), DM pairing, group policy (schema exists but groups not available for Marketplace bots), long-poll vs webhook modes, 2000 char text limit, config reference |
+| https://docs.openclaw.ai/channels/nextcloud-talk.md | 2026-04-07 | Nextcloud Talk webhook bot: occ talk:bot:install setup, DM pairing, room allowlist, DM detection via apiUser/apiPassword, media as URL-only, capabilities table, full config reference (all webhook/dm/group/history/chunk fields) |
+| https://docs.openclaw.ai/channels/feishu.md | 2026-04-07 | Feishu/Lark channel: WebSocket event subscription setup, app creation (Feishu + Lark domains), permission batch import, DM/group access control, per-group allowFrom, multi-account, streaming via interactive cards, ACP session binding, multi-agent routing, Drive comment events, performance tuning (typingIndicator/resolveSenderNames) |
+
+---
+
+## Session 18 Activity Log: 2026-04-07
+
+**Tools used**: WebFetch to docs.openclaw.ai/*.md — highest confidence
+**Research method**: Direct official doc scraping
+**Focus areas**: Five missing channel docs that had been explicitly tracked as gaps since Session 15's llms.txt review
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/channel-signal.md | Signal channel: signal-cli two-path setup, access control, reactions, delivery targets |
+| 01-getting-started/channel-nostr.md | Nostr channel: keypair setup, relays, NIP-04 DMs, profile metadata, access control |
+| 01-getting-started/channel-zalo.md | Zalo channel: Bot API, capabilities table, DM/group access, webhook vs polling |
+| 01-getting-started/channel-nextcloud-talk.md | Nextcloud Talk: webhook bot, room config, DM pairing, capabilities |
+| 01-getting-started/channel-feishu.md | Feishu/Lark: WebSocket events, app creation, ACP sessions, multi-agent routing |
+
+**Total files after Session 18**: 173 files
+
+**Key uncovered areas still remaining** (from llms.txt review):
+- Channel-specific docs: iMessage, Google Chat, Tlon, QQ Bot (404 on docs fetch)
+- Plugin SDK docs: building-plugins (tutorial), sdk-entrypoints, sdk-channel-plugins, sdk-provider-plugins, sdk-runtime, sdk-testing, bundles, community plugins
+- Install guides: Raspberry Pi, Oracle Cloud, Northflank, Azure, GCP, Hetzner, Fly.io, Ansible, Bun, exe.dev, macOS VMs
+- Concepts: typebox.md
+- Reference: templates (AGENTS.md/BOOT.md/BOOTSTRAP.md/HEARTBEAT.md/SOUL.md/TOOLS.md/USER.md), secretref-credential-surface, session-management-compaction, wizard.md
+- Gateway: configuration-reference.md (full field reference), background-process.md
+- Providers: many individual provider pages (Anthropic, OpenAI, Gemini, xAI, etc.)
+- CLI sub-commands: devices, channels, sessions, nodes, cron, models
+- Start section: bootstrapping, docs-directory, lore, onboarding, hubs
+
+---
+
 ## Session 17 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |

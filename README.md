@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 17 — 10 new docs: gateway config/logging/troubleshooting/doctor/protocol/auth/pairing, session management, LINE and Twitch channels)
+**Last Updated**: 2026-04-07 (Session 18 — 5 new channel docs: Signal, Nostr, Zalo, Nextcloud Talk, Feishu/Lark)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -60,6 +60,11 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [channel-line.md](01-getting-started/channel-line.md) | LINE channel: Messaging API webhook setup, access control, Flex/template messages, quick replies, ACP support | Verified |
 | [channel-twitch.md](01-getting-started/channel-twitch.md) | Twitch channel: IRC connection, token setup/refresh, role-based access, multi-account, troubleshooting | Verified |
 | [session-management.md](01-getting-started/session-management.md) | Session management: routing table, dmScope options, session lifecycle, maintenance, inspection commands | Verified |
+| [channel-signal.md](01-getting-started/channel-signal.md) | Signal channel: signal-cli setup (QR link + SMS register paths), access control, reactions, delivery targets | Verified |
+| [channel-nostr.md](01-getting-started/channel-nostr.md) | Nostr channel: keypair setup, relay config, NIP-04 DMs, profile metadata, access control, NIP support table | Verified |
+| [channel-zalo.md](01-getting-started/channel-zalo.md) | Zalo channel: Bot API, long-poll vs webhook, DM access control, capabilities table, config reference | Verified |
+| [channel-nextcloud-talk.md](01-getting-started/channel-nextcloud-talk.md) | Nextcloud Talk channel: webhook bot setup, room allowlist, DM pairing, capabilities, config reference | Verified |
+| [channel-feishu.md](01-getting-started/channel-feishu.md) | Feishu/Lark channel: WebSocket events, app creation, access control, ACP sessions, Drive comments, multi-agent routing | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
