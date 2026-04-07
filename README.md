@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 37 — updated community-showcase.md with 30+ official showcase projects; updated lore.md with credits/etymology section; fixed personal-finance.md deprecated heartbeat.quiet → activeHours)
+**Last Updated**: 2026-04-07 (Session 38 — added node-js-requirements.md, pi-integration-architecture.md, date-time-config.md; expanded logging-guide.md with OTel/diagnostics export; added contributing-threat-model.md to security section)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -134,6 +134,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [updating-guide.md](01-getting-started/updating-guide.md) | Updating guide: openclaw update command, channel flags, auto-updater config, post-update steps, rollback | Verified |
 | [matrix-migration.md](01-getting-started/matrix-migration.md) | Matrix migration full reference: auto migration, encrypted state recovery, complete error message catalog, starting fresh | Verified |
 | [workspace-templates-reference.md](01-getting-started/workspace-templates-reference.md) | Workspace templates reference: full default template content for AGENTS/BOOT/BOOTSTRAP/HEARTBEAT/IDENTITY/SOUL/TOOLS/USER | Verified |
+| [node-js-requirements.md](01-getting-started/node-js-requirements.md) | Node.js requirements and install guide: version requirements, per-platform install (Homebrew/nodesource/winget), version managers, PATH troubleshooting | Verified |
+| [pi-integration-architecture.md](01-getting-started/pi-integration-architecture.md) | Pi SDK integration architecture: embedded AgentSession, package dependencies, core flow (runEmbeddedPiAgent), key source files, tool injection, failover | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -230,7 +232,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [diagnostics-flags.md](03-optimal-setups/diagnostics-flags.md) | Diagnostics flags: subsystem-level debug logging, pattern matching (telegram.*), env var config, JSONL log output | Verified |
 | [transcript-hygiene.md](03-optimal-setups/transcript-hygiene.md) | Transcript hygiene: in-memory adjustments (image sanitization, malformed tool calls, inter-session provenance, provider-specific rules) | Verified |
 | [search-providers-reference.md](03-optimal-setups/search-providers-reference.md) | Web search providers deep-dive: all 8 providers (Brave/DuckDuckGo/Exa/Gemini/Grok/Kimi/SearXNG/Ollama) with full config and params | Verified |
-| [logging-guide.md](03-optimal-setups/logging-guide.md) | Logging configuration: file paths, levels, console styles (pretty/compact/json), JSONL format, sensitive data redaction | Verified |
+| [logging-guide.md](03-optimal-setups/logging-guide.md) | Logging configuration: file paths, levels, console styles, JSONL format, redaction, CLI tail options, diagnostics events, OpenTelemetry/OTLP export with full metrics/spans catalog | Verified |
+| [date-time-config.md](03-optimal-setups/date-time-config.md) | Date and time configuration: envelope timezone (local/utc/user/IANA), timestamp display, system prompt time zone, userTimezone, timeFormat, tool payloads | Verified |
 | [llm-task-tool.md](03-optimal-setups/llm-task-tool.md) | LLM Task tool: JSON-only LLM calls with schema validation, allowedModels, Lobster workflow integration, security model | Verified |
 | [skills-config-reference.md](03-optimal-setups/skills-config-reference.md) | Skills config: load.extraDirs/watch, install.nodeManager, per-agent allow lists, per-skill env/apiKey, sandboxed skills | Verified |
 | [ci-integration.md](03-optimal-setups/ci-integration.md) | CI pipeline: 16 jobs, scope detection, fail-fast order, runner types, local CI replication | Verified |
@@ -285,6 +288,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [auth-credential-semantics.md](04-security/auth-credential-semantics.md) | Auth credential semantics: token vs OAuth types, expiration validation, auth.order exclusion, reason codes, SecretRef policy | Verified |
 | [gateway-security-guide.md](04-security/gateway-security-guide.md) | Comprehensive gateway security: trust model, DM policies, auth modes, network exposure, sandboxing, tool access, exec controls, browser SSRF, audit checks, incident response | Verified |
 | [secrets-plan-contract.md](04-security/secrets-plan-contract.md) | Secrets apply plan contract: plan JSON format, supported target types, validation rules, exec provider controls, operator loop | Verified |
+| [contributing-threat-model.md](04-security/contributing-threat-model.md) | Contributing to the threat model: ways to contribute (threats/mitigations/attack chains), threat ID system (T-EXEC-XXX format), risk levels, ATLAS framework, review process | Verified |
 
 ### 05 - Memory Optimization
 | File | Description | Status |

@@ -1,10 +1,11 @@
 # Version History and Release Notes
 
-**Last Updated**: 2026-04-06 (Session 5 — v2026.4.5 release details added from GitHub releases)
+**Last Updated**: 2026-04-07 (Session 38 — version naming conventions added from reference/RELEASING.md)
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/install/updating (primary — scraped directly)
 - https://github.com/openclaw/openclaw/releases (primary — scraped directly, v2026.4.5)
+- https://docs.openclaw.ai/reference/RELEASING.md (2026-04-07 — version naming, release lanes, cadence)
 - https://docs.openclaw.ai (feature references)
 
 ## Overview
@@ -12,6 +13,33 @@
 This document tracks OpenClaw version releases, major feature introductions, and breaking changes. Keeping track of versions is critical for troubleshooting — many errors are version-specific.
 
 The live GitHub releases list is the authoritative source: **https://github.com/openclaw/openclaw/releases**
+
+---
+
+## Version Naming Conventions
+
+OpenClaw uses a date-based versioning scheme:
+
+| Release Type | Format | Example |
+|-------------|--------|---------|
+| Stable release | `YYYY.M.D` | `2026.4.7` |
+| Stable correction | `YYYY.M.D-N` | `2026.4.7-1` |
+| Beta prerelease | `YYYY.M.D-beta.N` | `2026.4.7-beta.1` |
+
+- Month and day are **not** zero-padded (`2026.4.7`, not `2026.04.07`)
+- Git tags use a `v` prefix: `v2026.4.7`, `v2026.4.7-1`, `v2026.4.7-beta.1`
+- `latest` on npm = the current promoted stable release
+- `beta` on npm = the current beta install target
+
+### Three Release Lanes
+
+| Lane | npm tag | Purpose |
+|------|---------|---------|
+| `stable` | `latest` (after promotion) or `beta` (default) | Vetted, production-ready |
+| `beta` | `beta` | Pre-release; validated before stable promotion |
+| `dev` | — | Moving head of `main`; no automatic apply |
+
+**Release cadence**: Stable releases move beta-first. A beta build is validated, then promoted to stable. Every release ships the npm package and macOS app together.
 
 Subscribe to receive release notifications:
 1. Go to https://github.com/openclaw/openclaw

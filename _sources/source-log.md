@@ -4,6 +4,51 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 38 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai
+**Research method**: Re-fetched full llms.txt; compared against existing ~381 KB files; identified 4 newly-documented pages and 1 existing page needing expansion; fetched 5 pages directly
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked; confirmed KB comprehensive; identified 3 new undocumented pages + 1 needing OTel expansion |
+| https://docs.openclaw.ai/install/node.md | 2026-04-07 | Node.js requirements: v22.14+ min, v24 recommended; per-platform install (Homebrew/nodesource/winget); version managers (fnm/nvm/mise); PATH troubleshooting, EACCES fix |
+| https://docs.openclaw.ai/date-time.md | 2026-04-07 | Date & Time config: envelope timezone (local/utc/user/IANA), envelopeTimestamp on/off, envelopeElapsed, system prompt timezone-only (cache stability), userTimezone, timeFormat auto/12/24, tool payload normalized fields |
+| https://docs.openclaw.ai/logging.md | 2026-04-07 | Expanded logging: CLI flags (--local-time/--json/--plain), JSON output types (meta/log/notice/raw), WS log modes (compact/full), diagnostics events catalog, OTel/OTLP export (diagnostics-otel plugin), full metrics (tokens/cost/run duration/context/webhooks/queues/sessions) and spans catalog |
+| https://docs.openclaw.ai/pi.md | 2026-04-07 | Pi integration architecture: embedded AgentSession via createAgentSession(), 4 pi packages, runEmbeddedPiAgent() entry point, session creation, event subscription, tool injection (createOpenClawCodingTools()), full source file map |
+| https://docs.openclaw.ai/security/CONTRIBUTING-THREAT-MODEL.md | 2026-04-07 | Contributing to threat model: ways to contribute (threats/mitigations/chains), threat ID system (RECON/ACCESS/EXEC/PERSIST/EVADE/DISC/EXFIL/IMPACT codes), risk levels (Critical/High/Medium/Low), MITRE ATLAS framework, review process (48h triage → assessment → docs → merge), contact paths |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/node-js-requirements.md | Node.js install guide: version requirements, per-platform (macOS/Linux/Windows), version managers, PATH and EACCES troubleshooting |
+| 01-getting-started/pi-integration-architecture.md | Pi SDK integration: embedded AgentSession, package deps, runEmbeddedPiAgent() flow, session creation, key source files, tool injection, failover |
+| 03-optimal-setups/date-time-config.md | Date/time config: envelope timezone options, timestamp/elapsed toggles, system prompt timezone, userTimezone, timeFormat, tool payload normalized fields |
+| 04-security/contributing-threat-model.md | Contributing to threat model: threat/mitigation/chain contributions, threat ID format, risk levels, MITRE ATLAS, review process, contact paths |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 03-optimal-setups/logging-guide.md | Added CLI view options (--local-time/--json/--plain/--no-color), JSON output type table, gateway WS log verbosity modes, full diagnostics events catalog, OpenTelemetry/OTLP export section (diagnostics-otel plugin, config), complete metrics table, spans table, sampling/flushing config |
+| 01-getting-started/version-history.md | Version naming conventions added from reference/RELEASING.md (stable/beta/dev lanes, YYYY.M.D format, npm dist-tags) |
+
+**Total files after Session 38**: ~382 files (4 new files, 2 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ Node.js requirements and install guide (per-platform, PATH troubleshooting)
+- ✅ Pi SDK integration architecture (embedded AgentSession flow, source file map)
+- ✅ Date and time configuration (envelope timezone, system prompt timezone, tool payloads)
+- ✅ Contributing to threat model (threat ID system, MITRE ATLAS, review process)
+- ✅ Logging expanded with full OTel/OTLP export (diagnostics-otel plugin, metrics, spans)
+
+---
+
 ## Session 37 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai
