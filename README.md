@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 39 — added search-perplexity.md; updated api-usage-costs.md with plugins.entries.* config paths for all web search providers)
+**Last Updated**: 2026-04-07 (Session 40 — added agent-runtime.md, device-models-database.md, node-tsx-crash.md; updated zalouser-plugin.md with bundled plugin, multi-account, group mention gating, reactions/delivery ack)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -136,6 +136,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [workspace-templates-reference.md](01-getting-started/workspace-templates-reference.md) | Workspace templates reference: full default template content for AGENTS/BOOT/BOOTSTRAP/HEARTBEAT/IDENTITY/SOUL/TOOLS/USER | Verified |
 | [node-js-requirements.md](01-getting-started/node-js-requirements.md) | Node.js requirements and install guide: version requirements, per-platform install (Homebrew/nodesource/winget), version managers, PATH troubleshooting | Verified |
 | [pi-integration-architecture.md](01-getting-started/pi-integration-architecture.md) | Pi SDK integration architecture: embedded AgentSession, package dependencies, core flow (runEmbeddedPiAgent), key source files, tool injection, failover | Verified |
+| [agent-runtime.md](01-getting-started/agent-runtime.md) | Agent Runtime overview: workspace, bootstrap files, built-in tools, skills loading order, session storage, steering/queue modes, block streaming, model ref parsing | Verified |
+| [device-models-database.md](01-getting-started/device-models-database.md) | Device Model Database: macOS app Apple device friendly names, vendored JSON, updating/pinning upstream commits | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -145,6 +147,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [runtime-errors.md](02-error-fixes/runtime-errors.md) | Gateway and agent runtime errors | Complete |
 | [connection-errors.md](02-error-fixes/connection-errors.md) | Channel and network connectivity errors | Complete |
 | [model-errors.md](02-error-fixes/model-errors.md) | Model selection, auth, and failover errors | Complete |
+| [node-tsx-crash.md](02-error-fixes/node-tsx-crash.md) | Node + tsx `__name is not a function` crash: esbuild keepNames issue, Node version matrix, fix (use Node 24) | Verified |
 
 ### 03 - Optimal Setups
 | File | Description | Status |
@@ -401,7 +404,7 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [plugin-sdk-setup-config.md](07-skills/plugin-sdk-setup-config.md) | Plugin SDK setup and config: package.json openclaw fields, manifest, setup-entry, config schema, setup wizards, publishing | Verified |
 | [clawhub-cli.md](07-skills/clawhub-cli.md) | ClawHub CLI: publishing skills/plugins, search, auth, environment variables, ClawHub vs npm fallback | Verified |
 | [creating-skills-guide.md](07-skills/creating-skills-guide.md) | Creating custom skills: SKILL.md format, metadata fields, precedence, writing guidelines, ClawHub publishing | Verified |
-| [zalouser-plugin.md](07-skills/zalouser-plugin.md) | Zalo Personal plugin: unofficial zca-js automation, npm install, login/logout, message/image/friend/group operations | Verified |
+| [zalouser-plugin.md](07-skills/zalouser-plugin.md) | Zalo Personal plugin: bundled in new releases, quick setup, directory CLI for IDs, group mention gating, multi-account, delivery ack | Verified |
 | [webhooks-plugin.md](07-skills/webhooks-plugin.md) | Webhooks plugin: authenticated HTTP routes → TaskFlows, 13 actions (create_flow/run_task/etc.), SecretRef secrets | Verified |
 
 ### 08 - Creative Use Cases

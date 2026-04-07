@@ -4,6 +4,47 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 40 Sources: 2026-04-07
+
+**Tools used**: curl — direct scraping of docs.openclaw.ai
+**Research method**: Re-fetched full llms.txt; compared all URLs against existing KB files; identified 3 new undocumented pages + 1 channel doc with significant new features; fetched 5 pages directly
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full index re-checked; confirmed KB comprehensive; identified debug/node-issue, concepts/agent, reference/device-models as missing; channels/zalouser significantly updated |
+| https://docs.openclaw.ai/debug/node-issue.md | 2026-04-07 | Node + tsx `__name is not a function` crash: esbuild keepNames issue in tsx 4.21.0, Node v22/v25 fail, Node 24 fix, repro steps, minimal repro script |
+| https://docs.openclaw.ai/concepts/agent.md | 2026-04-07 | Agent Runtime: workspace requirements, bootstrap file injection order, built-in tools, skills loading precedence (7 locations), session JSONL storage, steer/followup/collect queue modes, block streaming settings (break/chunk/coalesce), model ref parsing (provider/model format with OpenRouter slash handling) |
+| https://docs.openclaw.ai/reference/device-models.md | 2026-04-07 | Device Model Database: macOS Instances UI friendly name mapping, vendored JSON from kyle-seongwoo-jun/apple-device-identifiers, update workflow with commit pinning |
+| https://docs.openclaw.ai/channels/zalouser.md | 2026-04-07 | Zalo Personal: now bundled in packaged releases (no separate install), QR login via `openclaw channels login`, directory CLI for IDs, 2000 char outbound limit, group mention gating with `requireMention` + `*` wildcard, multi-account config, typing/reactions/delivery ack, dangerouslyAllowNameMatching break-glass mode |
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 02-error-fixes/node-tsx-crash.md | Node + tsx crash: `__name is not a function` — esbuild keepNames issue, Node version matrix, fix (use Node 24) |
+| 01-getting-started/agent-runtime.md | Agent Runtime: workspace, bootstrap files, skills loading order, session storage, queue modes, block streaming, model ref parsing |
+| 01-getting-started/device-models-database.md | Device Model Database: macOS app Apple device name mapping, vendored JSON, commit-pinning update workflow |
+
+**Documents updated** (content enhanced):
+
+| File | What Changed |
+|------|-------------|
+| 07-skills/zalouser-plugin.md | Bundled plugin note (no separate install for new releases); added directory CLI section; group mention gating (`requireMention`, `*` wildcard, pending history); multi-account config; typing/reactions/delivery ack; `dangerouslyAllowNameMatching` documented; updated login command (`channels login` vs old `channels add`) |
+
+**Total files after Session 40**: ~387 files (3 new files, 1 updated)
+
+**Attempts with 404 results** (still not published):
+- Channel docs: Facebook Messenger, WeChat, Instagram, Twitter/X DMs (all still 404)
+- Providers: Cerebras, Azure OpenAI, Vertex AI, SiliconFlow, Replicate, SambaNova (all still 404)
+
+**Key areas now RESOLVED**:
+- ✅ Node + tsx crash debugging guide (Node 22/25 incompatibility, esbuild keepNames)
+- ✅ Agent Runtime concept doc (skills loading order, queue modes, block streaming, model refs)
+- ✅ Device Model Database (macOS Instances UI, vendored JSON update workflow)
+- ✅ Zalo Personal (zalouser) channel doc updated to current bundled-plugin state with group mention gating and multi-account
+
+---
+
 ## Session 39 Sources: 2026-04-07
 
 **Tools used**: curl — direct scraping of docs.openclaw.ai
