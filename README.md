@@ -1,6 +1,6 @@
 # OpenClaw Knowledge Base
 
-**Last Updated**: 2026-04-07 (Session 12 — 4 new docs: Android companion, iOS companion, Linux setup, Bonjour discovery)
+**Last Updated**: 2026-04-07 (Session 13 — 8 new docs: Canvas, Control UI, Web Search, Background Exec/Process, Tailscale, Multiple Gateways, Remote Access, System Prompt)
 **Maintainer**: OpenClaw Knowledge Builder Agent
 **Source Repository**: https://github.com/openclaw/openclaw (350k stars)
 **Official Docs**: https://docs.openclaw.ai
@@ -36,6 +36,8 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [ios-companion.md](01-getting-started/ios-companion.md) | iOS companion node: canvas, voice wake, discovery paths, relay-backed push, APNs config, common errors | Verified |
 | [android-companion.md](01-getting-started/android-companion.md) | Android companion node: canvas, camera, notification forwarding, SMS/contacts/calendar, assistant entrypoints | Verified |
 | [linux-setup.md](01-getting-started/linux-setup.md) | Linux gateway: VPS quick path, systemd user unit, service install options, Node vs Bun note | Verified |
+| [canvas-guide.md](01-getting-started/canvas-guide.md) | Canvas panel (macOS app): WKWebView workspace, agent API, A2UI v0.8, deep links, security notes | Verified |
+| [control-ui-guide.md](01-getting-started/control-ui-guide.md) | Control UI browser dashboard: quick access, device pairing, chat/channels/sessions/cron/config, Tailnet access, WebChat | Verified |
 
 ### 02 - Error Fixes
 | File | Description | Status |
@@ -74,6 +76,12 @@ OpenClaw is an open-source personal AI assistant platform you run on your own de
 | [cli-reference.md](03-optimal-setups/cli-reference.md) | Complete CLI reference: all commands with flags, global options, command tree, RPC calls, browser/node/models/cron/security commands | Verified |
 | [typing-indicators.md](03-optimal-setups/typing-indicators.md) | Typing indicators: modes (never/instant/thinking/message), typingIntervalSeconds config, per-session override | Verified |
 | [bonjour-discovery.md](03-optimal-setups/bonjour-discovery.md) | Bonjour/mDNS discovery: LAN auto-discovery, wide-area over Tailscale, TXT keys, debugging, common failures | Verified |
+| [web-search-guide.md](03-optimal-setups/web-search-guide.md) | Web Search: 12 providers (Brave/DDG/Exa/Firecrawl/Gemini/Grok/Kimi/MiniMax/Ollama/Perplexity/SearXNG/Tavily), x_search, web_fetch, auto-detection order, config | Verified |
+| [background-exec-process-tool.md](03-optimal-setups/background-exec-process-tool.md) | Background exec + process tool: yieldMs, background flag, process actions (poll/log/write/send-keys/kill), config, examples | Verified |
+| [tailscale-integration.md](03-optimal-setups/tailscale-integration.md) | Tailscale integration: Serve/Funnel/bind modes, identity-header auth, prerequisites, CLI examples | Verified |
+| [multiple-gateways.md](03-optimal-setups/multiple-gateways.md) | Multiple gateways on same host: isolation requirements, profiles (--profile), rescue-bot guide, port mapping, CDP notes | Verified |
+| [remote-access.md](03-optimal-setups/remote-access.md) | Remote access via SSH/tailnet: SSH tunnel, CLI remote defaults, credential precedence, macOS LaunchAgent for persistent tunnel | Verified |
+| [system-prompt-guide.md](03-optimal-setups/system-prompt-guide.md) | System prompt structure: all sections, bootstrap file injection, skills injection, prompt modes (full/minimal/none), time handling, provider contributions | Verified |
 
 ### 04 - Security
 | File | Description | Status |

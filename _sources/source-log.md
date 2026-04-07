@@ -4,6 +4,59 @@ All sources consulted in building this knowledge base, with dates and notes.
 
 ---
 
+## Session 13 Sources: 2026-04-07
+
+| URL | Date Accessed | What Was Gleaned |
+|-----|--------------|-----------------|
+| https://docs.openclaw.ai/llms.txt | 2026-04-07 | Full documentation sitemap: revealed ~200 pages; identified 8 uncovered high-value sections for this session |
+| https://docs.openclaw.ai/tools/web.md | 2026-04-07 | Web Search: all 12 providers, auto-detection order, Codex native search, config, x_search config + params, tool parameters, web_fetch summary link |
+| https://docs.openclaw.ai/tools/web-fetch.md | 2026-04-07 | web_fetch tool: params, Readability extraction, Firecrawl fallback, full config, safety limits, tool profiles |
+| https://docs.openclaw.ai/gateway/tailscale.md | 2026-04-07 | Tailscale modes (serve/funnel/off), auth options, identity header flow, bind values, prerequisites/limits, browser control notes |
+| https://docs.openclaw.ai/gateway/multiple-gateways.md | 2026-04-07 | Multiple gateways: isolation checklist, --profile flag, rescue-bot guide, port mapping (base+2), CDP notes |
+| https://docs.openclaw.ai/web/control-ui.md | 2026-04-07 | Control UI: full feature list (chat/channels/sessions/skills/cron/config/nodes/exec approvals/dreams/debug/logs/update), device pairing, language support, Tailnet access, insecure HTTP modes, dev server setup |
+| https://docs.openclaw.ai/web/webchat.md | 2026-04-07 | WebChat: macOS/iOS native UI, chat.history behavior, chat.inject, remote mode, Control UI agents tools panel (effective vs catalog views) |
+| https://docs.openclaw.ai/platforms/mac/canvas.md | 2026-04-07 | Canvas panel: WKWebView, openclaw-canvas:// URL scheme, panel behavior, agent API (present/navigate/eval/snapshot), A2UI v0.8 commands + push CLI, deep link triggers, security notes |
+| https://docs.openclaw.ai/gateway/background-process.md | 2026-04-07 | Background exec + process tool: exec params (yieldMs/background/timeout/elevated/pty), process actions (list/poll/log/write/send-keys/submit/paste/kill/clear/remove), config knobs, examples |
+| https://docs.openclaw.ai/gateway/remote.md | 2026-04-07 | Remote access: 3 setup patterns, SSH tunnel runbook, CLI remote defaults config, credential precedence rules, macOS persistent SSH tunnel via LaunchAgent, security rules |
+| https://docs.openclaw.ai/concepts/compaction.md | 2026-04-07 | Compaction: how it works, auto-compaction triggers, /compact command, custom compaction model, notifyUser option, compaction vs pruning table |
+| https://docs.openclaw.ai/concepts/system-prompt.md | 2026-04-07 | System prompt structure: all sections, bootstrap file injection (limits), skills injection, prompt modes (full/minimal/none), provider contributions, time handling, safety guardrails note |
+
+---
+
+## Session 13 Activity Log: 2026-04-07
+
+**Tools used**: Direct curl to docs.openclaw.ai/*.md (discovered raw markdown via llms.txt) — Supadata API limit was exceeded
+**Research method**: Direct official doc scraping of .md endpoints — highest confidence
+**Discovery method**: https://docs.openclaw.ai/llms.txt revealed the complete sitemap (~200 pages)
+
+**Documents created** (new):
+
+| File | Description |
+|------|-------------|
+| 01-getting-started/canvas-guide.md | Canvas panel: WKWebView, agent API (present/navigate/eval/snapshot), A2UI v0.8, deep links |
+| 01-getting-started/control-ui-guide.md | Control UI + WebChat: device pairing, all features, Tailnet access, insecure HTTP modes |
+| 03-optimal-setups/web-search-guide.md | Web Search: 12 providers, x_search, web_fetch, auto-detection order, full config reference |
+| 03-optimal-setups/background-exec-process-tool.md | Background exec + process tool: all params, process actions, config, examples |
+| 03-optimal-setups/tailscale-integration.md | Tailscale Serve/Funnel/bind modes: identity-header auth, prerequisites, CLI |
+| 03-optimal-setups/multiple-gateways.md | Multiple gateways: --profile flag, isolation, rescue-bot, port mapping |
+| 03-optimal-setups/remote-access.md | Remote access: SSH tunnel, CLI remote defaults, credential precedence, macOS LaunchAgent |
+| 03-optimal-setups/system-prompt-guide.md | System prompt structure: sections, bootstrap injection, skills, prompt modes, provider contrib |
+
+**Total files after Session 13**: 116 files
+
+**Key discovery**: llms.txt sitemap reveals ~150+ more uncovered pages including:
+- Full channel-specific docs (IRC, LINE, Matrix, Mattermost, Teams, Nextcloud, Nostr, QQ, Tlon, Twitch, Zalo)
+- Node guides (audio, camera, images, location, media-understanding, talk, voicewake)
+- Plugin SDK docs (architecture, building, bundles, community, manifest, SDK overview)
+- Gateway API docs (OpenAI compatibility, OpenResponses API, Tools Invoke API)
+- Concepts (agent loop, agent workspace, context engine, delegate architecture, messages, presence, streaming)
+- Security (MITRE ATLAS threat model, formal verification)
+
+**URLs still returning errors**:
+- Supadata API: limit-exceeded (used direct .md URL fetch instead)
+
+---
+
 ## Session 12 Sources: 2026-04-07
 
 | URL | Date Accessed | What Was Gleaned |
