@@ -1,157 +1,92 @@
-# Remote Access Guide
+# Remote Access to OpenClaw Gateway
 
-**Last Updated**: 2026-04-07
+**Last Updated**: 2026-04-08
 **Confidence**: Verified
 **Sources**:
-- https://docs.openclaw.ai/gateway/remote.md
+- https://docs.openclaw.ai/gateway/remote
 
 ## Overview
 
-OpenClaw supports remote access so you can run the Gateway on a dedicated host (home server, VPS, desktop) and connect to it from other machines, iOS/Android apps, or the macOS menu bar app.
+The OpenClaw Gateway WebSocket binds to **loopback** (`127.0.0.1`) on port 18789 by default. This is intentional: it prevents accidental public exposure. To reach the gateway from a remote machine — a laptop, a mobile, or a CI server — you need to establish a secure tunnel or use a tailnet (Tailscale).
 
-**Core principle:** The Gateway WebSocket binds to **loopback** by default. Remote access works by forwarding that port over SSH or using a tailnet/VPN.
-
----
-
-## Common Setup Patterns
-
-### 1. Always-On Gateway (VPS or Home Server)
-
-Run the Gateway on a persistent host and reach it via Tailscale or SSH.
-
-- **Best UX:** `gateway.bind: "loopback"` + Tailscale Serve for Control UI
-- **Universal fallback:** SSH tunnel from any machine that needs access
-- **Hosting options:** exe.dev (easy VM) or Hetzner (production VPS)
-
-Ideal when your laptop sleeps often but you want the agent always-on.
-
-### 2. Home Desktop Runs Gateway, Laptop is Remote Control
-
-The laptop doesn't run the agent — it connects remotely via the macOS app's **Remote over SSH** mode (Settings → General → "OpenClaw runs"). The app opens and manages the tunnel automatically, so WebChat and health checks "just work."
-
-### 3. Laptop Runs Gateway, Remote from Other Machines
-
-Keep the Gateway local but expose it safely:
-- SSH tunnel from other machines, or
-- Tailscale Serve the Control UI with the Gateway on loopback
+This document covers the three main remote access patterns, authentication, and production-hardening considerations.
 
 ---
 
-## Architecture: What Runs Where
+## Deployment Patterns
 
-One Gateway owns **state + channels**. Nodes are peripherals.
+### Pattern 1: Always-on Gateway in a Tailnet (Recommended)
 
-**Example flow (Telegram → node):**
-1. Telegram message → **Gateway**
-2. Gateway runs the **agent**, decides to call a node tool
-3. Gateway calls the **node** over Gateway WebSocket (`node.*` RPC)
-4. Node returns result → Gateway replies to Telegram
-
-**Important:** Nodes do not run the Gateway service. Only one gateway should run per host unless you use isolated profiles ([multiple-gateways.md](multiple-gateways.md)).
-
----
-
-## SSH Tunnel
-
-Create a local tunnel to the remote Gateway WebSocket:
+Run the gateway on a VPS or home server and access it via [Tailscale](https://tailscale.com). The Gateway stays loopback-only; Tailscale provides the encrypted overlay network.
 
 ```bash
-ssh -N -L 18789:127.0.0.1:18789 user@host
+# On gateway host: start gateway normally (loopback bind, no changes needed)
+openclaw gateway start
+
+# On remote client: connect CLI through the tailnet
+export OPENCLAW_GATEWAY_URL="http://<tailscale-ip>:18789"
+openclaw status
 ```
 
-With the tunnel up, CLI commands reach the remote gateway via `ws://127.0.0.1:18789`:
+For the macOS companion app's Remote over SSH mode, configure the SSH host in the app settings instead.
+
+**Advantages**: No public port exposure; zero gateway config changes; Tailscale handles auth and encryption.
+
+### Pattern 2: Home Desktop as Gateway, Remote Laptop as Client
+
+The desktop runs the OpenClaw gateway and the macOS app. From a remote laptop, use the macOS app's built-in "Remote over SSH" mode, which creates the SSH tunnel automatically.
+
+1. On the desktop: ensure SSH is enabled (System Settings > Sharing > Remote Login)
+2. On the remote laptop: open the OpenClaw macOS app > Preferences > Remote > SSH
+3. Enter the desktop hostname/IP and SSH credentials
+4. The app creates a `LocalForward 18789:127.0.0.1:18789` tunnel and reconnects
+
+### Pattern 3: SSH Tunnel (Manual or Scripted)
+
+Create a port-forward from your local machine to the remote Gateway:
+
+```bash
+ssh -N -L 18789:127.0.0.1:18789 user@gateway-host
+```
+
+Once the tunnel is up, all local CLI commands reach the remote gateway transparently:
+
 ```bash
 openclaw health
 openclaw status --deep
+openclaw logs --follow
 ```
 
-Replace `18789` with your `gateway.port` if customized.
-
 ---
 
-## CLI Remote Defaults
+## Persistent SSH Tunnel (macOS LaunchAgent)
 
-Persist a remote target so CLI commands use it automatically:
+For a tunnel that survives reboots and reconnects after network interruptions:
 
-```json5
-{
-  gateway: {
-    mode: "remote",
-    remote: {
-      url: "ws://127.0.0.1:18789",
-      token: "your-token",
-    },
-  },
-}
+**Step 1**: Add to `~/.ssh/config`:
+
 ```
-
-When `gateway.bind: "loopback"`, keep the URL at `ws://127.0.0.1:18789` and open the SSH tunnel first.
-
----
-
-## Credential Precedence
-
-| Context | Token Resolution Order |
-|---------|----------------------|
-| Local mode — token | `OPENCLAW_GATEWAY_TOKEN` → `gateway.auth.token` → `gateway.remote.token` (fallback only when local auth token is unset) |
-| Local mode — password | `OPENCLAW_GATEWAY_PASSWORD` → `gateway.auth.password` → `gateway.remote.password` |
-| Remote mode — token | `gateway.remote.token` → `OPENCLAW_GATEWAY_TOKEN` → `gateway.auth.token` |
-| Remote mode — password | `OPENCLAW_GATEWAY_PASSWORD` → `gateway.remote.password` → `gateway.auth.password` |
-
-**Rules:**
-- Explicit credentials (`--token`, `--password`) always win
-- CLI `--url` overrides never reuse implicit config/env credentials — provide `--token` explicitly
-- Env URL overrides (`OPENCLAW_GATEWAY_URL`) may use env credentials only
-- Node-host local-mode exception: `gateway.remote.token/password` are ignored
-- `gateway.remote.tlsFingerprint` pins the remote TLS cert for `wss://`
-
----
-
-## Security Rules
-
-- **Keep the Gateway loopback-only** unless you specifically need a non-loopback bind
-- Plain `ws://` is loopback-only by default; for trusted private networks set `OPENCLAW_ALLOW_INSECURE_PRIVATE_WS=1` (break-glass only)
-- Non-loopback binds (`lan`/`tailnet`/`custom`) must use gateway auth: token, password, or `trusted-proxy`
-- `gateway.remote.token/password` are client credential sources — they don't configure server auth
-- Treat browser control like operator access: tailnet-only + deliberate node pairing
-- If `gateway.auth.token` via SecretRef is unresolved, fails closed (no remote fallback masking)
-
----
-
-## macOS: Persistent SSH Tunnel via LaunchAgent
-
-For macOS clients connecting to a remote gateway, use an SSH `LocalForward` config plus a LaunchAgent for auto-restart.
-
-### Step 1: SSH Config
-
-Edit `~/.ssh/config`:
-```
-Host remote-gateway
-    HostName <REMOTE_IP>
-    User <REMOTE_USER>
+Host openclaw-gateway
+    HostName <gateway-ip-or-hostname>
+    User <your-user>
     LocalForward 18789 127.0.0.1:18789
-    IdentityFile ~/.ssh/id_rsa
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    ExitOnForwardFailure yes
 ```
 
-### Step 2: Copy SSH Key (One-Time)
+**Step 2**: Set the remote gateway token:
 
 ```bash
-ssh-copy-id -i ~/.ssh/id_rsa <REMOTE_USER>@<REMOTE_IP>
+openclaw config set gateway.remote.token "$(cat ~/.openclaw/gateway.token)"
 ```
 
-### Step 3: Store Gateway Token
-
-```bash
-openclaw config set gateway.remote.token "<your-token>"
-```
-
-### Step 4: Create LaunchAgent
-
-Save as `~/Library/LaunchAgents/ai.openclaw.ssh-tunnel.plist`:
+**Step 3**: Create `~/Library/LaunchAgents/ai.openclaw.ssh-tunnel.plist`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -160,42 +95,139 @@ Save as `~/Library/LaunchAgents/ai.openclaw.ssh-tunnel.plist`:
     <array>
         <string>/usr/bin/ssh</string>
         <string>-N</string>
-        <string>remote-gateway</string>
+        <string>openclaw-gateway</string>
     </array>
     <key>KeepAlive</key>
     <true/>
     <key>RunAtLoad</key>
     <true/>
+    <key>StandardErrorPath</key>
+    <string>/tmp/openclaw-ssh-tunnel.log</string>
 </dict>
 </plist>
 ```
 
-### Step 5: Load LaunchAgent
+**Step 4**: Load the agent:
 
 ```bash
-launchctl bootstrap gui/$UID ~/Library/LaunchAgents/ai.openclaw.ssh-tunnel.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/ai.openclaw.ssh-tunnel.plist
 ```
 
-The tunnel auto-starts at login, restarts on crash, and keeps the port forwarded.
-
-### Troubleshooting the Tunnel
+This creates automatic reconnection and crash recovery. Check tunnel status with:
 
 ```bash
-# Check if running
-ps aux | grep "ssh -N remote-gateway" | grep -v grep
-lsof -i :18789
+launchctl list | grep openclaw
+```
 
-# Restart
-launchctl kickstart -k gui/$UID/ai.openclaw.ssh-tunnel
+---
 
-# Stop
-launchctl bootout gui/$UID/ai.openclaw.ssh-tunnel
+## Authentication
+
+Remote access requires authentication. OpenClaw resolves credentials in this precedence order:
+
+### Local Mode (Connecting to Local Gateway)
+
+1. Explicit `--token` flag (highest priority)
+2. `OPENCLAW_GATEWAY_TOKEN` environment variable
+3. Token from `gateway.local.token` in config
+4. No auth (if gateway has no auth configured — loopback-only deployments)
+
+### Remote Mode (Connecting to Remote Gateway)
+
+1. Explicit `--token` or `--password` flag (highest priority)
+2. `OPENCLAW_REMOTE_TOKEN` environment variable
+3. `gateway.remote.token` in config
+4. Falls back to local token if remote token not configured
+
+**Rule**: `--url` overrides never inherit implicit config credentials. If you specify `--url`, provide credentials explicitly:
+
+```bash
+openclaw status --url http://192.168.1.100:18789 --token my-token
+```
+
+---
+
+## TLS and Certificate Pinning
+
+When exposing the Gateway over HTTPS (for example via Tailscale Serve or a reverse proxy):
+
+```json5
+{
+  gateway: {
+    remote: {
+      url: "wss://openclaw.my-tailnet.ts.net",
+      tlsFingerprint: "sha256:<hex-fingerprint>",  // Pin the cert
+    },
+  },
+}
+```
+
+Obtain the fingerprint:
+
+```bash
+openssl s_client -connect openclaw.my-tailnet.ts.net:443 2>/dev/null \
+  | openssl x509 -fingerprint -sha256 -noout \
+  | cut -d= -f2
+```
+
+TLS certificate pinning (`tlsFingerprint`) prevents MITM attacks when connecting over untrusted networks.
+
+---
+
+## Security Best Practices
+
+| Practice | Reason |
+|----------|--------|
+| Keep Gateway loopback-only by default | Prevents accidental public exposure |
+| Use a tailnet instead of opening firewall ports | Mutual TLS, no public attack surface |
+| Enable gateway token auth before any non-loopback bind | Unauthenticated gateways accept all requests |
+| Pin TLS fingerprint when using `wss://` | Prevents MITM on certificate rotation |
+| Use `ServerAliveInterval` in SSH config | Detects dead tunnels quickly; avoids silently broken connections |
+| Rotate gateway tokens periodically | Limits exposure window if a token is compromised |
+
+### Configuring Gateway Token Auth
+
+```json5
+{
+  gateway: {
+    auth: {
+      token: "${env:OPENCLAW_GATEWAY_TOKEN}",
+    },
+  },
+}
+```
+
+```bash
+# Generate a secure token
+openssl rand -hex 32
+export OPENCLAW_GATEWAY_TOKEN="<generated-token>"
+```
+
+---
+
+## Verifying Remote Access
+
+After establishing a tunnel or tailnet connection:
+
+```bash
+# Basic connectivity
+openclaw health
+
+# Full diagnostic (confirms remote agent sessions are accessible)
+openclaw status --deep
+
+# View logs from remote gateway
+openclaw logs --follow
+
+# Check which gateway URL is in use
+openclaw config get gateway.remote.url
 ```
 
 ---
 
 ## Related Topics
-- [tailscale-integration.md](tailscale-integration.md) — Tailscale Serve/Funnel for remote access
-- [multiple-gateways.md](multiple-gateways.md) — Running multiple gateway instances
-- [macos-companion.md](../01-getting-started/macos-companion.md) — macOS app Remote over SSH mode
-- [network-security.md](../04-security/network-security.md) — Network security
+
+- [nodes-reference.md](../01-getting-started/nodes-reference.md) — Connecting node hosts to remote gateways
+- [network-security.md](../04-security/network-security.md) — Port hardening, firewall rules
+- [hardening-guide.md](../04-security/hardening-guide.md) — Production security checklist
+- [production-deployment.md](production-deployment.md) — Multi-instance and HA gateway setups

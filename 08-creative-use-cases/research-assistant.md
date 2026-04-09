@@ -1,6 +1,6 @@
 # OpenClaw as a Research Assistant
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-08
 **Confidence**: Verified + Community-reported
 **Sources**:
 - https://docs.openclaw.ai/tools
@@ -154,6 +154,244 @@ The `browser` tool can:
 - Take screenshots (great for visual content)
 - Fill forms
 - Execute JavaScript
+
+---
+
+---
+
+## Research Workflow Patterns
+
+### Pattern 1: Source-Managed Research Report
+
+A disciplined multi-step workflow that tracks every source:
+
+```
+You: "Research the current state of solid-state batteries. 
+     Track your sources, rate credibility, and flag contradictions."
+
+Agent:
+Step 1 — web_search: "solid state batteries 2025 2026 commercial"
+Step 2 — For each result: web_fetch the page, extract key claims
+Step 3 — x_search: recent posts from known battery researchers
+Step 4 — Fetch any arXiv or Nature links found in search results
+Step 5 — Write sources.md: URL, date, key claims, credibility (1-5)
+Step 6 — Write report.md: synthesis, contradictions highlighted
+Step 7 — Send you a Telegram summary with the full report in workspace
+```
+
+Sources file structure the agent can maintain:
+```markdown
+# Research Sources — Solid State Batteries
+| # | URL | Date | Key Claim | Credibility |
+|---|-----|------|-----------|-------------|
+| 1 | nature.com/... | 2026-01-15 | Toyota hits 1000 cycles | 5/5 |
+| 2 | techcrunch.com/... | 2026-02-03 | Solid Power delays | 3/5 |
+...
+```
+
+---
+
+### Pattern 2: Ongoing Market Watch
+
+Set up recurring research with delta detection — only alert when something new happens:
+
+```markdown
+# HEARTBEAT.md
+## Every Monday at 8am
+- Search for news about: [competitor names], [your market], [your technology area]
+- Compare with last week's brief (saved in workspace/market-watch-prev.md)
+- Only message me if there are genuinely new developments
+- Save new brief as workspace/market-watch-YYYY-MM-DD.md
+- Archive previous brief to workspace/market-watch-archive/
+```
+
+```json5
+{
+  gateway: {
+    cron: {
+      jobs: [{
+        id: "market-watch",
+        schedule: "0 8 * * 1",
+        message: "Run weekly market watch per HEARTBEAT.md instructions"
+      }]
+    }
+  }
+}
+```
+
+---
+
+### Pattern 3: Literature Review Automation
+
+For academic or technical research — systematic review across multiple databases:
+
+```
+You: "Do a literature review on transformer attention mechanisms from 2023-2026.
+     Use Google Scholar, arXiv, and Semantic Scholar.
+     Create a structured Obsidian vault with one note per paper."
+
+Agent workflow:
+1. Search Google Scholar: site:scholar.google.com "attention mechanism" after:2023
+2. Search arXiv via web_fetch: https://arxiv.org/search/?query=attention+mechanism&start=2023
+3. For each paper found:
+   a. Extract: title, authors, year, abstract, methodology, key findings
+   b. Create: ~/Documents/Obsidian/papers/<slug>.md with standard template
+   c. Add entry to: ~/Documents/Obsidian/literature-review-index.md
+4. Generate: summary.md with themes, contradictions, research gaps
+```
+
+Obsidian note template for papers:
+```markdown
+---
+title: "{{title}}"
+authors: [{{authors}}]
+year: {{year}}
+tags: [paper, {{topic}}]
+---
+
+## Summary
+{{abstract_summary}}
+
+## Key Findings
+{{findings}}
+
+## Methodology
+{{method}}
+
+## Relevance to My Work
+{{notes}}
+
+## Source
+{{url}}
+```
+
+---
+
+### Pattern 4: Investment / Due Diligence Research
+
+Structured company research workflow:
+
+```
+You: "Research [company] for potential investment. 
+     Cover: business model, financials, team, competitors, risks."
+
+Agent:
+1. Fetch company website, product pages, pricing
+2. Search for recent news (last 12 months)
+3. Find LinkedIn for team/founder backgrounds (web_fetch)
+4. Search Crunchbase or PitchBook for funding history
+5. Search for customer reviews on G2, Trustpilot
+6. Search X/Twitter for founder and company mentions
+7. Look for SEC filings if public
+8. Write structured due-diligence.md to workspace
+```
+
+---
+
+### Pattern 5: Person Research (For Networking/Sales)
+
+Before a meeting or outreach:
+
+```
+"Research [person name] at [company]. 
+Find their background, recent writing, public talks, and areas of interest.
+Prepare talking points for our meeting tomorrow."
+```
+
+Agent searches:
+- LinkedIn profile
+- Company bio page
+- Recent X/Twitter posts
+- Published articles or blog posts
+- Conference talk videos (transcripts via YouTube)
+- Podcast appearances
+
+Output: `prep-notes-[name]-[date].md` in workspace with structured profile + talking points.
+
+---
+
+## Source Management Best Practices
+
+### Workspace Source Log
+
+Maintain a running source log for all research sessions:
+
+```json5
+{
+  agents: {
+    defaults: {
+      workspace: "~/Documents/research",
+    },
+  },
+}
+```
+
+Instruct the agent in `AGENT.md`:
+```markdown
+# Research Behavior
+- For every research task, maintain a sources.md file in the task subfolder
+- Log: URL, date accessed, content summary, credibility rating (1-5)
+- Flag sources older than 2 years as potentially outdated
+- Prefer primary sources (official docs, papers, official announcements)
+  over secondary (blog posts, news articles)
+- Note contradictions between sources explicitly
+```
+
+---
+
+### Citation Format Preferences
+
+Tell the agent your preferred citation format in AGENT.md:
+
+```markdown
+# Citation Format
+- Use numbered inline citations: [1], [2]
+- Collect all citations in a "## References" section at the end
+- Format: [n] Author. "Title." Source. Date. URL.
+```
+
+---
+
+## Research-Optimized Model Config
+
+Different research tasks benefit from different models:
+
+```json5
+{
+  agents: {
+    defaults: {
+      model: {
+        primary: "anthropic/claude-opus-4-6",    // deep analysis, synthesis
+        fallbacks: [
+          "perplexity/sonar-pro",                // web-connected, great for current events
+          "openai/gpt-4.1",                      // broad knowledge, good summarizer
+        ],
+      },
+    },
+  },
+}
+```
+
+Route research tasks explicitly:
+- **Perplexity** for: "what happened this week", current events, recent prices
+- **Claude Opus** for: synthesis, analysis, long documents, contradictions
+- **GPT-4.1** for: quick summaries, structured data extraction
+
+---
+
+## Handling Paywalled Content
+
+Common strategies:
+1. **Try the PDF link first**: many papers are on arXiv or ResearchGate for free
+2. **Use Google Scholar**: links to open-access versions
+3. **DOI.org**: `https://doi.org/<doi>` sometimes redirects to open versions
+4. **Semantic Scholar**: `https://api.semanticscholar.org/graph/v1/paper/<id>` — free API with abstracts and references
+
+Instruct the agent:
+```
+"For each paper, try the DOI link first, then arXiv, 
+then Semantic Scholar. Only note 'paywalled' as a last resort."
+```
 
 ---
 

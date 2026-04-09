@@ -1,745 +1,456 @@
-# CLI Reference
+# CLI Command Reference
 
-**Last Updated**: 2026-04-07 (Session 11)
-**Confidence**: Verified
+**Last Updated**: 2026-04-06
+**Confidence**: Verified + Community-reported
 **Sources**:
-- https://docs.openclaw.ai/cli
+- https://docs.openclaw.ai/gateway/cli
+- https://docs.openclaw.ai/gateway/configuration
+- https://docs.openclaw.ai/help/faq
 
 ## Overview
 
-The `openclaw` CLI is the primary interface for managing the Gateway, agents, channels, models, sessions, and all other OpenClaw features. This reference covers all top-level commands, global flags, and key subcommands.
+OpenClaw exposes a rich CLI (`openclaw`) for managing the gateway, agents, models, skills, sessions, pairing, config, and diagnostics. This is the comprehensive reference. For quick power-user combos, see [power-user-tips.md](../10-tips-and-tricks/power-user-tips.md).
 
 ---
 
 ## Global Flags
 
+These flags apply to most commands:
+
 | Flag | Description |
 |------|-------------|
-| `--dev` | Isolate state under `~/.openclaw-dev` and shift default ports |
-| `--profile <name>` | Isolate state under `~/.openclaw-<name>` |
-| `--container <name>` | Target a named container for execution |
-| `--no-color` | Disable ANSI colors |
-| `--update` | Shorthand for `openclaw update` (source installs only) |
-| `-V`, `--version`, `-v` | Print version and exit |
-
-**Output notes:**
-- `--json` (and `--plain` where supported) disables styling for clean output
-- `--no-color` disables ANSI styling; `NO_COLOR=1` is also respected
-- Long-running commands show a progress indicator
+| `--config <path>` | Override config file path |
+| `--home <dir>` | Override `OPENCLAW_HOME` |
+| `--port <n>` | Override gateway port (default `18789`) |
+| `--json` | Output as JSON where supported |
+| `--quiet` | Suppress non-essential output |
+| `--verbose` | Verbose logging |
+| `--help` / `-h` | Show help for any command |
 
 ---
 
-## Command Tree (Summary)
-
-```
-openclaw [--dev] [--profile <name>] <command>
-  setup / onboard / configure          # First-time setup and onboarding
-  config get|set|unset|file|schema|validate
-  completion / doctor / dashboard / backup / update / reset / uninstall
-  
-  channels / directory / skills / pairing / devices / qr   # Channel helpers
-  webhooks gmail setup|run
-  dns setup
-  hooks list|info|check|enable|disable
-  
-  message send|poll|react|reactions|read|edit|delete|...    # Messaging
-  agent / agents list|add|delete|bindings|bind|unbind|set-identity
-  acp / acp client
-  mcp serve|list|show|set|unset
-  approvals get|set|allowlist
-  
-  status / health / sessions / tasks / flows     # Status + monitoring
-  
-  gateway [service] start|stop|restart|install|uninstall|status|...
-  daemon status|install|...    # Legacy alias for gateway service
-  logs
-  
-  models list|status|set|set-image|aliases|fallbacks|scan|auth
-  
-  system event|heartbeat|presence
-  cron status|list|add|edit|rm|enable|disable|runs|run
-  
-  node run|status|install|uninstall|stop|restart
-  nodes status|describe|list|invoke|camera|canvas|screen|location
-  browser status|start|stop|screenshot|navigate|click|type|...
-  
-  sandbox list|recreate|explain
-  security audit
-  secrets reload|audit|configure|apply
-  plugins list|inspect|install|uninstall|update|enable|disable|doctor
-  memory status|index|search
-  
-  tui / docs / voicecall (plugin)
-```
-
----
-
-## Setup + Onboarding
-
-### `setup`
-
-Initialize config + workspace.
+## Gateway Commands
 
 ```bash
-openclaw setup [--workspace <dir>] [--wizard] [--non-interactive]
-openclaw setup --mode local --workspace ~/my-workspace
-openclaw setup --mode remote --remote-url ws://host:18789 --remote-token <token>
-```
+# Start the gateway (foreground)
+openclaw gateway
 
-### `onboard`
+# Start as a background daemon
+openclaw gateway --daemon
 
-Interactive onboarding wizard.
-
-```bash
-openclaw onboard                          # fully interactive
-openclaw onboard --install-daemon         # install gateway as a service
-openclaw onboard --reset                  # reset before re-onboarding
-openclaw onboard --flow quickstart        # quickstart flow
-openclaw onboard --non-interactive --auth-choice openai-codex
-```
-
-**Key `--auth-choice` values:**
-`chutes`, `deepseek-api-key`, `openai-codex`, `openai-api-key`, `openrouter-api-key`, `kilocode-api-key`, `anthropic`, `github-copilot`, `gemini-api-key`, `zai-api-key`, `minimax-global-oauth`, `qwen-api-key`, `custom-api-key`, `skip`
-
-**Tailscale options:**
-```bash
-openclaw onboard --tailscale serve        # Tailscale Serve
-openclaw onboard --tailscale funnel       # Tailscale Funnel (public)
-```
-
-### `configure`
-
-Interactive configuration wizard.
-
-```bash
-openclaw configure                          # all sections
-openclaw configure --section models         # specific section only
-```
-
-### `config`
-
-Non-interactive config helpers.
-
-```bash
-openclaw config get <path>                  # print a config value
-openclaw config set <path> <value>          # set a value
-openclaw config set <path> --ref-provider env --ref-source env --ref-id MY_API_KEY
-openclaw config set --batch-json '{"models.primary":"claude-opus-4"}'
-openclaw config set <path> --dry-run --json   # validate without writing
-openclaw config unset <path>               # remove a value
-openclaw config file                       # print active config file path
-openclaw config schema                     # print JSON schema
-openclaw config validate                   # validate current config
-openclaw config validate --json
-```
-
-### `doctor`
-
-Health checks + quick fixes.
-
-```bash
-openclaw doctor                             # standard health check
-openclaw doctor --repair                    # attempt automatic repairs
-openclaw doctor --deep                      # scan for extra gateway installs
-openclaw doctor --yes                       # accept defaults without prompting
-```
-
-### `update`
-
-Update the installed CLI.
-
-```bash
-openclaw update
-openclaw update --channel beta
-openclaw update --channel dev
-openclaw update status
-openclaw update wizard
-```
-
-### `backup`
-
-Create and verify backup archives.
-
-```bash
-openclaw backup create
-openclaw backup create --output ~/my-backup.tar.gz --verify
-openclaw backup create --only-config --dry-run
-openclaw backup verify <archive>
-```
-
----
-
-## Channel Helpers
-
-### `channels`
-
-```bash
-openclaw channels list
-openclaw channels list --json
-openclaw channels status
-openclaw channels status --probe               # live probe
-openclaw channels logs --channel telegram
-openclaw channels capabilities --channel discord --json
-
-# Add a channel account
-openclaw channels add --channel telegram --account alerts --name "Alerts Bot" --token $TOKEN
-openclaw channels add --channel discord --account work --name "Work Bot" --token $TOKEN
-
-# Remove
-openclaw channels remove --channel discord --account work --delete
-
-# Login (WhatsApp)
-openclaw channels login --channel whatsapp
-openclaw channels logout --channel whatsapp
-```
-
-### `pairing`
-
-Approve DM pairing requests.
-
-```bash
-openclaw pairing list
-openclaw pairing list --channel telegram --json
-openclaw pairing approve <channel> <code>
-openclaw pairing approve --channel discord <code> --notify
-```
-
-### `devices`
-
-Manage gateway device pairing entries.
-
-```bash
-openclaw devices list
-openclaw devices approve <requestId>
-openclaw devices approve --latest             # auto-select newest pending
-openclaw devices reject <requestId>
-openclaw devices remove <deviceId>
-openclaw devices clear --yes
-openclaw devices rotate --device <id> --role <role>
-openclaw devices revoke --device <id> --role <role>
-```
-
-### `qr`
-
-Generate a mobile pairing QR code.
-
-```bash
-openclaw qr
-openclaw qr --remote
-openclaw qr --json
-```
-
-### `skills`
-
-```bash
-openclaw skills list
-openclaw skills list --verbose
-openclaw skills search <query>
-openclaw skills install <slug>
-openclaw skills install <slug> --version 1.2.3
-openclaw skills update <slug>
-openclaw skills update --all
-openclaw skills info <name>
-openclaw skills check
-```
-
-### `plugins`
-
-```bash
-openclaw plugins list
-openclaw plugins inspect <id>
-openclaw plugins install <path|spec>
-openclaw plugins marketplace list <marketplace>
-openclaw plugins enable <id>
-openclaw plugins disable <id>
-openclaw plugins doctor
-openclaw plugins update <id>
-```
-
-### `hooks`
-
-```bash
-openclaw hooks list
-openclaw hooks info <name>
-openclaw hooks check
-openclaw hooks enable <name>
-openclaw hooks disable <name>
-```
-
-### `webhooks gmail`
-
-```bash
-openclaw webhooks gmail setup --account <email>
-openclaw webhooks gmail run
-```
-
-### `directory`
-
-```bash
-openclaw directory self --channel discord --json
-openclaw directory peers list --channel discord --query "john"
-openclaw directory groups list --channel discord
-openclaw directory groups members --group-id <id>
-```
-
----
-
-## Messaging + Agent
-
-### `message`
-
-Unified outbound messaging + channel actions.
-
-```bash
-openclaw message send --target +15555550123 --message "Hi"
-openclaw message send --channel discord --target channel:123456 --message "Hello"
-openclaw message edit --channel slack --message-id M123 --text "Updated"
-openclaw message delete --channel telegram --message-id 456
-openclaw message react --channel discord --message-id 789 --emoji "👍"
-openclaw message pin --channel discord --message-id 789
-openclaw message search --channel discord --query "keyword"
-
-openclaw message poll --channel discord --target channel:123 \
-  --poll-question "Snack?" --poll-option Pizza --poll-option Sushi
-
-openclaw message thread create --channel discord --message-id 789
-openclaw message thread reply --channel discord --thread-id T123 --message "Reply"
-
-openclaw message role add --channel discord --user-id U123 --role-id R456
-openclaw message timeout --channel discord --user-id U123 --duration 60m
-openclaw message kick --channel discord --user-id U123
-```
-
-### `agent`
-
-Run one agent turn via the Gateway (or `--local` embedded).
-
-```bash
-openclaw agent --message "What's the weather?" --to user@telegram
-openclaw agent -m "Run tests" --agent work --thinking high
-openclaw agent -m "Check status" --session-id <id> --verbose on
-openclaw agent -m "Hello" --local
-openclaw agent -m "Build it" --deliver --channel telegram --reply-to channel:123
-```
-
-**All flags:**
-- `-m, --message <text>` (required)
-- `-t, --to <dest>` (session key + optional delivery)
-- `--session-id <id>`
-- `--agent <id>`
-- `--thinking <off|minimal|low|medium|high|xhigh>`
-- `--verbose <on|off>`
-- `--channel <channel>` (delivery channel)
-- `--reply-to <target>` (delivery target override)
-- `--reply-channel <channel>`, `--reply-account <id>`
-- `--local` (embedded run)
-- `--deliver`, `--json`, `--timeout <seconds>`
-
-### `agents`
-
-Manage isolated agents.
-
-```bash
-openclaw agents list
-openclaw agents list --json --bindings
-openclaw agents add work --workspace ~/work-workspace
-openclaw agents add personal --model claude-opus-4 --bind telegram
-openclaw agents delete <id> --force
-openclaw agents bindings --agent main
-openclaw agents bind --agent work --bind discord:work-server
-openclaw agents unbind --agent work --bind discord:work-server
-openclaw agents set-identity --agent main --name "HAL" --emoji "🤖"
-```
-
-### `acp`
-
-Run the ACP bridge (connects IDEs to the Gateway).
-
-```bash
-openclaw acp --url ws://localhost:18789 --token <token>
-openclaw acp --session <key> --session-label "coding"
-openclaw acp --reset-session
-openclaw acp client   # interactive ACP client for debugging
-```
-
-### `mcp`
-
-Manage MCP server definitions + expose OpenClaw over MCP stdio.
-
-```bash
-openclaw mcp serve                          # expose via MCP stdio
-openclaw mcp serve --claude-channel-mode on
-openclaw mcp list
-openclaw mcp show <name>
-openclaw mcp set <name> '{"command":"npx","args":["@modelcontextprotocol/server-github"]}'
-openclaw mcp unset <name>
-```
-
-### `approvals`
-
-Manage exec approvals.
-
-```bash
-openclaw approvals get
-openclaw approvals get --node <id> --json
-openclaw approvals set --file ./approvals.json
-openclaw approvals allowlist add --agent main
-openclaw approvals allowlist remove --agent main
-```
-
----
-
-## Status + Monitoring
-
-### `status`
-
-```bash
-openclaw status
-openclaw status --all        # full diagnosis (pasteable)
-openclaw status --deep       # live gateway probe including channel probes
-openclaw status --usage      # include model provider usage/quota
-openclaw status --json
-```
-
-### `health`
-
-```bash
-openclaw health
-openclaw health --verbose    # force live probe, show details
-openclaw health --json
-```
-
-### `sessions`
-
-```bash
-openclaw sessions
-openclaw sessions --verbose
-openclaw sessions --agent work
-openclaw sessions --all-agents
-openclaw sessions --active 30   # sessions active in last 30 min
-openclaw sessions cleanup
-openclaw sessions cleanup --fix-missing
-```
-
-### `tasks`
-
-```bash
-openclaw tasks list
-openclaw tasks show <id>
-openclaw tasks notify <id>
-openclaw tasks cancel <id>
-openclaw tasks audit
-openclaw tasks maintenance
-openclaw tasks maintenance --apply
-openclaw tasks flow list
-openclaw tasks flow show <lookup>
-openclaw tasks flow cancel <lookup>
-```
-
----
-
-## Gateway
-
-### `gateway`
-
-Run the WebSocket Gateway.
-
-```bash
-openclaw gateway --port 18789 --verbose
-openclaw gateway --bind lan
-openclaw gateway --tailscale serve
-openclaw gateway --force   # kill existing listener
-```
-
-### `gateway service` commands
-
-```bash
-openclaw gateway install
-openclaw gateway install --port 18789 --runtime node
-openclaw gateway uninstall
-openclaw gateway start
+# Stop the running gateway
 openclaw gateway stop
+
+# Restart gateway (re-reads config)
 openclaw gateway restart
+
+# Show gateway status
 openclaw gateway status
-openclaw gateway status --deep --json
+
+# Check gateway connectivity + channel health
 openclaw gateway health
-openclaw gateway probe
-openclaw gateway discover --json
-```
 
-### `gateway call` (RPC)
-
-```bash
-openclaw gateway call config.get
-openclaw gateway call config.patch --params '{"models":{"primary":"claude-opus-4"}}'
-openclaw gateway call update.run
-openclaw gateway call config.schema.lookup --params '{"path":"agents"}'
-```
-
-### `logs`
-
-Tail Gateway file logs.
-
-```bash
-openclaw logs
-openclaw logs --follow
-openclaw logs --limit 200
-openclaw logs --plain
-openclaw logs --json
-openclaw logs --no-color
-openclaw logs --local-time
+# Upgrade the gateway binary in place
+openclaw upgrade
 ```
 
 ---
 
-## Models
-
-### `models`
+## Status and Diagnostics
 
 ```bash
-openclaw models                            # alias for models status
+# Quick status — are all channels and models up?
+openclaw status
+
+# Full status including all agent states
+openclaw status --all
+
+# Deep probe — active connectivity checks on each channel
+openclaw status --deep
+
+# Run the self-diagnostic tool (checks config, auth, channels)
+openclaw doctor
+
+# Open the web dashboard
+openclaw dashboard
+
+# Print version info
+openclaw version
+```
+
+---
+
+## Configuration Commands
+
+```bash
+# Open config in $EDITOR
+openclaw config edit
+
+# Print full parsed config
+openclaw config show
+
+# Get a specific config value
+openclaw config get agents.defaults.model.primary
+
+# Set a config value
+openclaw config set agents.defaults.model.primary "anthropic/claude-opus-4-6"
+
+# Unset (remove) a config key
+openclaw config unset agents.defaults.models
+
+# Print the full config JSON Schema
+openclaw config schema
+
+# Look up schema for a specific path
+openclaw config schema lookup agents.defaults.heartbeat
+
+# Validate current config file
+openclaw config validate
+
+# Print config file path
+openclaw config path
+
+# Reset config to defaults (destructive — prompts for confirmation)
+openclaw config reset
+```
+
+---
+
+## Agent Commands
+
+```bash
+# List all configured agents
+openclaw agents list
+
+# List agents with their channel bindings
+openclaw agents list --bindings
+
+# Add a new agent by ID
+openclaw agents add work
+openclaw agents add personal
+
+# Remove an agent
+openclaw agents remove work
+
+# Show agent status (running, sessions, model)
+openclaw agents status work
+
+# Send a message to a specific agent from the CLI
+openclaw agents message work "Summarize my emails from today"
+```
+
+---
+
+## Model Commands
+
+```bash
+# List all configured models + auth status
 openclaw models list
-openclaw models list --all --provider openai
+
+# Check which models are currently authenticated
 openclaw models status
-openclaw models status --probe
-openclaw models status --probe-provider anthropic
-openclaw models status --check           # exit 1=expired/missing, 2=expiring
-openclaw models set claude-opus-4
-openclaw models set-image dall-e-3
 
-# Aliases
-openclaw models aliases list
-openclaw models aliases add fast claude-haiku-4-5
-openclaw models aliases remove fast
+# Scan OpenRouter for available free-tier models
+openclaw models list --scan-openrouter-free
 
-# Fallbacks
-openclaw models fallbacks list
-openclaw models fallbacks add claude-3-5-sonnet
-openclaw models fallbacks clear
+# Test a model (sends a quick probe message)
+openclaw models test anthropic/claude-sonnet-4-6
 
-# Image fallbacks
-openclaw models image-fallbacks add flux-dev
-openclaw models image-fallbacks clear
+# Switch the primary model
+openclaw config set agents.defaults.model.primary "anthropic/claude-opus-4-6"
 
-# Scan free models
-openclaw models scan --provider openrouter
-openclaw models scan --min-params 7b --set-default
-
-# Auth
-openclaw models auth add
-openclaw models auth login --provider openai
-openclaw models auth login-github-copilot --yes
-openclaw models auth setup-token --provider anthropic
-openclaw models auth paste-token --provider anthropic --profile-id anthropic:manual
-openclaw models auth order get --provider anthropic
-openclaw models auth order set --provider anthropic profile-a profile-b
-openclaw models auth order clear --provider anthropic
+# Add a fallback model
+openclaw models add-fallback groq/llama-3.3-70b-versatile
 ```
 
 ---
 
-## System
+## Skills Commands
 
 ```bash
-openclaw system event --text "Build completed" --mode now
-openclaw system heartbeat last
-openclaw system heartbeat enable
-openclaw system heartbeat disable
-openclaw system presence --json
+# List all installed skills
+openclaw skills list
+
+# Show details about a skill
+openclaw skills info github
+
+# Install a skill from ClaWHub
+openclaw skills install github
+openclaw skills install obsidian
+openclaw skills install home-assistant
+
+# Update a specific skill
+openclaw skills update github
+
+# Update all installed skills
+openclaw skills update --all
+
+# Uninstall a skill
+openclaw skills uninstall github
+
+# Show skill precedence resolution for a given name
+openclaw skills resolve github
+
+# Validate skill SKILL.md file
+openclaw skills validate ./SKILL.md
 ```
 
 ---
 
-## Cron
+## Pairing Commands
 
 ```bash
-openclaw cron status
+# List pending pairing requests on all channels
+openclaw pairing list
+
+# List pending requests for a specific channel
+openclaw pairing list telegram
+openclaw pairing list whatsapp
+openclaw pairing list discord
+
+# Approve a pending request by code
+openclaw pairing approve telegram ABC12345
+
+# Reject a pending request by code
+openclaw pairing reject telegram ABC12345
+
+# List all approved senders (allowFrom)
+openclaw pairing allowlist telegram
+
+# Remove an approved sender
+openclaw pairing remove telegram tg:123456789
+
+# Generate a new pairing code for the mobile app
+openclaw pairing generate
+```
+
+---
+
+## Session Commands
+
+```bash
+# List all active and recent sessions
+openclaw sessions list
+
+# Show details of a session
+openclaw sessions show <session-id>
+
+# Show conversation history for a session
+openclaw sessions history <session-id>
+
+# Abort a running session
+openclaw sessions abort <session-id>
+
+# Abort all running sessions
+openclaw sessions abort --all
+
+# Export a session to JSON
+openclaw sessions export <session-id> --out session.json
+
+# Delete session history
+openclaw sessions delete <session-id>
+```
+
+---
+
+## Cron Commands
+
+```bash
+# Add a cron job (interactive)
+openclaw cron add
+
+# Add a cron job non-interactively
+openclaw cron add --schedule "0 9 * * 1-5" --message "Morning briefing"
+
+# Add a cron job targeting a specific agent
+openclaw cron add --schedule "0 18 * * 5" --agent work --message "Weekly review"
+
+# List all cron jobs
 openclaw cron list
-openclaw cron list --all
-openclaw cron add --name "daily-digest" --at "08:00" --message "Summarize today"
-openclaw cron add --name "check-alerts" --every 5m --system-event "check_alerts"
-openclaw cron add --name "weekly" --cron "0 9 * * MON" --message "Weekly review"
-openclaw cron edit <id> --name "new-name"
-openclaw cron rm <id>
-openclaw cron enable <id>
-openclaw cron disable <id>
-openclaw cron runs --id <id> --limit 10
+
+# Show cron job details
+openclaw cron show <id>
+
+# Trigger a cron job immediately
 openclaw cron run <id>
+
+# Remove a cron job
+openclaw cron remove <id>
+
+# Disable a cron job without deleting it
+openclaw cron disable <id>
+
+# Enable a disabled cron job
+openclaw cron enable <id>
 ```
 
 ---
 
-## Nodes
+## Onboarding / Auth Commands
 
 ```bash
-# Node host management
-openclaw node run --host <gateway-host> --port 18789
-openclaw node install --host <gateway-host> --display-name "Build Node"
-openclaw node status
-openclaw node stop
-openclaw node restart
-openclaw node uninstall
+# Run the interactive setup wizard
+openclaw onboard
 
-# Node management from gateway
-openclaw nodes status
-openclaw nodes list --connected
-openclaw nodes describe --node <id|name|ip>
-openclaw nodes pending
-openclaw nodes approve <requestId>
-openclaw nodes rename --node <id> --name "MacBook"
+# Authenticate a specific provider
+openclaw onboard anthropic
+openclaw onboard openai
+openclaw onboard google
 
-# Invoke
-openclaw nodes invoke --node <id> --command system.which --params '{"name":"git"}'
-openclaw nodes notify --node <id> --title "Ping" --body "Test" --priority timeSensitive
+# Re-run onboarding for a channel
+openclaw onboard telegram
+openclaw onboard discord
 
-# Canvas
-openclaw nodes canvas snapshot --node <id> --format png
-openclaw nodes canvas present --node <id> --target https://example.com
-openclaw nodes canvas navigate https://example.com --node <id>
-openclaw nodes canvas eval --node <id> --js "document.title"
-openclaw nodes canvas a2ui push --node <id> --text "Hello"
-openclaw nodes canvas a2ui reset --node <id>
+# Deauthorize a provider
+openclaw auth revoke anthropic
 
-# Camera
-openclaw nodes camera list --node <id>
-openclaw nodes camera snap --node <id> --facing front
-openclaw nodes camera clip --node <id> --duration 10s
+# List auth profiles
+openclaw auth list
 
-# Screen + Location
-openclaw nodes screen record --node <id> --duration 10s --fps 10
-openclaw nodes location get --node <id> --accuracy precise
+# Show which profiles are active
+openclaw auth status
 ```
 
 ---
 
-## Browser
+## Logs Commands
 
 ```bash
-openclaw browser status
-openclaw browser start
-openclaw browser stop
-openclaw browser reset-profile
-openclaw browser tabs
-openclaw browser open <url>
-openclaw browser screenshot --full-page
-openclaw browser snapshot --format aria
-openclaw browser navigate <url>
-openclaw browser click <ref>
-openclaw browser type <ref> "Hello world"
-openclaw browser press Enter
-openclaw browser fill --fields '{"#email":"user@example.com"}'
-openclaw browser dialog --accept
-openclaw browser wait --text "Loading" --time 2000
-openclaw browser evaluate --fn "return document.title"
-openclaw browser pdf
+# Show recent logs
+openclaw logs
 
-# Profile management
-openclaw browser profiles
-openclaw browser create-profile --name work --cdp-url ws://...
-openclaw browser delete-profile --name work
+# Follow logs in real time
+openclaw logs --follow
+
+# Show logs for a specific agent
+openclaw logs --agent work
+
+# Show only error-level logs
+openclaw logs --level error
+
+# Show logs from last N minutes
+openclaw logs --since 30m
+
+# Write logs to a file
+openclaw logs --out openclaw.log
+
+# Access the raw log file directly (fallback if gateway is down)
+# Log files are at: /tmp/openclaw/openclaw-<timestamp>.log
 ```
 
 ---
 
-## Memory
+## Plugin Commands
 
 ```bash
-openclaw memory status
-openclaw memory status --deep
-openclaw memory status --fix
-openclaw memory index
-openclaw memory search "query text"
-openclaw memory promote
+# List installed plugins
+openclaw plugins list
+
+# Install a plugin
+openclaw plugins install brave
+openclaw plugins install comfyui
+
+# Update a plugin
+openclaw plugins update brave
+
+# Uninstall a plugin
+openclaw plugins uninstall brave
+
+# Show plugin info
+openclaw plugins info brave
 ```
 
 ---
 
-## Sandbox
+## Workspace Commands
 
 ```bash
-openclaw sandbox list
-openclaw sandbox recreate
-openclaw sandbox recreate --all
-openclaw sandbox recreate --agent work
-openclaw sandbox explain
-openclaw sandbox explain --agent main --json
+# Show the current workspace path
+openclaw workspace path
+
+# Open the workspace directory in the file manager
+openclaw workspace open
+
+# Initialize a new workspace with scaffold files
+openclaw workspace init
+
+# Show workspace status (AGENT.md, SKILLS, heartbeat config)
+openclaw workspace status
 ```
 
 ---
 
-## Security + Secrets
+## In-Chat Slash Commands
+
+These are typed in the chat interface (Telegram, Discord, etc.):
+
+| Command | Description |
+|---------|-------------|
+| `/model` | Open model picker |
+| `/model list` | Show numbered model list |
+| `/model 3` | Switch to model #3 from list |
+| `/model anthropic/claude-opus-4-6` | Switch to a specific model |
+| `/model status` | Show current model + auth profile |
+| `/new` | Start a fresh session |
+| `/reset` | Reset session state (keeps history) |
+| `/abort` | Stop current running task |
+| `/status` | Show session status and token usage |
+| `/skills` | List currently loaded skills |
+| `/pair` | Generate a pairing code for this device |
+| `/pair pending` | Show pending device pairing requests |
+
+---
+
+## Common Pipelines
 
 ```bash
-# Security audit
-openclaw security audit
-openclaw security audit --deep
-openclaw security audit --fix
+# Full health check after config change
+openclaw config validate && openclaw gateway restart && openclaw status --deep
 
-# Secrets management
-openclaw secrets audit
-openclaw secrets audit --check
-openclaw secrets audit --allow-exec
-openclaw secrets configure
-openclaw secrets configure --providers-only
-openclaw secrets configure --agent main
-openclaw secrets apply --from /tmp/plan.json
-openclaw secrets reload
+# Add a new model and verify it works
+openclaw config set agents.defaults.model.primary "openai/gpt-5.4" && openclaw models test openai/gpt-5.4
+
+# Check what's running, then tail logs
+openclaw status && openclaw logs --follow
+
+# Export all sessions before upgrading
+openclaw sessions list --json | jq -r '.[].id' | xargs -I{} openclaw sessions export {} --out sessions/{}
+
+# One-liner to find all auth issues
+openclaw doctor | grep -i "error\|warn\|fail"
 ```
 
 ---
 
-## TUI
+## Exit Codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Success |
+| `1` | General error |
+| `2` | Configuration error |
+| `3` | Authentication error |
+| `4` | Network / connectivity error |
+| `5` | Command not found / invalid subcommand |
+
+---
+
+## Environment Variable Overrides
+
+Any config value can be overridden via environment variable. All use the prefix `OPENCLAW_`:
 
 ```bash
-openclaw tui
-openclaw tui --session <key>
-openclaw tui --thinking high
-openclaw tui --message "Hello"
-openclaw tui --url ws://... --token <token>
+OPENCLAW_HOME=~/.openclaw-alt openclaw gateway   # alternate home
+OPENCLAW_CONFIG_PATH=/etc/openclaw/config.json openclaw gateway
+OPENCLAW_STATE_DIR=/var/openclaw openclaw gateway
+OPENCLAW_PROFILE=work openclaw gateway
+OPENCLAW_PORT=18790 openclaw gateway              # alternate port
 ```
 
 ---
 
-## Voice Call (Plugin)
-
-Available when the voice-call plugin is installed:
-
-```bash
-openclaw voicecall call --to +15555550123 --message "Alert: build failed" --mode notify
-openclaw voicecall start --to +15555550123 --mode conversation
-openclaw voicecall continue --call-id <id> --message "Tell me more"
-openclaw voicecall speak --call-id <id> --message "Hello"
-openclaw voicecall end --call-id <id>
-openclaw voicecall status --call-id <id>
-openclaw voicecall tail --since 10
-openclaw voicecall latency --last 5
-openclaw voicecall expose --mode serve
-```
-
----
-
-## Docs Search
-
-```bash
-openclaw docs "how to configure heartbeat"
-openclaw docs "channel pairing"
-```
-
----
-
-## DNS
-
-```bash
-openclaw dns setup --domain openclaw.internal.
-openclaw dns setup --apply   # macOS + Homebrew CoreDNS only
-```
-
----
-
-## Notes
-
-- **Legacy aliases:** `openclaw daemon` is an alias for `openclaw gateway service` commands; `openclaw clawbot qr` maps to `openclaw qr`
-- **Plugin commands:** Plugins can add top-level commands (e.g., `openclaw voicecall`)
-- **JSON output:** Most commands support `--json` for scripting
-- **RPC commands:** Gateway subcommands (`gateway call`) accept `--url`, `--token`, `--password`, `--timeout`, `--expect-final`
-- **Anthropic note:** Anthropic staff confirmed OpenClaw-style Claude CLI usage is allowed; OpenClaw now prefers Claude CLI reuse and `claude -p` over setup-token when available
+## Related Topics
+- [software-config.md](software-config.md) — Full config reference
+- [environment-variables.md](environment-variables.md) — Env var reference
+- [../10-tips-and-tricks/power-user-tips.md](../10-tips-and-tricks/power-user-tips.md) — Power user CLI combos
+- [../02-error-fixes/runtime-errors.md](../02-error-fixes/runtime-errors.md) — CLI error troubleshooting

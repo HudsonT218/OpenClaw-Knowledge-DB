@@ -1,6 +1,6 @@
 # Channel Configuration Reference
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-09 (Cycle 19 — corrected Discord/Telegram token fields, guilds keyed-object format, multi-account object format)
 **Confidence**: Verified (channel list, pairing system) + Community-reported (platform-specific tips)
 **Sources**:
 - https://docs.openclaw.ai/channels/pairing
@@ -78,12 +78,7 @@ Telegram has the best native pairing UX and is the recommended first channel.
 {
   channels: {
     telegram: {
-      accounts: [
-        {
-          id: "my-telegram-bot",
-          token: "123456789:AAF...",  // from BotFather
-        },
-      ],
+      botToken: "123456789:AAF...",  // from BotFather
       dmPolicy: "pairing",
     },
   },
@@ -181,18 +176,15 @@ Discord is popular for teams and communities. Use `requireMention: true` in serv
 {
   channels: {
     discord: {
-      accounts: [
-        {
-          id: "discord-bot",
-          token: "Bot MTk...",  // Discord bot token
-        },
-      ],
+      token: "${DISCORD_BOT_TOKEN}",
       dmPolicy: "pairing",
-      groups: {
-        allowFrom: [
-          "discord:channel:1234567890",  // specific channel IDs
-        ],
-        requireMention: true,  // must @mention the bot in the server
+      groupPolicy: "allowlist",
+      guilds: {
+        "1234567890": {              // Guild (server) ID as key
+          channels: {
+            "CHANNEL_ID": { allow: true, requireMention: true },
+          },
+        },
       },
     },
   },
@@ -352,10 +344,10 @@ You can connect multiple accounts for the same channel (e.g., a personal and a w
 {
   channels: {
     telegram: {
-      accounts: [
-        { id: "personal-bot", token: "..." },
-        { id: "work-bot", token: "..." },
-      ],
+      accounts: {
+        "personal-bot": { botToken: "${TELEGRAM_PERSONAL_TOKEN}" },
+        "work-bot":     { botToken: "${TELEGRAM_WORK_TOKEN}" },
+      },
     },
   },
   agents: {

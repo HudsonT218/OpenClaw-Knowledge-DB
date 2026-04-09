@@ -1,6 +1,6 @@
 # First Run Guide
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-08
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/start/getting-started
@@ -148,8 +148,135 @@ openclaw update
 | No replies from bot | Check `openclaw logs --follow` for pairing or allowlist issues |
 | Dashboard won't load | Check `openclaw gateway status` — gateway may be down |
 
+---
+
+## Critical First-Run Gotchas
+
+These are the issues that trip up most new users. Address them before you do anything else.
+
+### 1. Canvas Host Binding (Security)
+
+OpenClaw's Canvas (browser UI) defaults to binding `0.0.0.0`, meaning any device on your local network can reach your interface. This is tracked as **GitHub Issue #5263** (closed as "not planned" by maintainers — the default is unchanged).
+
+Fix immediately after install:
+
+```json5
+{
+  gateway: {
+    canvas: {
+      host: "127.0.0.1",   // bind only to localhost
+    },
+  },
+}
+```
+
+Or via CLI:
+```bash
+openclaw config set gateway.canvas.host "127.0.0.1"
+openclaw gateway restart
+```
+
+### 2. Token Consumption Is Much Higher Than Chat Apps
+
+OpenClaw is an agentic system. Each task triggers 5–10 API calls (reasoning, tool reads, file access, revisions), and every call re-sends the full conversation context. A single long session can consume 200K+ tokens.
+
+**Avoid this**: Don't leave your primary model set to `claude-opus-4-6` for all tasks from day one. Start with `claude-sonnet-4-6` and only switch to Opus for complex tasks.
+
+### 3. Skills Are Code You're Responsible For
+
+Before installing any skill from ClawHub:
+- Check the VirusTotal scan on the skill's listing page
+- Stick to skills from verified/trusted authors initially
+- Skills have access to your filesystem and can make network requests
+
+### 4. Daemon Installation vs. Manual Start
+
+`openclaw onboard --install-daemon` registers the gateway as a managed OS service (launchd on macOS, systemd on Linux). This is strongly recommended — it:
+- Survives reboots automatically
+- Handles crash restarts
+- Avoids the "my agent stopped overnight" problem
+
+If you forgot to install the daemon during onboarding:
+```bash
+openclaw gateway install-daemon
+```
+
+---
+
+## Time Expectations
+
+| Step | Time |
+|------|------|
+| Install + onboard | 5–10 minutes |
+| First Telegram bot setup | 5 minutes |
+| First real conversation | Day 1 |
+| Understanding heartbeats and skills | Day 2–3 |
+| Multi-agent setup | Week 1–2 |
+
+Most users are through install, onboard, dashboard chat, and first Telegram message in **15–30 minutes**.
+
+---
+
+## Recommended First Config Changes
+
+After the default onboarding, make these adjustments before doing anything heavy:
+
+```json5
+{
+  // 1. Lock the Canvas UI to localhost only
+  gateway: {
+    canvas: {
+      host: "127.0.0.1",
+    },
+  },
+
+  // 2. Set a sensible model for daily use (not Opus)
+  agents: {
+    defaults: {
+      model: {
+        primary: "anthropic/claude-sonnet-4-6",
+        fallbacks: [
+          "openai/gpt-5.4",
+          "google/gemini-2.5-flash",
+        ],
+      },
+
+      // 3. Cap image sizes to save tokens
+      imageMaxDimensionPx: 800,
+    },
+  },
+
+  // 4. Set pairing policy so only approved users can message your bot
+  channels: {
+    telegram: {
+      dmPolicy: "pairing",  // require pairing code from new contacts
+    },
+  },
+}
+```
+
+---
+
+## Your First Week Milestones
+
+**Day 1**: Install, connect to Telegram, send your first message. Ask it "What do you know about me so far?" to understand baseline state.
+
+**Day 2**: Set up your `SOUL.md` (personality/preferences file). Ask it to remember key facts about you. Try a real task: "Summarize this article for me" or "Write a draft email to...".
+
+**Day 3**: Install one skill. Recommended first skills:
+- `github` — connects it to your GitHub account
+- `web-search` — lets it browse the web
+- `calendar` — hooks into Google Calendar
+
+**Day 4–5**: Set up a heartbeat. Ask: "Set up a daily check-in at 9am that reminds me of my top 3 priorities and asks if there's anything new to remember."
+
+**Week 1**: Try multi-model setup if you have budget concerns. Route heartbeat tasks to a cheap model (Gemini Flash or DeepSeek) and keep your main model as Sonnet.
+
+---
+
 ## Related Topics
 - [installation.md](installation.md) — All install methods
 - [initial-setup.md](initial-setup.md) — Config reference
 - [../04-security/access-control.md](../04-security/access-control.md) — Pairing and allowlists
+- [../04-security/hardening-guide.md](../04-security/hardening-guide.md) — Canvas binding and security hardening
 - [../09-faq/general-faq.md](../09-faq/general-faq.md) — FAQ

@@ -169,7 +169,92 @@ If you suspect a skill is behaving maliciously:
 
 ---
 
+---
+
+## Memory-Wiki Skill Issues (v2026.4.7+)
+
+The memory-wiki stack was restored as a bundled plugin in v2026.4.7 with structured claim/evidence fields and staleness dashboards. Common issues:
+
+**Symptom**: `memory-wiki` commands not recognized / plugin not loaded.
+
+**Check**: Confirm you're on v2026.4.7+:
+```bash
+openclaw --version
+```
+
+If on an earlier version, update:
+```bash
+openclaw update
+```
+
+**Symptom**: Claims are not surfacing in responses even though they were written.
+
+**Cause**: Freshness-weighted search may be deprioritizing old or low-confidence claims.
+
+**Fix**: Use the staleness dashboard to identify and refresh stale claims:
+```bash
+openclaw memory-wiki status        # view claim health summary
+openclaw memory-wiki lint          # run claim-health linting
+openclaw memory-wiki sync          # sync local wiki to memory host
+```
+
+**Symptom**: Contradiction detected between two claims.
+
+**Behavior**: The memory-wiki plugin runs contradiction clustering automatically. Contradictions are flagged in `openclaw memory-wiki status` output.
+
+**Resolution**: Manually resolve via the query/apply tooling:
+```bash
+openclaw memory-wiki query "topic of contradiction"
+openclaw memory-wiki apply --resolve-contradiction <claim-id>
+```
+
+**Symptom**: Memory-wiki digest not updating.
+
+**Fix**: Force a digest recompile:
+```bash
+openclaw memory-wiki sync --force-digest
+openclaw gateway restart    # if sync alone doesn't help
+```
+
+---
+
+## Skills and the `openclaw infer` Hub (v2026.4.7+)
+
+`openclaw infer` is a first-class CLI hub for provider-backed inference added in v2026.4.7. It's separate from the conversational agent — it runs single-shot inference calls directly:
+
+```bash
+# Text inference
+openclaw infer model "Summarize this file" --file report.pdf
+
+# Image generation
+openclaw infer image "a photorealistic lobster in space" --provider fal/flux-1.1-pro
+
+# Audio transcription
+openclaw infer audio transcribe recording.mp3
+
+# TTS
+openclaw infer tts "Hello world" --voice nova
+
+# Web extraction
+openclaw infer web "https://example.com/article"
+
+# Embeddings
+openclaw infer embed "Text to embed"
+```
+
+**Skills and `openclaw infer` interact differently** than conversational skills. Skills in `SKILL.md` format are injected into conversational sessions — they do not affect `openclaw infer` calls, which bypass the agent system prompt entirely.
+
+If you want `openclaw infer` to use a skill's logic, you need to provide the skill instructions explicitly:
+```bash
+openclaw infer model --system "$(cat ~/.openclaw/skills/my-skill/SKILL.md)" "Your prompt here"
+```
+
+**Common confusion**: Users expecting that installing a skill will modify `openclaw infer` output. It won't — `openclaw infer` is a direct inference call, not an agent session.
+
+---
+
 ## Related Topics
 - [best-skills.md](best-skills.md) — Skill catalog
 - [custom-skill-creation.md](custom-skill-creation.md) — Writing skills
 - [../04-security/hardening-guide.md](../04-security/hardening-guide.md) — Security
+- [../03-optimal-setups/cli-reference.md](../03-optimal-setups/cli-reference.md) — Full CLI reference including `openclaw infer`

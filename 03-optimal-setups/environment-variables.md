@@ -1,29 +1,26 @@
 # Environment Variables
 
-**Last Updated**: 2026-04-07 (Session 30 — expanded with loading precedence, shell import, runtime-injected vars, UI theming, nvm TLS fix)
+**Last Updated**: 2026-04-08
 **Confidence**: Verified
 **Sources**:
+- https://docs.openclaw.ai/help/environment
 - https://docs.openclaw.ai/start/getting-started
 - https://docs.openclaw.ai/gateway/configuration
-- https://docs.openclaw.ai/help/environment.md
+- https://docs.openclaw.ai/gateway/security
 
 ## Overview
 
-OpenClaw loads environment variables from multiple sources. Values are applied with a fixed precedence — earlier sources win and later sources cannot override them.
+OpenClaw supports environment variables for overriding paths, running multiple instances, and passing sensitive credentials without storing them in config files. Variables are loaded from multiple sources with a defined precedence order.
 
-### Loading Precedence (Highest to Lowest)
+### Loading Precedence (highest to lowest)
 
-1. Process environment from parent shell or daemon
-2. Local `.env` in the current working directory
-3. Global `.env` at `~/.openclaw/.env`
-4. `env` block in `~/.openclaw/openclaw.json`
-5. Optional login-shell import (if `env.shellEnv.enabled: true`)
+1. Process environment (already set in shell before OpenClaw starts)
+2. `~/.openclaw/.env` file (recommended for service installs)
+3. `.env` in current working directory
+4. `env:` block in `openclaw.json` config
+5. Shell env import: opt-in, set `env.shellEnv.enabled: true` (with `OPENCLAW_LOAD_SHELL_ENV=1` env var)
 
-> Ubuntu installations also check `~/.config/openclaw/gateway.env` as a compatibility fallback.
-
----
-
-## Core Path Variables
+**Note**: Service installations (systemd/LaunchAgent) may not inherit your shell environment. Use `~/.openclaw/.env` to reliably supply credentials in service mode.
 
 ## Core Path Variables
 
@@ -123,94 +120,131 @@ SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm install -g openclaw@latest
 export OLLAMA_KEEP_ALIVE=24h
 ```
 
-## Config File `env` Block
+## Runtime Marker Variables (Auto-Set)
 
-Instead of shell-level exports, set variables directly in `openclaw.json`:
+These are injected automatically by OpenClaw into spawned processes. Do not set them manually.
 
-```json5
-{
-  env: {
-    OPENROUTER_API_KEY: "sk-or-...",
-    vars: { GROQ_API_KEY: "gsk-..." }
-  }
-}
+| Variable | Values | Set When |
+|----------|--------|---------|
+| `OPENCLAW_SHELL` | `exec`, `acp`, `acp-client`, `tui-local` | Injected into spawned shell contexts |
+
+## Display and Theme Variables
+
+| Variable | Purpose | Valid Values |
+|----------|---------|-------------|
+| `OPENCLAW_THEME` | Override TUI color palette | `light`, `dark` (default: auto-detected) |
+| `COLORFGBG` | Terminal background hint for palette selection | Terminal-provided (e.g., `15;0` for dark) |
+
+```bash
+# Force dark theme
+OPENCLAW_THEME=dark openclaw dashboard
 ```
-
-Both `env.KEY` and `env.vars.KEY` formats are equivalent.
-
----
 
 ## Shell Environment Import
 
-To inherit your login shell's full environment (e.g., for nvm, pyenv, or custom PATH):
+| Variable | Purpose | Default |
+|----------|---------|---------|
+| `OPENCLAW_LOAD_SHELL_ENV` | Enable login shell environment import | Disabled (`0`) |
+| `OPENCLAW_SHELL_ENV_TIMEOUT_MS` | Timeout for shell import operation | `15000` |
 
+Shell env import spawns a login shell (`-l`) and captures its environment. Useful when API keys are set in `~/.zshrc` or `~/.bash_profile`:
+
+```bash
+OPENCLAW_LOAD_SHELL_ENV=1 openclaw gateway start
+```
+
+Or enable persistently in config:
 ```json5
 {
   env: {
     shellEnv: {
       enabled: true,
-      timeoutMs: 15000  // default: no timeout
+      timeoutMs: 15000
     }
   }
 }
 ```
 
-Or via environment variable:
-```bash
-export OPENCLAW_LOAD_SHELL_ENV=1
-export OPENCLAW_SHELL_ENV_TIMEOUT_MS=15000
-```
+## Security Environment Variables
 
----
-
-## Runtime-Injected Variables
-
-OpenClaw injects `OPENCLAW_SHELL` into spawned processes to identify the execution context:
-
-| Value | Context |
-|-------|---------|
-| `exec` | Commands run via the exec tool |
-| `acp` | ACP agent process |
-| `acp-client` | ACP client context |
-| `tui-local` | TUI running locally |
-
----
-
-## UI Theming
+| Variable | Purpose |
+|----------|---------|
+| `OPENCLAW_GATEWAY_PASSWORD` | Gateway password (avoids storing in config) |
+| `OPENCLAW_DISABLE_BONJOUR` | Disables mDNS discovery entirely |
+| `OPENCLAW_ALLOW_INSECURE_PRIVATE_WS` | Break-glass: plaintext WebSocket on private networks |
 
 ```bash
-OPENCLAW_THEME=light   # Force light theme
-OPENCLAW_THEME=dark    # Force dark theme
-# Or auto-detect from terminal's COLORFGBG variable
+# Service install — set password without exposing in config
+echo "OPENCLAW_GATEWAY_PASSWORD=your-strong-password" >> ~/.openclaw/.env
 ```
 
----
+## Provider API Key Variables
 
-## ARM / Performance Variables
+Recognized API key variables (used by OpenClaw provider authentication):
 
-For ARM-based servers (Oracle Ampere, Hetzner CAX, AWS Graviton):
+| Variable | Provider |
+|----------|---------|
+| `ANTHROPIC_API_KEY` | Anthropic (Claude) |
+| `OPENAI_API_KEY` | OpenAI (GPT models) |
+| `GEMINI_API_KEY` | Google Gemini |
+| `GROQ_API_KEY` | Groq |
+| `BRAVE_API_KEY` | Brave Search (web search tool) |
+| `OPENROUTER_API_KEY` | OpenRouter |
+| `ELEVENLABS_API_KEY` | ElevenLabs TTS |
+| `HONCHO_API_KEY` | Honcho memory backend |
+| `TELEGRAM_BOT_TOKEN` | Telegram channel |
+| `DISCORD_BOT_TOKEN` | Discord channel |
+| `SLACK_BOT_TOKEN` | Slack channel (xoxb- prefix) |
+| `SLACK_APP_TOKEN` | Slack Socket Mode (xapp- prefix) |
 
+For API key rotation (multiple keys), use comma/semicolon-separated format:
 ```bash
-NODE_COMPILE_CACHE=/tmp/openclaw-compile-cache
-OPENCLAW_NO_RESPAWN=1
+ANTHROPIC_API_KEYS="sk-ant-key1,sk-ant-key2,sk-ant-key3"
+# or numbered format:
+ANTHROPIC_API_KEY_1="sk-ant-key1"
+ANTHROPIC_API_KEY_2="sk-ant-key2"
 ```
 
----
+## Node / Node.js Variables
 
-## nvm TLS Fix
+| Variable | Purpose | Example |
+|----------|---------|---------|
+| `NODE_EXTRA_CA_CERTS` | CA certificate store for nvm Node installs | `/etc/ssl/certs/ca-certificates.crt` |
 
-Node.js installed via nvm may lack modern root CA certificates, causing TLS failures when connecting to APIs:
+## Using env: Block in Config (Inline Injection)
 
-```bash
-NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+The config file can inject env vars into the Gateway process:
+
+```json5
+{
+  env: {
+    OPENROUTER_API_KEY: "sk-or-...",
+    BRAVE_API_KEY: "${BRAVE_API_KEY}",     // passthrough from process env
+    CUSTOM_ENDPOINT: "https://api.example.com"
+  }
+}
 ```
 
-Add to `~/.openclaw/.env` for persistent fix.
+Use `${VAR_NAME}` substitution syntax to reference process env vars anywhere in config:
 
----
+```json5
+{
+  channels: {
+    telegram: {
+      botToken: "${TELEGRAM_BOT_TOKEN}"
+    }
+  }
+}
+```
+
+## Full Reference
+
+The official full environment variable reference:
+https://docs.openclaw.ai/help/environment
 
 ## Related Topics
-- [software-config.md](software-config.md) — Config file structure and examples
+- [software-config.md](software-config.md) — Config examples
+- [config-schema-reference.md](config-schema-reference.md) — Full config schema reference
 - [performance-tuning.md](performance-tuning.md) — Performance tips
 - [../01-getting-started/installation.md](../01-getting-started/installation.md) — Installation
-- [../01-getting-started/platforms-linux.md](../01-getting-started/platforms-linux.md) — Linux-specific env setup
+- [../04-security/api-key-management.md](../04-security/api-key-management.md) — API key security

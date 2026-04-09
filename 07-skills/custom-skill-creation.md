@@ -184,7 +184,22 @@ clawhub sync --all
 
 Browse skills at: https://clawhub.ai
 
+## Skills vs `openclaw infer` (v2026.4.7+)
+
+The `openclaw infer` CLI command (added in v2026.4.7) runs single-shot inference calls directly through a provider — **it does not load skills**. Skills are injected into conversational agent sessions only.
+
+If you need your skill's behavior in a non-conversational inference call, pass the SKILL.md content as the system prompt:
+
+```bash
+openclaw infer model \
+  --system "$(cat ~/.openclaw/skills/my-skill/SKILL.md)" \
+  "Your prompt here"
+```
+
+This is useful for scripted automation, testing skill instructions outside a full agent session, or batch processing tasks where you want the skill's behavior without launching the full gateway.
+
 ## Related Topics
 - [best-skills.md](best-skills.md) — Community-recommended skills
 - [skill-pairing-guide.md](skill-pairing-guide.md) — Combining skills
 - [skill-troubleshooting.md](skill-troubleshooting.md) — Debug issues
+- [../03-optimal-setups/cli-reference.md](../03-optimal-setups/cli-reference.md) — Full CLI reference including `openclaw infer`

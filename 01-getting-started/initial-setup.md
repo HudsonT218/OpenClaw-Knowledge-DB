@@ -1,6 +1,6 @@
 # Initial Setup
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-08
 **Confidence**: Verified
 **Sources**:
 - https://docs.openclaw.ai/start/getting-started
@@ -156,6 +156,211 @@ After initial setup, connect a messaging channel. Easiest first options:
 - **Telegram**: Just need a bot token — `docs.openclaw.ai/channels/telegram`
 - **Discord**: Bot token + guild setup
 - **WhatsApp**: Requires phone pairing
+
+---
+
+## Pre-Setup Environment Checklist
+
+Before running `openclaw onboard`, verify each item:
+
+| Check | Command | Expected |
+|-------|---------|----------|
+| Node version | `node --version` | `v22.14.0` or higher |
+| npm version | `npm --version` | `9.x` or higher |
+| Internet access | `curl -I https://openclaw.ai` | `HTTP/2 200` |
+| Port 18789 free | `lsof -i :18789` | No output (port unused) |
+| Disk space | `df -h ~` | 500 MB+ free recommended |
+| Shell profile writable | `ls -la ~/.zshrc` or `~/.bashrc` | Exists and writable |
+
+---
+
+## Common First-Run Mistakes
+
+### Mistake 1: Running `onboard` Without `--install-daemon`
+
+```bash
+# This starts the wizard but does NOT install the background service
+openclaw onboard
+
+# Correct: installs Gateway as a persistent daemon
+openclaw onboard --install-daemon
+```
+
+Without `--install-daemon`, the Gateway stops when you close the terminal. Add it even if you already ran `onboard`.
+
+---
+
+### Mistake 2: Wrong API Key Format
+
+Each provider requires a specific format:
+
+| Provider | Key Format | Notes |
+|----------|-----------|-------|
+| Anthropic | `sk-ant-api03-...` | Claude models |
+| OpenAI | `sk-proj-...` or `sk-...` | GPT and o-series |
+| Google | OAuth token or API key | Gemini models |
+| Mistral | 32-char alphanumeric | |
+| Groq | `gsk_...` | |
+
+If the key fails validation during onboard, run:
+```bash
+openclaw config set agents.defaults.model.primary "anthropic/claude-sonnet-4-6"
+openclaw config set agents.defaults.model.apiKey "sk-ant-api03-..."
+openclaw gateway restart
+```
+
+---
+
+### Mistake 3: Editing JSON5 with Invalid Syntax
+
+`openclaw.json` uses JSON5 (comments allowed, trailing commas OK) but still strict about braces and quotes. A common mistake is adding a trailing comma after the last key in a JSON5 object with a nested object.
+
+**Diagnose**:
+```bash
+openclaw doctor
+```
+
+Output will show the exact line causing the parse error. If the Gateway refuses to start, `openclaw doctor --fix` can repair common syntax issues.
+
+---
+
+### Mistake 4: Pairing the Wrong Channel First
+
+The easiest pairing is Telegram — it requires just a bot token and works immediately. Avoid starting with WhatsApp or email if you are new to OpenClaw; they have more steps and are harder to debug.
+
+Quick Telegram setup:
+1. Message `@BotFather` on Telegram → `/newbot` → copy the token
+2. Add to config:
+```json5
+{
+  channels: {
+    telegram: {
+      enabled: true,
+      botToken: "YOUR_TOKEN",
+      dmPolicy: "pairing",
+    },
+  },
+}
+```
+3. `openclaw gateway restart`
+4. DM your bot → it will send a pairing code → confirm in Control UI
+
+---
+
+### Mistake 5: Assuming Hot-Reload Applies to Everything
+
+Most config keys hot-reload without a Gateway restart. However, these require a restart:
+
+- `gateway.port` changes
+- Adding new skills or plugins
+- Changing `OPENCLAW_STATE_DIR`
+- Daemon service changes (`openclaw gateway install-daemon`)
+
+When in doubt: `openclaw gateway restart`
+
+---
+
+### Mistake 6: Not Checking Logs When Something Fails
+
+The single most useful debug command:
+```bash
+openclaw logs --follow
+```
+
+Or check the log file directly:
+```bash
+tail -f /tmp/openclaw/openclaw-*.log
+```
+
+---
+
+## First Config: Recommended Baseline
+
+This is a solid starting config for a fresh setup — covers model, workspace, and a Telegram channel with pairing required:
+
+```json5
+// ~/.openclaw/openclaw.json
+{
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace",
+      model: {
+        primary: "anthropic/claude-sonnet-4-6",
+        fallbacks: ["openai/gpt-4.1"],
+      },
+      heartbeat: {
+        enabled: false,   // turn on once you have use cases ready
+      },
+    },
+  },
+  channels: {
+    telegram: {
+      enabled: true,
+      botToken: "YOUR_TELEGRAM_BOT_TOKEN",
+      dmPolicy: "pairing",   // require pairing before anyone can message
+    },
+  },
+}
+```
+
+Apply changes:
+```bash
+openclaw gateway restart
+openclaw doctor    # verify no config errors
+openclaw gateway status  # confirm listening on 18789
+```
+
+---
+
+## Post-Setup Verification Steps
+
+Run these after onboarding to confirm everything works:
+
+```bash
+# 1. Gateway is running
+openclaw gateway status
+
+# 2. Config is valid
+openclaw doctor
+
+# 3. Model is reachable (sends a test ping)
+openclaw health
+
+# 4. Open the UI
+openclaw dashboard
+
+# 5. Send a test message in the Control UI
+# Type: "What's 2 + 2?" — you should get a reply
+```
+
+If all five pass, you have a fully working OpenClaw setup.
+
+---
+
+## Workspace Setup Tips
+
+The workspace is where agents write files. Choose it deliberately:
+
+```bash
+# Default (fine for most uses)
+~/.openclaw/workspace/
+
+# For Obsidian integration — point to your vault
+~/Documents/Obsidian/MyVault/
+
+# For development work — point to your projects directory
+~/code/
+```
+
+Change via config:
+```bash
+openclaw config set agents.defaults.workspace "~/Documents/Obsidian/MyVault"
+openclaw gateway restart
+```
+
+Agents can only read and write within the workspace by default. Do not set workspace to `/` or your entire home directory.
+
+---
 
 ## Related Topics
 - [installation.md](installation.md) — All install methods

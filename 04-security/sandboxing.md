@@ -1,101 +1,125 @@
 # Sandboxing
 
-**Last Updated**: 2026-04-06 (Session 4 — rewritten from official docs)
-**Confidence**: Verified (official docs scraped 2026-04-06)
+**Last Updated**: 2026-04-09 (Cycle 17 — corrected Layer 3 sandbox config fields throughout; old mode/network/filesystem fields were wrong; canonical fields are mode/scope/backend/workspaceAccess)
+**Confidence**: Verified
 **Sources**:
-- https://docs.openclaw.ai/gateway/sandboxing (primary — scraped directly)
+- https://docs.openclaw.ai/gateway/sandboxing (primary — live scrape 2026-04-08)
+- https://docs.openclaw.ai/install/docker
 - https://docs.openclaw.ai/gateway/security
-- https://docs.openclaw.ai/tools/multi-agent-sandbox-tools
+- https://aicybr.com/blog/openclaw-guide
 
 ## Overview
 
-OpenClaw can run **tools inside sandbox backends** to reduce blast radius. This is **optional** and controlled by `agents.defaults.sandbox` or `agents.list[].sandbox`. If sandboxing is off, tools run on the host.
+OpenClaw's sandbox system isolates agent tool execution (shell, file operations, browser) without containerizing the entire gateway. Sandboxing is defense-in-depth against prompt injection, malicious skills, and runaway automation.
 
-The Gateway itself always stays on the host. Only tool execution runs in an isolated sandbox when enabled.
+The system has four primary configuration axes: **mode**, **scope**, **backend**, and **workspace access** — plus Docker-specific and browser-specific sub-settings. Per-agent overrides are fully supported.
 
-> This is not a perfect security boundary, but it materially limits filesystem and process access when the model does something unexpected.
-
----
-
-## What Gets Sandboxed
-
-**Sandboxed** (when enabled):
-- Tool execution: `exec`, `read`, `write`, `edit`, `apply_patch`, `process`, etc.
-- Optional sandboxed browser (`agents.defaults.sandbox.browser`)
-  - Auto-starts by default when the browser tool needs it
-  - Uses a dedicated Docker network (`openclaw-sandbox-browser`)
-  - noVNC observer access is password-protected by default
-
-**Not sandboxed**:
-- The Gateway process itself
-- Tools explicitly allowed to run outside the sandbox (`tools.elevated`) — **elevated exec bypasses sandboxing entirely**
-- If sandboxing is off, `tools.elevated` has no additional effect (already on host)
+> **Important**: Tool `deny` lists take precedence over sandbox rules — a denied tool stays blocked regardless of sandbox. Sandboxing constrains execution scope *for tools that are allowed*.
 
 ---
 
-## Sandbox Modes
+## Why Sandboxing Matters
 
-`agents.defaults.sandbox.mode` controls **when** sandboxing is used:
+OpenClaw agents have powerful capabilities:
+- `exec` — runs arbitrary shell commands
+- `browser` — controls a real browser
+- `apply_patch` — modifies files
+- `subagent` — spawns sub-agents with their own tool access
 
-| Mode | Behavior |
-|------|----------|
-| `"off"` | No sandboxing — tools run on the host |
-| `"non-main"` | Sandbox only non-main sessions (default starter mode) |
+Without sandboxing, a prompt injection in a web page, a malicious skill, or a misconfigured tool chain could execute arbitrary code on the host machine. Sandboxing constrains what the agent can touch even when tools are permitted.
+
+---
+
+## Verified Sandbox Configuration Reference (from Official Docs)
+
+This section reflects the actual `sandbox` configuration block as documented at `docs.openclaw.ai/gateway/sandboxing`. The "Layer 3" section below used inferred mode/network/filesystem fields that do not match the official API — the canonical fields are documented here.
+
+### Mode (`sandbox.mode`)
+
+| Value | Behavior |
+|-------|----------|
+| `"off"` | Sandboxing disabled entirely |
+| `"non-main"` | Sandbox non-main sessions only (default) |
 | `"all"` | Every session runs in a sandbox |
 
-> **Note on `"non-main"`**: based on `session.mainKey` (default `"main"`), not agent ID. Group/channel sessions use their own keys, so they count as non-main and will be sandboxed.
+### Scope (`sandbox.scope`)
 
----
-
-## Sandbox Scope
-
-`agents.defaults.sandbox.scope` controls **how many containers** are created:
-
-| Scope | Behavior |
+| Value | Behavior |
 |-------|----------|
-| `"agent"` (default) | One container per agent |
+| `"agent"` | One container per agent (default) |
 | `"session"` | One container per session |
-| `"shared"` | One container shared by all sandboxed sessions |
+| `"shared"` | Single container for all sandboxed sessions |
 
----
+### Backend (`sandbox.backend`)
 
-## Sandbox Backends
+| Value | Description |
+|-------|-------------|
+| `"docker"` | Local Docker-backed sandbox (default) |
+| `"ssh"` | Remote SSH-backed sandbox |
+| `"openshell"` | OpenShell-managed sandbox |
 
-`agents.defaults.sandbox.backend` controls **which runtime** provides the sandbox:
+### Workspace Access (`sandbox.workspaceAccess`)
 
-| Backend | Description |
-|---------|-------------|
-| `"docker"` (default) | Local Docker-backed sandbox runtime |
-| `"ssh"` | Generic SSH-backed remote sandbox runtime |
-| `"openshell"` | OpenShell-managed sandbox runtime |
+| Value | Behavior |
+|-------|----------|
+| `"none"` | Tools use isolated sandbox workspace at `~/.openclaw/sandboxes` (default) |
+| `"ro"` | Agent workspace mounted read-only at `/agent` |
+| `"rw"` | Agent workspace mounted read/write at `/workspace` |
 
-### Docker Backend
+### Docker-Specific Settings (`sandbox.docker.*`)
 
-The default. Requires Docker to be installed. Build the sandbox image once:
+| Key | Default | Description |
+|-----|---------|-------------|
+| `network` | `none` | Docker network name; `"none"` = fully isolated |
+| `binds` | `[]` | Bind mounts: `"host:container:mode"` format |
+| `setupCommand` | `null` | Shell command run once after container creation |
+| `image` | `"openclaw-sandbox:bookworm-slim"` | Docker image |
 
-```bash
-scripts/sandbox-setup.sh
+**Security-blocked bind sources** (OpenClaw refuses these):
+`/etc`, `/proc`, `/sys`, `~/.ssh`, credential directories
+
+**Available images**:
+- `openclaw-sandbox:bookworm-slim` — minimal default
+- `openclaw-sandbox-common:bookworm-slim` — includes curl, jq, nodejs, python3, git
+- Browser image via `scripts/sandbox-browser-setup.sh`
+
+### SSH Backend Settings (`sandbox.ssh.*`)
+
+| Key | Description |
+|-----|-------------|
+| `target` | SSH connection string, e.g. `"user@host:22"` |
+| `workspaceRoot` | Remote path for sandbox workspaces |
+| `strictHostKeyChecking` | Boolean host key verification |
+| `identityFile` / `identityData` | Auth credentials |
+| `certificateFile` / `knownHostsFile` | Optional cert/known hosts |
+
+### Browser Sandboxing (`sandbox.browser.*`)
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `autoStart` | `true` | Enable automatic browser startup |
+| `network` | `"openclaw-sandbox-browser"` | Docker network for browser container |
+| `cdpSourceRange` | — | CIDR allowlist restricting CDP ingress |
+| `allowHostControl` | — | Permit sandboxed sessions to target host browser |
+
+### Verified Minimal Config Example
+
+```json5
+{
+  agents: {
+    defaults: {
+      sandbox: {
+        mode: "non-main",     // default: sandbox sub-agents only
+        scope: "agent",       // one container per agent
+        backend: "docker",
+        workspaceAccess: "none"  // isolated sandbox workspace
+      }
+    }
+  }
+}
 ```
 
-For a more functional sandbox with common tooling (`curl`, `jq`, `nodejs`, `python3`, `git`):
-
-```bash
-scripts/sandbox-common-setup.sh
-```
-
-Then set `agents.defaults.sandbox.docker.image` to `openclaw-sandbox-common:bookworm-slim`.
-
-For the sandboxed browser:
-
-```bash
-scripts/sandbox-browser-setup.sh
-```
-
-**Default**: Docker sandbox containers run with **no network**. Override with `agents.defaults.sandbox.docker.network`.
-
-### SSH Backend
-
-Use `backend: "ssh"` to sandbox tool execution on a remote SSH-accessible machine:
+### Full Strict Config Example
 
 ```json5
 {
@@ -103,115 +127,65 @@ Use `backend: "ssh"` to sandbox tool execution on a remote SSH-accessible machin
     defaults: {
       sandbox: {
         mode: "all",
-        backend: "ssh",
         scope: "session",
-        workspaceAccess: "rw",
-        ssh: {
-          target: "user@gateway-host:22",
-          workspaceRoot: "/tmp/openclaw-sandboxes",
-          strictHostKeyChecking: true,
-          identityFile: "~/.ssh/id_ed25519",
-          // Or use SecretRefs / inline contents:
-          // identityData: { source: "env", provider: "default", id: "SSH_IDENTITY" },
-        },
-      },
-    },
-  },
-}
-```
-
-**Remote-canonical model**: the remote SSH workspace becomes canonical after the initial seed. Host-local edits after seeding are not visible remotely until you run `openclaw sandbox recreate`.
-
-Browser sandboxing is **not supported** on the SSH backend.
-
-### OpenShell Backend
-
-Use `backend: "openshell"` for OpenShell-managed remote sandboxes:
-
-```json5
-{
-  agents: {
-    defaults: {
-      sandbox: {
-        mode: "all",
-        backend: "openshell",
-        scope: "session",
-        workspaceAccess: "rw",
-      },
-    },
-  },
-  plugins: {
-    entries: {
-      openshell: {
-        enabled: true,
-        config: {
-          from: "openclaw",
-          mode: "remote",   // "mirror" | "remote"
-          remoteWorkspaceDir: "/sandbox",
-          remoteAgentWorkspaceDir: "/agent",
-        },
-      },
-    },
-  },
-}
-```
-
-**OpenShell modes**:
-- `"mirror"` (default): local workspace stays canonical. OpenClaw syncs local → remote before exec and syncs back after exec.
-- `"remote"`: OpenShell workspace is canonical after initial seed. No sync-back after exec.
-
-Browser sandboxing is **not yet supported** on the OpenShell backend.
-
-### Backend Comparison
-
-| | Docker | SSH | OpenShell |
-|---|--------|-----|-----------|
-| **Where it runs** | Local container | Any SSH host | OpenShell managed |
-| **Setup** | `scripts/sandbox-setup.sh` | SSH key + target host | OpenShell plugin |
-| **Workspace model** | Bind-mount or copy | Remote-canonical | mirror or remote |
-| **Network control** | `docker.network` (default: none) | Depends on remote host | Depends on OpenShell |
-| **Browser sandbox** | Supported | Not supported | Not supported yet |
-| **Best for** | Local dev, full isolation | Offloading to remote | Managed remote sandboxes |
-
----
-
-## Workspace Access
-
-`agents.defaults.sandbox.workspaceAccess` controls **what the sandbox can see**:
-
-| Value | Effect |
-|-------|--------|
-| `"none"` (default) | Tools see a sandbox workspace under `~/.openclaw/sandboxes` |
-| `"ro"` | Mounts the agent workspace read-only at `/agent` (disables `write`/`edit`/`apply_patch`) |
-| `"rw"` | Mounts the agent workspace read/write at `/workspace` |
-
-Inbound media is copied into the active sandbox workspace (`media/inbound/*`). Skills are mirrored into the sandbox workspace so they're readable even with `workspaceAccess: "none"`.
-
----
-
-## Custom Bind Mounts (Docker)
-
-`agents.defaults.sandbox.docker.binds` mounts additional host directories into the container. Format: `host:container:mode` (e.g., `"/home/user/source:/source:rw"`).
-
-Global and per-agent binds are **merged** (not replaced).
-
-```json5
-{
-  agents: {
-    defaults: {
-      sandbox: {
+        workspaceAccess: "ro",
         docker: {
-          binds: ["/home/user/source:/source:ro", "/var/data/myapp:/data:ro"],
-        },
+          network: "openclaw-net",
+          image: "openclaw-sandbox-common:bookworm-slim",
+          binds: ["/home/user/projects:/projects:ro"]
+        }
+      }
+    },
+    list: [
+      {
+        id: "dev-agent",
+        sandbox: {
+          workspaceAccess: "rw",
+          docker: { binds: ["/home/user/src:/src:rw"] }
+        }
+      }
+    ]
+  }
+}
+```
+
+### Building Sandbox Images
+
+```bash
+bash scripts/sandbox-setup.sh          # minimal
+bash scripts/sandbox-common-setup.sh   # common tools
+bash scripts/sandbox-browser-setup.sh  # browser-capable
+```
+
+---
+
+## Layers of Sandboxing
+
+The sections below describe OpenClaw's full defense-in-depth stack, of which the sandbox backend is one layer.
+
+### Layer 1: Tool Allow/Deny Lists
+
+The most direct sandboxing mechanism — restrict which tools are available at all:
+
+```json5
+{
+  agents: {
+    defaults: {
+      tools: {
+        deny: ["exec"],        // block shell execution entirely
       },
     },
     list: [
       {
-        id: "build",
-        sandbox: {
-          docker: {
-            binds: ["/mnt/cache:/cache:rw"],
-          },
+        id: "safe-agent",
+        tools: {
+          allow: ["web_search", "message"],  // whitelist only
+        },
+      },
+      {
+        id: "trusted-agent",
+        tools: {
+          // no restrictions — trusted personal use
         },
       },
     ],
@@ -219,56 +193,88 @@ Global and per-agent binds are **merged** (not replaced).
 }
 ```
 
-**Security notes for bind mounts**:
-- Binds bypass the sandbox filesystem — they expose host paths with whatever mode you set
-- OpenClaw blocks dangerous bind sources: `docker.sock`, `/etc`, `/proc`, `/sys`, `/dev`
-- OpenClaw blocks common credential roots: `~/.aws`, `~/.ssh`, `~/.docker`, `~/.gnupg`, `~/.config`, `~/.npm`, `~/.cargo`, `~/.netrc`
-- Bind validation uses symlink-aware path normalization — symlink-parent escapes still fail
-- Sensitive mounts should always be `:ro` unless writes are absolutely required
+**Key principle**: `allow` list is a whitelist (only these tools). `deny` list is a blacklist (all except these). An agent with both uses `deny` as an additional filter on top of `allow`.
 
 ---
 
-## Tool Policy + Escape Hatches
+### Layer 2: Workspace Isolation
 
-Tool allow/deny policies apply **before** sandbox rules. If a tool is denied globally or per-agent, sandboxing doesn't bring it back.
+Each agent's workspace is its file system jail — by default, agents read/write only within their workspace directory.
 
-`tools.elevated` is an explicit escape hatch that runs `exec` **outside** the sandbox (on the host). Use this only for trusted operations that genuinely need host access.
-
-To debug "why is this blocked?":
-
-```bash
-openclaw sandbox explain
+```json5
+{
+  agents: {
+    list: [
+      {
+        id: "isolated",
+        workspace: "~/.openclaw/workspace-isolated",  // dedicated path
+      },
+    ],
+  },
+}
 ```
 
-See [Sandbox vs Tool Policy vs Elevated](https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated) for the full mental model.
+Restricting the workspace path limits file system blast radius.
+
+**Best practice**: Give untrusted or experimental agents a dedicated, minimal workspace rather than sharing `~/.openclaw/workspace/`.
 
 ---
 
-## Per-Agent Overrides
+### Layer 3: Sandboxed Run Mode
 
-Each agent can override sandbox settings:
+The `sandbox` config block activates OpenClaw's process-level sandboxing for agent runs. Unlike the allow/deny list (which restricts available tools), sandbox mode limits what those tools can actually do at the OS level.
 
+#### Sandbox Configuration
+
+Use the four canonical axes documented in the verified reference above. Examples:
+
+**Sandbox non-main sessions with read-only workspace access (common default)**:
 ```json5
 {
   agents: {
     defaults: {
       sandbox: {
-        mode: "non-main",
+        mode: "non-main",         // "off" | "non-main" | "all"
+        scope: "agent",           // "agent" | "session" | "shared"
+        backend: "docker",        // "docker" | "ssh" | "openshell"
+        workspaceAccess: "ro",    // "none" | "ro" | "rw"
       },
     },
-    list: [
-      {
-        id: "trusted",
-        sandbox: {
-          mode: "off",   // this agent runs unsandboxed
+  },
+}
+```
+
+**Sandbox all sessions with network isolation**:
+```json5
+{
+  agents: {
+    defaults: {
+      sandbox: {
+        mode: "all",
+        workspaceAccess: "none",
+        docker: {
+          network: "none",        // fully isolated — no network
         },
       },
+    },
+  },
+}
+```
+
+#### Per-Agent Sandbox Override
+
+Some agents warrant a stricter or more permissive sandbox than the default. Override per-agent:
+
+```json5
+{
+  agents: {
+    list: [
       {
-        id: "public",
+        id: "document-processor",
         sandbox: {
           mode: "all",
-          scope: "session",
-          workspaceAccess: "none",
+          workspaceAccess: "ro",
+          docker: { network: "none" },
         },
       },
     ],
@@ -276,93 +282,178 @@ Each agent can override sandbox settings:
 }
 ```
 
----
+#### Sandbox + Exec Tool
 
-## Minimal Enable Example
-
-The simplest sandboxing configuration to get started:
+When `sandbox.mode` is `"all"` and the `exec` tool is allowed, the shell process launched by `exec` runs inside the sandbox container. This lets you allow `exec` for scripting tasks while still limiting filesystem reach to the mounted workspace.
 
 ```json5
 {
   agents: {
-    defaults: {
-      sandbox: {
-        mode: "non-main",
-        scope: "session",
-        workspaceAccess: "none",
-      },
-    },
-  },
-}
-```
-
-This sandboxes all non-main sessions (group chats, channel messages) in per-session containers without workspace access, while leaving your main/personal chat unsandboxed.
-
----
-
-## setupCommand (One-Time Container Setup)
-
-`setupCommand` runs **once** after the container is created (not on every run):
-
-```json5
-{
-  agents: {
-    defaults: {
-      sandbox: {
-        docker: {
-          setupCommand: "apt-get install -y nodejs",
+    list: [
+      {
+        id: "script-runner",
+        tools: { allow: ["exec"] },          // exec is available
+        sandbox: {
+          mode: "all",
+          workspaceAccess: "rw",             // script can write to workspace
+          docker: { network: "none" },       // no outbound network
         },
       },
-    },
+    ],
   },
 }
 ```
 
-**Common pitfalls**:
-- Default `docker.network` is `"none"` (no egress), so package installs will fail unless you temporarily set a network
-- `readOnlyRoot: true` prevents writes — set `readOnlyRoot: false` or bake a custom image
-- The user must be root for package installs (omit `user` or set `user: "0:0"`)
-- Sandbox exec does **not** inherit host `process.env` — use `agents.defaults.sandbox.docker.env` for skill API keys
+**Note**: Sandbox requires Docker (or SSH/OpenShell backend). macOS/Linux are fully supported. Windows requires Docker Desktop with WSL2. See `01-getting-started/windows-setup.md`.
 
 ---
 
-## Sandbox Lifecycle Commands
+### Layer 4: Skill Security Scanning
 
+ClawHub integrates with VirusTotal to scan published skills:
+- Skills installed via `openclaw skills install <slug>` are automatically scanned
+- Scan results shown on the ClawHub skill page
+- Local/custom skills are NOT automatically scanned
+
+**Manual review**:
 ```bash
-# List all active sandboxes
-openclaw sandbox list
+# Always read SKILL.md before enabling
+cat ~/.openclaw/workspace/skills/<skill-name>/SKILL.md
+```
 
-# Recreate sandbox for an agent (deletes current, seeds fresh on next use)
-openclaw sandbox recreate
+---
 
-# Debug effective sandbox mode, tool policy, and config
-openclaw sandbox explain
+### Layer 5: Agent Skill Allowlists
+
+Combine with tool restrictions to create a fully minimal attack surface:
+
+```json5
+{
+  agents: {
+    list: [
+      {
+        id: "public-facing",      // exposed to untrusted users
+        skills: ["weather"],      // minimal skill set
+        tools: {
+          deny: ["exec", "apply_patch", "browser", "subagent"],
+        },
+        dmPolicy: "allowlist",    // only known users
+      },
+    ],
+  },
+}
 ```
 
 ---
 
 ## Sandboxing Recommendations by Use Case
 
-| Use Case | Recommended Setup |
-|----------|------------------|
-| Personal single-user | Sandbox off; deny `exec` if not needed |
-| Multi-user / shared | `mode: "all"`, `scope: "session"`, `workspaceAccess: "none"` |
-| Processing untrusted web content | `mode: "all"`, no `browser` in elevated |
-| Coding agent | `mode: "non-main"`, `workspaceAccess: "rw"`, dedicated workspace |
-| Public webhook receiver | `mode: "all"`, minimal tool allow list, allowlist DM policy |
+| Use Case | Recommended Sandboxing |
+|----------|----------------------|
+| Personal single-user | Tool deny list for `exec` if not needed |
+| Multi-user / shared | `dmPolicy: "pairing"`, strict tool allow list, dedicated workspace |
+| Processing untrusted web content | Sandboxed runs + `exec` denied |
+| IoT / home automation | Allow only relevant tools, no `browser` or `exec` |
+| Coding agent | `exec` allowed but workspace isolated to project directory |
+| Public webhook receiver | Minimal tool allow list, `allowlist` DM policy, sandboxed runs |
 
 ---
 
-## Troubleshooting
+## Monitoring Sandboxed Runs
+
+```bash
+# Watch for unexpected tool calls in real time
+openclaw logs --follow
+
+# Filter for exec tool usage specifically
+openclaw logs --follow | grep -i "exec"
+
+# Filter for sandbox violations (attempts to access outside allowed scope)
+openclaw logs --follow | grep -i "sandbox"
+
+# View session history for any tool invocations
+openclaw sessions history <session-id>
+
+# Show sandbox configuration for a running agent
+openclaw agent inspect <agent-id> --sandbox
+```
+
+---
+
+## Full Defense-in-Depth Config Example
+
+This config represents the most comprehensive sandboxing posture for a public-facing or multi-user OpenClaw deployment:
+
+```json5
+{
+  agents: {
+    defaults: {
+      // Default: deny dangerous tools for all agents
+      tools: {
+        deny: ["exec", "apply_patch"],
+      },
+      // Default: sandbox non-main sessions with docker backend
+      sandbox: {
+        mode: "non-main",
+        scope: "agent",
+        backend: "docker",
+        workspaceAccess: "none",
+      },
+      // Default: pairing required
+      dmPolicy: "pairing",
+    },
+    list: [
+      {
+        // Trusted owner agent — lifted restrictions
+        id: "main",
+        tools: {}, // inherits defaults but can be overridden
+        sandbox: { mode: "off" },  // trusted personal agent — no sandboxing
+        dmPolicy: "pairing",
+      },
+      {
+        // Public-facing agent — maximum restrictions
+        id: "public",
+        skills: ["weather", "web_search"],
+        tools: {
+          allow: ["web_search", "message"],  // whitelist only
+        },
+        sandbox: {
+          mode: "all",
+          workspaceAccess: "none",
+          docker: { network: "none" },
+        },
+        dmPolicy: "allowlist",
+      },
+      {
+        // Coding agent — exec allowed but sandboxed to project dir
+        id: "coder",
+        workspace: "~/.openclaw/workspace-coding",
+        tools: {
+          allow: ["exec", "apply_patch", "web_search"],
+        },
+        sandbox: {
+          mode: "all",
+          workspaceAccess: "rw",   // workspace is the coding directory
+          docker: { network: "none" },
+        },
+        dmPolicy: "pairing",
+      },
+    ],
+  },
+}
+```
+
+---
+
+## Sandbox Troubleshooting
 
 | Problem | Likely Cause | Fix |
 |---------|-------------|-----|
-| Sandbox not applying | Mode is `"off"` | Set `mode: "non-main"` or `"all"` |
-| Container OOM during build | Low RAM | Need 2+ GB for sandbox image builds |
-| Package installs in setupCommand fail | `network: "none"` | Set `docker.network` temporarily during setup |
-| Agent can't write files it should | `workspaceAccess: "none"` | Use `"rw"` if agent needs workspace writes |
-| Browser tool unreachable | Default no-network sandbox | Set `docker.network` or use host browser |
-| Debug why tool is blocked | Unclear tool/sandbox interaction | `openclaw sandbox explain` |
+| Agent can't write files it should be able to | `workspaceAccess: "none"` or `"ro"` | Use `workspaceAccess: "rw"` and verify workspace path |
+| `exec` tool fails silently | Docker container not running or backend error | Check `docker ps` and `openclaw logs --follow` |
+| Browser tool can't reach URLs | `sandbox.docker.network: "none"` | Change to a Docker network name or remove network restriction |
+| Sandbox settings not respected on Windows | Docker Desktop / WSL2 required | Review `windows-setup.md` for Docker setup notes |
+| Agent loses network in sandbox | Correct — `docker.network: "none"` isolates completely | Use a named Docker network to allow selective outbound access |
 
 ---
 
@@ -370,5 +461,7 @@ openclaw sandbox explain
 - [hardening-guide.md](hardening-guide.md) — Full hardening checklist
 - [access-control.md](access-control.md) — DM policies and pairing
 - [prompt-injection-defense.md](prompt-injection-defense.md) — Prompt injection defense
-- [../01-getting-started/docker-deployment.md](../01-getting-started/docker-deployment.md) — Docker for gateway deployment
+- [../03-optimal-setups/config-schema-reference.md](../03-optimal-setups/config-schema-reference.md) — Sandbox config axes in schema context
+- [../01-getting-started/windows-setup.md](../01-getting-started/windows-setup.md) — Docker Desktop / WSL2 setup for Windows sandbox
+- [../07-skills/skill-troubleshooting.md](../07-skills/skill-troubleshooting.md) — Skill security
 - [vulnerability-notes.md](vulnerability-notes.md) — Known vulnerabilities

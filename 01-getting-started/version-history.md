@@ -1,45 +1,20 @@
 # Version History and Release Notes
 
-**Last Updated**: 2026-04-07 (Session 38 — version naming conventions added from reference/RELEASING.md)
-**Confidence**: Verified
+**Last Updated**: 2026-04-08 (Cycle 16)
+**Confidence**: Verified (v2026.4.1 through v2026.4.9 from live release data) + Community-reported (earlier history)
 **Sources**:
-- https://docs.openclaw.ai/install/updating (primary — scraped directly)
-- https://github.com/openclaw/openclaw/releases (primary — scraped directly, v2026.4.5)
-- https://docs.openclaw.ai/reference/RELEASING.md (2026-04-07 — version naming, release lanes, cadence)
-- https://docs.openclaw.ai (feature references)
+- https://github.com/openclaw/openclaw/releases (live scrape 2026-04-08)
+- https://releasebot.io/updates/openclaw (April 2026 release summaries)
+- https://newreleases.io/project/github/openclaw/openclaw/release/v2026.4.7
+- https://blockchain.news/ainews/openclaw-v2026-4-2-release-durable-task-flow-orchestration-provider-hardening-and-tighter-plugin-boundaries-latest-analysis
+- https://github.com/openclaw/openclaw (README)
+- https://docs.openclaw.ai
 
 ## Overview
 
 This document tracks OpenClaw version releases, major feature introductions, and breaking changes. Keeping track of versions is critical for troubleshooting — many errors are version-specific.
 
 The live GitHub releases list is the authoritative source: **https://github.com/openclaw/openclaw/releases**
-
----
-
-## Version Naming Conventions
-
-OpenClaw uses a date-based versioning scheme:
-
-| Release Type | Format | Example |
-|-------------|--------|---------|
-| Stable release | `YYYY.M.D` | `2026.4.7` |
-| Stable correction | `YYYY.M.D-N` | `2026.4.7-1` |
-| Beta prerelease | `YYYY.M.D-beta.N` | `2026.4.7-beta.1` |
-
-- Month and day are **not** zero-padded (`2026.4.7`, not `2026.04.07`)
-- Git tags use a `v` prefix: `v2026.4.7`, `v2026.4.7-1`, `v2026.4.7-beta.1`
-- `latest` on npm = the current promoted stable release
-- `beta` on npm = the current beta install target
-
-### Three Release Lanes
-
-| Lane | npm tag | Purpose |
-|------|---------|---------|
-| `stable` | `latest` (after promotion) or `beta` (default) | Vetted, production-ready |
-| `beta` | `beta` | Pre-release; validated before stable promotion |
-| `dev` | — | Moving head of `main`; no automatic apply |
-
-**Release cadence**: Stable releases move beta-first. A beta build is validated, then promoted to stable. Every release ships the npm package and macOS app together.
 
 Subscribe to receive release notifications:
 1. Go to https://github.com/openclaw/openclaw
@@ -49,106 +24,40 @@ Subscribe to receive release notifications:
 
 ## Update Instructions
 
-### Recommended: `openclaw update`
-
-The fastest way to update. Detects your install type (npm or git), fetches the latest version, runs `openclaw doctor`, and restarts the gateway:
+### Update to Latest
 
 ```bash
+# If installed via install script (recommended)
 openclaw update
-```
 
-To switch channels or target a specific version:
+# If installed via npm/pnpm/bun
+npm update -g openclaw
+pnpm update -g openclaw
+bun update -g openclaw
 
-```bash
-openclaw update --channel beta
-openclaw update --tag main
-openclaw update --dry-run   # preview without applying
-```
-
-`--channel beta` prefers beta, but falls back to stable/latest when the beta tag is missing or older than latest stable. Use `--tag beta` for a one-off package update with the raw npm beta dist-tag.
-
-### Alternative: Re-run the Installer
-
-```bash
-curl -fsSL https://openclaw.ai/install.sh | bash
-# Add --no-onboard to skip onboarding
-# Add --install-method git --no-onboard for source installs
-```
-
-### Alternative: Manual npm/pnpm/bun
-
-```bash
-npm i -g openclaw@latest
-pnpm add -g openclaw@latest
-bun add -g openclaw@latest
-```
-
-### After Updating
-
-Always run these steps after any update:
-
-```bash
-openclaw doctor    # migrates config, audits DM policies, checks gateway health
-openclaw gateway restart
-openclaw health
+# If installed from source
+cd ~/openclaw-source
+git pull
+npm install
+npm run build
 ```
 
 ### Check Current Version
 
 ```bash
 openclaw --version
-openclaw version --verbose
+openclaw version
 ```
 
-### Rollback
+### Downgrade (if needed)
 
 ```bash
-# Pin a specific version (npm)
-npm i -g openclaw@<version>
-openclaw doctor
-openclaw gateway restart
+# Install specific version via npm
+npm install -g openclaw@<version>
 
-# Tip: check current published version
-npm view openclaw version
+# Or via install script with version flag
+curl -fsSL https://openclaw.ai/install.sh | bash -s -- --version <version>
 ```
-
-For source installs:
-
-```bash
-git fetch origin
-git checkout "$(git rev-list -n 1 --before="2026-01-01" origin/main)"
-pnpm install && pnpm build
-openclaw gateway restart
-# Return to latest: git checkout main && git pull
-```
-
----
-
-## Auto-Updater
-
-The auto-updater is off by default. Enable it in `~/.openclaw/openclaw.json`:
-
-```json5
-{
-  update: {
-    channel: "stable",
-    auto: {
-      enabled: true,
-      stableDelayHours: 6,
-      stableJitterHours: 12,
-      betaCheckIntervalHours: 1,
-    },
-  },
-}
-```
-
-| Channel | Auto-update Behavior |
-|---------|---------------------|
-| `stable` | Waits `stableDelayHours`, then applies with deterministic jitter across `stableJitterHours` (spread rollout) |
-| `beta` | Checks every `betaCheckIntervalHours` (default: hourly) and applies immediately |
-| `dev` | No automatic apply — use `openclaw update` manually |
-
-The gateway also logs an update hint on startup. Disable with `update.checkOnStart: false`.
 
 ---
 
@@ -167,66 +76,157 @@ openclaw update --check
 
 ---
 
-## Latest Release: v2026.4.5 (2026-04-06)
+## Feature Availability Matrix
 
-Key additions in the current release:
+All features below are confirmed present in the current release (as of 2026-04-08). Use this to verify a feature exists before filing a bug report.
 
-| Area | Change |
-|------|--------|
-| **Video generation** | Built-in `video_generate` tool; xAI, Alibaba Wan, Runway providers |
-| **Music generation** | Built-in `music_generate` tool; Google Lyria, MiniMax, ComfyUI providers |
-| **ComfyUI** | Bundled `comfy` workflow media plugin for local and cloud ComfyUI |
-| **New providers** | Qwen, Fireworks AI, StepFun, MiniMax TTS/Search, Ollama Web Search, Amazon Bedrock Mantle |
-| **Memory/dreaming** | Weighted short-term recall, Dreams UI, `/dreaming` command, multilingual tagging |
-| **Memory/dreaming** | REM, deep, and light phases with independent schedules |
-| **Prompt caching** | Improved cache stability across compaction, images, tool ordering |
-| **ClawHub in Control UI** | Search, detail, and install flows directly in the Skills panel |
-| **iOS exec approvals** | APNs notification-based approval modal |
-| **Matrix exec approvals** | Native Matrix exec approval prompts |
-| **Multilingual UI** | 12 languages added to Control UI |
-| **Context visibility** | Per-channel `contextVisibility` (`all`, `allowlist`, `allowlist_quote`) |
-| **Amazon Bedrock** | Mantle support, inference-profile discovery, IAM bearer token auto-detection |
-| **Config schema** | `openclaw config schema` now includes field titles and descriptions |
-
-Breaking changes in v2026.4.5:
-- Legacy config aliases removed: `talk.voiceId`, `talk.apiKey`, `agents.*.sandbox.perSession`, `browser.ssrfPolicy.allowPrivateNetwork`, `hooks.internal.handlers`, channel/group `allow` toggles. Use `openclaw doctor --fix` to migrate.
+| Feature | Config Key / Command | Introduced | Notes |
+|---------|---------------------|-----------|-------|
+| Multi-agent support | `agents.list[]` | Early | Multiple named agents with independent workspaces |
+| Skills system (AgentSkills) | `openclaw skills install` | Early | SKILL.md-based system prompt extensions |
+| ClawHub integration | `openclaw skills install <slug>` | Early | Official skills registry at clawhub.ai |
+| Auth profile rotation | `auth.profiles[]` | Early | Multiple keys per provider with failover |
+| Session stickiness | `auth.order` | Early | Pins auth profile per session |
+| Model failover chains | `model.fallbacks[]` | Early | Ordered fallback list; `FallbackSummaryError` on exhaustion |
+| Custom Control UI | `gateway.controlUi.root` | Mid | Replace built-in dashboard with custom build |
+| Cross-agent memory search | `sessions_history` tool (cross-agent) | Mid | QMD: bounded, sanitized view across agents |
+| VirusTotal skill scanning | Automatic on ClawHub installs | Mid | Partnership-based; not a guarantee of safety |
+| `context1m` parameter | `model.params.context1m` | Mid | 1M context beta for eligible Anthropic credentials |
+| `openclaw doctor --fix` | `openclaw doctor --fix` / `--yes` | Mid | Auto-repair workspace, config, auth profiles |
+| Config hot-reload | Most config keys | Early | Gateway watches config file; few keys require restart |
+| Cron jobs | `cron.jobs[]` | Early | Standard 5-field cron syntax |
+| Free OpenRouter model scan | `openclaw models list --scan-openrouter-free` | Mid | Enumerates free-tier OpenRouter models |
+| Heartbeat system | `agents.defaults.heartbeat` | Early | Proactive check-ins via HEARTBEAT.md |
+| Quiet hours (heartbeat) | `heartbeat.quiet` | Mid | Skip window in `"HH:MM-HH:MM"` format |
+| Sandbox mode | `agents.list[].sandbox` | Mid | Process-level sandboxing |
+| Per-agent skill allowlists | `agents.list[].skills: []` | Mid | Restrict which skills each agent loads |
+| `OPENCLAW_PROFILE` env var | `OPENCLAW_PROFILE=work openclaw …` | Mid | Multiple workspace profiles per install |
+| Config schema introspection | `openclaw config schema lookup <path>` | Mid | Get field-level docs from CLI |
+| Tailscale Serve integration | External — Tailscale daemon required | Mid | Secure remote access without public ports |
+| `cacheRetention` config key | `agents.defaults.params.cacheRetention` | Mid | `"none"/"short"/"long"` prompt cache TTL control; per-agent override |
+| Centralized task control plane | `openclaw flows list\|show\|cancel` | v2026.3.31 | SQLite-backed; unifies ACP subtasks, cron, CLI, subagents |
+| QQ Bot channel | `channels.qqbot` | v2026.3.31 | Bundled, multi-account support |
+| Semantic exec approval categories | `exec.approvals` (behavior change) | v2026.3.31 | Read-only ops auto-approve; execution ops require explicit confirm |
+| Fail-closed plugin install | `--dangerously-force-unsafe-install` | v2026.3.31 | Dangerous code detection blocks install by default |
+| Task Flow orchestration | `openclaw tasks flow` | v2026.4.2 | Durable multi-step workflow with managed/mirrored sync modes |
+| `/tasks` in-chat command | `/tasks` | v2026.4.1 | Background task board for current session |
+| Android Google Assistant | App Actions entrypoint | v2026.4.2 | Android assistant role with Google Assistant integration |
+| Voice Wake (macOS) | Talk Mode trigger | v2026.4.1 | Wake word to trigger Talk Mode on macOS |
+| Video generation tool | `video_generate` | v2026.4.5 | Built-in tool; multiple provider backends |
+| Music generation tool | `music_generate` | v2026.4.5 | Built-in tool; `google/*`, `minimax/*` |
+| ComfyUI media plugin | Bundled plugin | v2026.4.5 | Local and cloud ComfyUI workflows |
+| Multilingual Control UI | Automatic | v2026.4.5 | 12+ languages incl. Chinese, Japanese, Korean, German, etc. |
+| Memory dreaming system | `agents.defaults.dreaming` | v2026.4.5 | Weighted recall, REM phases; `dreams.md` at top-level |
+| `openclaw infer` CLI | `openclaw infer ...` | v2026.4.7 | Unified CLI hub for provider-backed inference (model/image/audio/video/web/embed) |
+| Memory-wiki stack | Built-in plugin | v2026.4.7 | Claim/evidence fields, digest retrieval, staleness dashboards |
+| Webhook ingress plugin | Bundled plugin | v2026.4.7 | External automation can create and drive TaskFlows via HTTP |
+| Persisted compaction checkpoints | Automatic | v2026.4.7 | Session recovery after crashes; Sessions UI shows recovery actions |
+| Pluggable compaction provider | `compaction.provider` | v2026.4.7 | Replace built-in summarizer with custom pipeline |
+| Ollama vision auto-detection | Automatic | v2026.4.7 | Detects vision capabilities on local Ollama models |
+| iOS APNs exec approvals | APNs integration | v2026.4.5 | In-app exec approval modal on iOS |
+| Matrix exec approval prompts | Matrix channel | v2026.4.5 | Account-scoped approvers, room-thread aware |
+| SearXNG web search plugin | Bundled plugin | v2026.4.1 | Self-hosted privacy web search |
+| Amazon Bedrock Guardrails | `bedrock.guardrails` | v2026.4.1 | Content policy enforcement via Bedrock |
+| Gemma 4 model support | `google/gemma-4-*` | v2026.4.7 | Google Gemma 4 via Ollama or direct |
+| REM dreaming backfill | `agents.defaults.dreaming` | v2026.4.9 | Grounded historical replay into Dreams without second memory stack |
+| Control UI Dream Diary timeline | Control UI → Memory → Dream Diary | v2026.4.9 | Timeline navigation, backfill/reset controls, grounded Scene lane |
+| Provider auth aliases | `providerAuthAliases` in plugin manifest | v2026.4.9 | Share authentication config across provider variants |
+| iOS CalVer pinning | `apps/ios/version.json` | v2026.4.9 | Explicit CalVer version management for iOS builds |
+| Character-vibes QA reports | Live QA tooling | v2026.4.9 | Candidate behavior comparison for character/persona evaluation |
 
 ---
 
-## Feature Availability Matrix
+## Verified Release Notes (2026)
 
-All features below are confirmed present in the current release (as of 2026-04-06). Use this to verify a feature exists before filing a bug report.
+### v2026.3.31 (March 31, 2026)
 
-| Feature | Config Key / Command | Notes |
-|---------|---------------------|-------|
-| Multi-agent support | `agents.list[]` | Multiple named agents with independent workspaces |
-| Skills system (AgentSkills) | `openclaw skills install` | SKILL.md-based system prompt extensions |
-| ClawHub integration | `openclaw skills install <slug>` | Official skills registry at clawhub.ai; also in Control UI |
-| Auth profile rotation | `auth.profiles[]` | Multiple keys per provider with failover |
-| Session stickiness | `auth.order` | Pins auth profile per session |
-| Model failover chains | `model.fallbacks[]` | Ordered fallback list; `FallbackSummaryError` on exhaustion |
-| Custom Control UI | `gateway.controlUi.root` | Replace built-in dashboard with custom build |
-| Cross-agent memory search | `sessions_history` tool (cross-agent) | QMD: bounded, sanitized view across agents |
-| VirusTotal skill scanning | Automatic on ClawHub installs | Partnership-based; not a guarantee of safety |
-| `context1m` parameter | `model.params.context1m` | 1M context beta for eligible Anthropic credentials |
-| `openclaw doctor --fix` | `openclaw doctor --fix` / `--yes` | Auto-repair workspace, config, auth profiles |
-| Config hot-reload | Most config keys | Gateway watches config file; few keys require restart |
-| Cron jobs | `openclaw cron add` CLI | `--at`, `--every`, `--cron` schedule types |
-| Free OpenRouter model scan | `openclaw models list --scan-openrouter-free` | Enumerates free-tier OpenRouter models |
-| Heartbeat system | `agents.defaults.heartbeat` | Proactive check-ins via HEARTBEAT.md |
-| Heartbeat active hours | `heartbeat.activeHours` | `{ start, end, timezone }` — NOT `heartbeat.quiet` |
-| Sandbox mode | `agents.list[].sandbox` | Process-level sandboxing (docker/ssh/openshell backends) |
-| OpenShell sandbox backend | `sandbox.backend: "openshell"` | Remote managed sandbox; mirror and remote workspace modes |
-| Per-agent skill allowlists | `agents.list[].skills: []` | Restrict which skills each agent loads |
-| `OPENCLAW_PROFILE` env var | `OPENCLAW_PROFILE=work openclaw …` | Multiple workspace profiles per install |
-| Config schema introspection | `openclaw config schema lookup <path>` | Get field-level docs from CLI |
-| Tailscale Serve integration | External — Tailscale daemon required | Secure remote access without public ports |
-| Memory dreaming | `memory.dreaming.enabled: true` | Weighted recall promotion; `/dreaming` command |
-| Video generation | `video_generate` tool | xAI, Alibaba Wan, Runway, ComfyUI providers |
-| Music generation | `music_generate` tool | Google Lyria, MiniMax, ComfyUI providers |
-| Security audit | `openclaw security audit` | Built-in audit with `--fix`, `--deep`, `--json` flags |
-| Hooks system | `openclaw hooks` CLI | `session-memory`, `boot-md`, `bootstrap-extra-files`, `command-logger` |
-| Webhook triggers | `hooks.enabled: true` | `/hooks/wake`, `/hooks/agent` endpoints for external triggers |
+The "Task Brain" release — the most substantial architectural revision since v2026.3.2. Introduced a centralized task control plane and implemented 6 breaking security changes. 104 contributors.
+
+- **New**: SQLite-backed centralized task control plane that unifies ACP subtasks, cron jobs, CLI background executions, and subagent spawns under one management layer
+- **New**: `openclaw flows list|show|cancel` — unified lifecycle management for all task flows
+- **New**: Heartbeat monitoring and automatic task recovery in the flows layer
+- **New**: Parent-child task tracing across orchestration workflows
+- **New**: QQ Bot channel (bundled, multi-account support)
+- **New**: WhatsApp emoji reactions
+- **New**: Matrix in-place streaming updates
+- **New**: LINE media support
+- **New**: Microsoft Teams Graph API integration
+- **Breaking**: Semantic approval categories replace name-based allowlisting — only read-only operations (search, read) auto-approve; tools with indirect execution capabilities now require explicit confirmation
+- **Breaking**: Fail-closed plugin installation — dangerous code detection blocks installs by default; override requires `--dangerously-force-unsafe-install`
+- **Breaking**: Gateway authentication tightened — mixed shared token configurations eliminated, node commands restricted pre-pairing, node-triggered task surfaces reduced
+- **Breaking**: Environment variable injection blocked — Docker endpoints, TLS roots, Python package indexes, and compiler paths cannot be overwritten via request-level variables
+- **Security fix**: Approval bypass closed for `caffeinate` and `sandbox-exec`
+- **Security fix**: Inline `eval` detection in command carriers (awk, find, xargs, make)
+- **Bug fix**: CJK character length calculation corrected
+
+**Migration notes**:
+1. Run `openclaw doctor --fix` — the semantic approval category change may invalidate existing exec-approvals.json entries
+2. Review custom plugins that register HTTP routes — they may need scope adjustments due to the synthetic client privilege reduction
+3. The `--dangerously-force-unsafe-install` flag must be used explicitly for any existing workflows that installed plugins with detected dangerous patterns
+
+**Security patches in this release**: CVE-2026-32978, CVE-2026-32987, CVE-2026-32916, CVE-2026-32973 (all fixed in v2026.3.11, the build preceding v2026.3.31's release)
+
+**Sources**: https://openclawai.io/blog/openclaw-task-brain-v2026-3-31-control-plane-security
+
+---
+
+### v2026.4.9 (April 9, 2026)
+
+- **New**: Grounded REM backfill lane — historical daily notes replay into Dreams and durable memory; no second memory stack required
+- **New**: Control UI Dream Diary structured interface with timeline navigation, backfill/reset controls, traceable dreaming summaries, and grounded Scene lane
+- **New**: Character-vibes QA evaluation reports for live behavior comparison across persona candidates
+- **New**: `providerAuthAliases` in provider plugin manifests — share authentication settings across provider variants
+- iOS CalVer pinning via `apps/ios/version.json`
+- Security fixes: browser interaction hardening, environment variable sanitization
+- Stability fixes: Slack media handling, Matrix gateway stability
+- 21 community contributors
+
+**Note**: v2026.4.9 was tagged April 9, 2026 (the day after v2026.4.8). Verify with `openclaw --version` or `openclaw update --check`.
+
+### v2026.4.8 (April 8, 2026)
+- Bug fixes for Telegram/bundled channel setup contracts
+- Slack Socket Mode proxy support improvements
+- Network fetch guard DNS pinning adjustments
+
+### v2026.4.7 (April 8, 2026)
+- **New**: `openclaw infer` command — unified CLI for provider-backed inference (model, image, audio, TTS, video, web, embedding)
+- Restored memory-wiki stack with structured claim/evidence fields
+- Added webhook ingress plugin for external TaskFlow automation
+- Gemma 4 model support + Google provider improvements
+- Enhanced Claude CLI integration with MCP bridge
+- Substantial security hardening: execution, browser, and network boundaries
+
+### v2026.4.5 (April 6, 2026)
+- **Breaking**: Removed legacy config aliases — run `openclaw doctor --fix` to migrate
+- **New**: Built-in video and music generation tools
+- **New**: Multilingual Control UI (Chinese, Portuguese, German, Spanish, Japanese, Korean, French, Turkish, Indonesian, Polish, Ukrainian)
+- **New**: Memory dreaming system with weighted recall and REM phases
+- Expanded providers: Qwen, Fireworks AI, StepFun, Amazon Bedrock Mantle
+- Prompt caching stability improvements
+
+**Migration**: `openclaw doctor --fix` then `openclaw doctor` to verify.
+
+### v2026.4.2 (April 2, 2026)
+- **New**: Task Flow substrate — durable multi-step workflow orchestration (`openclaw tasks flow`)
+- **New**: Android Google Assistant integration
+- Feishu Drive comment threading
+- Matrix spec-compliant mentions
+- Centralized provider transport policy (HTTP, stream, websocket)
+- Plugin hook: `before_agent_reply` for synthetic replies without LLM invocation
+
+**Breaking**: xAI Search and Firecrawl config paths moved to plugin-owned paths. Run `openclaw doctor --fix`.
+
+### v2026.4.1 (April 1, 2026)
+- **New**: `/tasks` in-chat command for background task board visibility
+- SearXNG web search provider plugin
+- Amazon Bedrock Guardrails support
+- Voice Wake trigger for Talk Mode (macOS)
+- Configurable chat history truncation limits
+
+### v2026.1.29 (January 29, 2026)
+- **Critical security patch**: CVE-2026-25253 (CVSS 8.8 RCE via WebSocket)
+- Gateway URL confirmation modal before connecting to new gateway URLs
+- **Update immediately if running earlier versions**
 
 ---
 
@@ -254,6 +254,10 @@ Based on complexity and cross-references, these features appear to have been int
 14. Sandbox mode (`agents.list[].sandbox`)
 15. `openclaw doctor --fix` auto-repair
 16. `openclaw models list --scan-openrouter-free`
+17. Task Flow orchestration — v2026.4.2
+18. `openclaw infer` CLI — v2026.4.7
+19. Memory dreaming system — v2026.4.5
+20. Multilingual Control UI — v2026.4.5
 
 ---
 
@@ -337,5 +341,8 @@ Subscribe to GitHub releases for update notifications:
 ## Related Topics
 - [installation.md](installation.md) — Install guide
 - [initial-setup.md](initial-setup.md) — Setup after fresh install
+- [migration-guide.md](migration-guide.md) — Upgrade and breaking change migration
 - [../02-error-fixes/installation-errors.md](../02-error-fixes/installation-errors.md) — Upgrade errors
+- [../04-security/vulnerability-notes.md](../04-security/vulnerability-notes.md) — CVE tracker and patched versions
 - [../09-faq/technical-faq.md](../09-faq/technical-faq.md) — Config and version questions
+- [../03-optimal-setups/config-schema-reference.md](../03-optimal-setups/config-schema-reference.md) — Config schema (version-dependent)

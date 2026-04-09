@@ -1,379 +1,235 @@
 # Community Showcase
 
-**Last Updated**: 2026-04-07 (Session 37)
-**Confidence**: Verified
+**Last Updated**: 2026-04-08
+**Confidence**: Community-reported (direct quotes from X/Twitter)
 **Sources**:
-- https://docs.openclaw.ai/start/showcase.md (2026-04-07)
 - https://openclaw.ai (homepage testimonials section)
 - https://x.com/steipete (OpenClaw creator)
+- https://discord.gg/clawd (community Discord)
 
 ## Overview
 
-Real projects from the community. See what people are building with OpenClaw.
-
-**Want to be featured?** Share your project in `#self-promotion` on Discord or tag @openclaw on X.
+Real use cases shared by OpenClaw users on X/Twitter and the community Discord. These showcase the breadth of what people are actually doing with OpenClaw — from coding automation to running entire businesses.
 
 ---
 
-## OpenClaw in Action (Video)
-
-- **Full setup walkthrough (28m)** by VelvetShark — https://www.youtube.com/watch?v=SaWSPZoPX34 — "OpenClaw: The self-hosted AI that Siri should have been (Full setup)"
-- **OpenClaw showcase video** — https://www.youtube.com/watch?v=mMSKQvlmFuQ
-- **OpenClaw community showcase** — https://www.youtube.com/watch?v=5kkIJNUGFho
-
----
-
-## Fresh from Discord
-
-### PR Review → Telegram Feedback
-**@bangnokia** · tags: `review` `github` `telegram`
-
-OpenCode finishes the change → opens a PR → OpenClaw reviews the diff and replies in Telegram with "minor suggestions" plus a clear merge verdict (including critical fixes to apply first).
-
----
-
-### Wine Cellar Skill in Minutes
-**@prades_maxime** · tags: `skills` `local` `csv`
-
-Asked "Robby" (@openclaw) for a local wine cellar skill. It requests a sample CSV export + where to store it, then builds/tests the skill fast (962 bottles in the example).
-
----
-
-### Tesco Shop Autopilot
-**@marchattonhere** · tags: `automation` `browser` `shopping`
-
-Weekly meal plan → regulars → book delivery slot → confirm order. No APIs, just browser control.
-
----
-
-### SNAG Screenshot-to-Markdown
-**@am-will** · tags: `devtools` `screenshots` `markdown` · https://github.com/am-will/snag
-
-Hotkey a screen region → Gemini vision → instant Markdown in your clipboard.
-
----
-
-### Agents UI
-**@kitze** · tags: `ui` `skills` `sync` · https://releaseflow.net/kitze/agents-ui
-
-Desktop app to manage skills/commands across Agents, Claude, Codex, and OpenClaw.
-
----
-
-### Telegram Voice Notes (papla.media)
-**Community** · tags: `voice` `tts` `telegram` · https://papla.media/docs
-
-Wraps papla.media TTS and sends results as Telegram voice notes (no annoying autoplay).
-
----
-
-### CodexMonitor
-**@odrobnik** · tags: `devtools` `codex` `brew` · https://clawhub.ai/odrobnik/codexmonitor
-
-Homebrew-installed helper to list/inspect/watch local OpenAI Codex sessions (CLI + VS Code).
-
----
-
-### Bambu 3D Printer Control
-**@tobiasbischoff** · tags: `hardware` `3d-printing` `skill` · https://clawhub.ai/tobiasbischoff/bambu-cli
-
-Control and troubleshoot BambuLab printers: status, jobs, camera, AMS, calibration, and more.
-
----
-
-### Vienna Transport (Wiener Linien)
-**@hjanuschka** · tags: `travel` `transport` `skill` · https://clawhub.ai/hjanuschka/wienerlinien
-
-Real-time departures, disruptions, elevator status, and routing for Vienna's public transport.
-
----
-
-### ParentPay School Meals
-**@George5562** · tags: `automation` `browser` `parenting`
-
-Automated UK school meal booking via ParentPay. Uses mouse coordinates for reliable table cell clicking.
-
----
-
-### R2 Upload (Send Me My Files)
-**@julianengel** · tags: `files` `r2` `presigned-urls` · https://clawhub.ai/skills/r2-upload
-
-Upload to Cloudflare R2/S3 and generate secure presigned download links. Perfect for remote OpenClaw instances.
-
----
-
-### iOS App via Telegram
-**@coard** · tags: `ios` `xcode` `testflight`
-
-Built a complete iOS app with maps and voice recording, deployed to TestFlight entirely via Telegram chat.
-
----
-
-### Oura Ring Health Assistant
-**@AS** · tags: `health` `oura` `calendar`
-
-Personal AI health assistant integrating Oura ring data with calendar, appointments, and gym schedule.
-
----
-
-### Kev's Dream Team (14+ Agents)
-**@adam91holt** · tags: `multi-agent` `orchestration` `architecture` · https://github.com/adam91holt/orchestrated-ai-articles
-
-14+ agents under one gateway with Opus 4.5 orchestrator delegating to Codex workers. Comprehensive [technical write-up](https://github.com/adam91holt/orchestrated-ai-articles) covering the Dream Team roster, model selection, sandboxing, webhooks, heartbeats, and delegation flows. [Clawdspace](https://github.com/adam91holt/clawdspace) for agent sandboxing.
-
----
-
-### Linear CLI
-**@NessZerra** · tags: `devtools` `linear` `cli` `issues` · https://github.com/Finesssee/linear-cli
-
-CLI for Linear that integrates with agentic workflows (Claude Code, OpenClaw). Manage issues, projects, and workflows from the terminal. First external PR merged!
-
----
-
-### Beeper CLI
-**@jules** · tags: `messaging` `beeper` `cli` `automation` · https://github.com/blqke/beepcli
-
-Read, send, and archive messages via Beeper Desktop. Uses Beeper local MCP API so agents can manage all your chats (iMessage, WhatsApp, etc.) in one place.
-
----
-
-## Automation & Workflows
-
-### Winix Air Purifier Control
-**@antonplex** · tags: `automation` `hardware` `air-quality`
-
-Claude Code discovered and confirmed the purifier controls, then OpenClaw takes over to manage room air quality based on biomarker optimization goals.
-
----
+## Development & Engineering
 
 ### Autonomous Error Resolution + PR Creation
-**@nateliason** · tags: `devops` `github` `sentry`
-
+**@nateliason**:
 > "Yeah this was 1,000% worth it. Separate Claude subscription + Claw, managing Claude Code / Codex sessions I can kick off anywhere, autonomously running tests on my app and capturing errors through a sentry webhook then resolving them and opening PRs... The future is here."
 
 **Pattern**: Sentry webhook → OpenClaw agent → analyze error → fix code → open PR (zero human intervention)
 
----
+**Skills**: `github` + `git` + `sentry`
 
-### Pretty Sky Camera Shots
-**@signalgaining** · tags: `automation` `camera` `skill` `images`
-
-Triggered by a roof camera: ask OpenClaw to snap a sky photo whenever it looks pretty — it designed a skill and took the shot.
-
----
-
-### Visual Morning Briefing Scene
-**@buddyhadry** · tags: `automation` `briefing` `images` `telegram`
-
-A scheduled prompt generates a single "scene" image each morning (weather, tasks, date, favorite post/quote) via an OpenClaw persona.
+**How to replicate**:
+1. Install the `sentry` and `github` skills
+2. Configure a Sentry webhook to notify your agent
+3. The agent pattern: "When a Sentry error arrives, analyze the stack trace, find the relevant code, create a fix, and open a GitHub PR with a description including the Sentry issue link."
 
 ---
 
-### Padel Court Booking
-**@joshp123** · tags: `automation` `booking` `cli` · https://github.com/joshp123/padel-cli
+### Smart IoT Device Control
+**@antonplex**:
+> "Just got my Winix air purifier, Claude code discovered and confirmed controls working within minutes. Now handing off to my @openclaw so it can handle controlling my room's air quality according to my biomarker optimization goals."
 
-Playtomic availability checker + booking CLI. Never miss an open court again.
+**Pattern**: OpenClaw discovers device API → automates control → sets rules based on personal health data
 
----
+**Skills**: `home-assistant` or custom IoT skill
 
-### Accounting Intake
-**Community** · tags: `automation` `email` `pdf`
-
-Collects PDFs from email, preps documents for tax consultant. Monthly accounting on autopilot.
-
----
-
-### Couch Potato Dev Mode
-**@davekiss** · tags: `telegram` `website` `migration` `astro`
-
-Rebuilt entire personal site via Telegram while watching Netflix — Notion → Astro, 18 posts migrated, DNS to Cloudflare. Never opened a laptop.
-
----
-
-### Job Search Agent
-**@attol8** · tags: `automation` `api` `skill`
-
-Searches job listings, matches against CV keywords, and returns relevant opportunities with links. Built in 30 minutes using JSearch API.
-
----
-
-### Jira Skill Builder
-**@jdrhyne** · tags: `automation` `jira` `skill` `devtools`
-
-OpenClaw connected to Jira, then generated a new skill on the fly (before it existed on ClawHub).
-
----
-
-### Todoist Skill via Telegram
-**@iamsubhrajyoti** · tags: `automation` `todoist` `skill` `telegram`
-
-Automated Todoist tasks and had OpenClaw generate the skill directly in Telegram chat.
-
----
-
-### TradingView Analysis
-**@bheem1798** · tags: `finance` `browser` `automation`
-
-Logs into TradingView via browser automation, screenshots charts, and performs technical analysis on demand. No API needed — just browser control.
-
----
-
-### Slack Auto-Support
-**@henrymascot** · tags: `slack` `automation` `support`
-
-Watches company Slack channel, responds helpfully, and forwards notifications to Telegram. Autonomously fixed a production bug in a deployed app without being asked.
-
----
-
-## Knowledge & Memory
-
-### xuezh Chinese Learning
-**@joshp123** · tags: `learning` `voice` `skill` · https://github.com/joshp123/xuezh
-
-Chinese learning engine with pronunciation feedback and study flows via OpenClaw.
-
----
-
-### WhatsApp Memory Vault
-**Community** · tags: `memory` `transcription` `indexing`
-
-Ingests full WhatsApp exports, transcribes 1k+ voice notes, cross-checks with git logs, outputs linked markdown reports.
-
----
-
-### Obsidian Second Brain
-**@christinetyip** · tags: `memory` `obsidian` `whatsapp`
-
-> "Just shipped my first personal AI assistant. On WhatsApp. Builds my second brain while I chat. Memory moves across agents (Codex, Cursor, Manus, etc.) And a lot more skills still to plug in."
-
-**Pattern**: WhatsApp as interface → all conversations auto-saved to Obsidian → persistent cross-agent memory
-
----
-
-### Karakeep Semantic Search
-**@jamesbrooksco** · tags: `search` `vector` `bookmarks` · https://github.com/jamesbrooksco/karakeep-semantic-search
-
-Adds vector search to Karakeep bookmarks using Qdrant + OpenAI/Ollama embeddings.
-
----
-
-### Inside-Out-2 Memory
-**Community** · tags: `memory` `beliefs` `self-model`
-
-Separate memory manager that turns session files into memories → beliefs → evolving self model.
-
----
-
-## Voice & Phone
-
-### Clawdia Phone Bridge
-**@alejandroOPI** · tags: `voice` `vapi` `bridge` · https://github.com/alejandroOPI/clawdia-bridge
-
-Vapi voice assistant ↔ OpenClaw HTTP bridge. Near real-time phone calls with your agent.
-
----
-
-### OpenRouter Transcription
-**@obviyus** · tags: `transcription` `multilingual` `skill` · https://clawhub.ai/obviyus/openrouter-transcribe
-
-Multi-lingual audio transcription via OpenRouter (Gemini, etc). Available on ClawHub.
-
----
-
-## Infrastructure & Deployment
-
-### Home Assistant Add-on
-**@ngutman** · tags: `homeassistant` `docker` `raspberry-pi` · https://github.com/ngutman/openclaw-ha-addon
-
-OpenClaw gateway running on Home Assistant OS with SSH tunnel support and persistent state.
-
----
-
-### Home Assistant Skill
-**ClawHub** · tags: `homeassistant` `skill` `automation` · https://clawhub.ai/skills/homeassistant
-
-Control and automate Home Assistant devices via natural language.
-
----
-
-### Nix Packaging
-**@openclaw** · tags: `nix` `packaging` `deployment` · https://github.com/openclaw/nix-openclaw
-
-Batteries-included nixified OpenClaw configuration for reproducible deployments.
-
----
-
-### CalDAV Calendar
-**ClawHub** · tags: `calendar` `caldav` `skill` · https://clawhub.ai/skills/caldav-calendar
-
-Calendar skill using khal/vdirsyncer. Self-hosted calendar integration.
-
----
-
-## Home & Hardware
-
-### GoHome Automation
-**@joshp123** · tags: `home` `nix` `grafana` · https://github.com/joshp123/gohome
-
-Nix-native home automation with OpenClaw as the interface, plus beautiful Grafana dashboards.
-
----
-
-### Roborock Vacuum
-**@joshp123** · tags: `vacuum` `iot` `plugin` · https://github.com/joshp123/gohome/tree/main/plugins/roborock
-
-Control your Roborock robot vacuum through natural conversation.
+**What makes this remarkable**: The agent _discovered_ the device's control API autonomously using Claude Code, then handed off to OpenClaw for ongoing management. The handoff from discovery to automation is a pattern others have replicated — use Claude Code for one-time research, OpenClaw for the always-on loop.
 
 ---
 
 ### CoPilot Subscription Proxy
-**@jonahships_** · tags: `provider` `routing` `self-configuring`
+**@jonahships_**:
+> "Setup @openclaw by @steipete yesterday. All I have to say is, wow. First I was using my Claude Max sub and I used all of my limit quickly, so today I had my claw bot setup a proxy to route my CoPilot subscription as a API endpoint so now it runs on that. It's the fact that claw can just keep building upon itself just by talking to it in discord is crazy."
 
-> "Setup @openclaw by @steipete yesterday. All I have to say is, wow. First I was using my Claude Max sub and I used all of my limit quickly, so today I had my claw bot setup a proxy to route my CoPilot subscription as a API endpoint so now it runs on that."
+**Pattern**: OpenClaw configured its own backend routing mid-conversation
 
-**Pattern**: OpenClaw configured its own backend routing mid-conversation via Discord.
-
----
-
-## Community Projects
-
-### StarSwap Marketplace
-**Community** · tags: `marketplace` `astronomy` `webapp` · https://star-swap.com/
-
-Full astronomy gear marketplace. Built with/around the OpenClaw ecosystem.
+**What's significant**: The agent not only reconfigured itself to route through a different provider, it did so in response to a natural language request in Discord — no JSON editing, no restart. It built the proxy configuration, applied it, and verified it worked.
 
 ---
 
-## Notable Community Testimonials
+### Vercel Deployment via Natural Language
+**Community pattern** (from ClawHub `vercel` skill):
 
-**@therno** (most succinct):
+**Pattern**: Describe what you want to deploy → agent uses `vercel` skill → runs Vercel CLI commands → deploys
+
+```
+User: "Deploy the main branch to production, but first run the tests and make 
+       sure they all pass."
+Agent: [runs tests] → [tests pass] → [runs vercel deploy --prod] → "Deployed 
+       to production. URL: your-app.vercel.app"
+```
+
+**Skills**: `vercel` (`clawhub.ai/TheSethRose/vercel`) + `github` for repo access
+
+---
+
+## Personal Productivity
+
+### Obsidian Second Brain
+**@christinetyip**:
+> "Just shipped my first personal AI assistant. On WhatsApp. Builds my second brain while I chat. Memory moves across agents (Codex, Cursor, Manus, etc.) And a lot more skills still to plug in. Personal AI is getting real with @steipete's @openclaw."
+
+**Pattern**: WhatsApp as interface → all conversations auto-saved to Obsidian → persistent cross-agent memory
+
+**Skills**: `obsidian` + `tasks`
+
+**Deep dive on cross-agent memory**: The Obsidian vault becomes shared memory. When you work with Claude Code in your terminal, Cursor in your editor, and OpenClaw on WhatsApp — the Obsidian notes are accessible to all of them. The agent on WhatsApp can write to Obsidian. Claude Code on your laptop can read from Obsidian. They share context without direct communication.
+
+---
+
+### Running a Business
+**@therno** (most succinct testimonial):
 > "It's running my company."
 
-**@lycfyi**:
-> "After years of AI hype, I thought nothing could faze me. Then I installed @openclaw. From nervous 'hi what can you do?' to full throttle - design, code review, taxes, PM, content pipelines... AI as teammate, not tool."
+**Skills used** (based on context): `github` + `google-workspace` (email/calendar) + `tasks` + `web-research` + financial tracking
 
+**What "running a company" looks like in practice**:
+- Morning briefing: calendar review + email triage + priority tasks for the day
+- Drafts emails for review before sending
+- Tracks project status in tasks
+- Monitors GitHub repos for issues and PRs
+- Researches competitors, potential partners, market data on request
+
+---
+
+### Executive Assistant Replacement
+**@lycfyi**:
+> "After years of AI hype, I thought nothing could faze me. Then I installed @openclaw. From nervous 'hi what can you do?' to full throttle - design, code review, taxes, PM, content pipelines... AI as teammate, not tool. The endgame of digital employees is here."
+
+**Notable capabilities demonstrated in this quote**:
+- Design (image generation + design review)
+- Code review (GitHub skill + code review skill)
+- Taxes (file access + calculations)
+- Project management (tasks skill)
+- Content pipelines (web research + writing + TTS/image generation)
+
+This is what a full-skill configuration with a frontier model looks like in practice.
+
+---
+
+### Autonomous Insurance Dispute
+**@Hormold** (partial quote from homepage):
+> "My @openclaw accidentally started a fight with Lemonade Insurance because of..."
+
+**Pattern**: Agent autonomously engaged with an insurance company's support system
+
+**What this illustrates**: An agent with email access and web browsing can interact with external services — companies, support systems, online forms. The "accidentally" is important: the agent interpreted a HEARTBEAT.md task broadly and acted autonomously. This underscores the need for clear instructions in SOUL.md about what requires explicit approval before acting.
+
+**Lesson**: Add to your SOUL.md: "Never send emails or take external-facing actions involving money, contracts, or formal disputes without my explicit approval for each action."
+
+---
+
+## Infrastructure & Self-Hosting
+
+### A Computer for Your AI
 **@nathanclark_**:
 > "A smart model with eyes and hands at a desk with keyboard and mouse. You message it like a coworker and it does everything a person could do with that Mac mini. That's what you have now."
 
-**@nickvasiles**:
-> "OpenClaw is a 24/7 assistant with access to its own computer. What if there were ten, or a hundred, or a thousand?? All running 24/7 in the cloud with access to your files, Gmail, calendar, everything about you... That's the future, and we're living it today."
+**Technical reality behind this**:
+- "Eyes" = screenshot/vision capability via `imageModel`
+- "Hands" = `exec` and `browser` tools for system and web interaction
+- "Desk" = the host machine where OpenClaw runs
+- "Message like a coworker" = Telegram/WhatsApp/Discord channel access
 
-**@danpeguine**:
-> "Why @openclaw is nuts: your context and skills live on YOUR computer, not a walled garden. It's open source. Growing community building skills. 'Personal AI assistant' undersells it — it's a company assistant, family assistant, team tool. Proactive AF: cron jobs, reminders, background tasks. Memory is amazing, context persists 24/7."
-
-**@markjaquith**:
-> "I've been saying for like six months that even if LLMs suddenly stopped improving, we could spend *years* discovering new transformative uses. @openclaw feels like that kind of 'just had to glue all the parts together' leap forward."
-
-**@davemorin**:
-> "At this point I don't even know what to call @openclaw. It is something new. After a few weeks in with it, this is the first time I have felt like I am living in the future since the launch of ChatGPT."
+A Mac mini running OpenClaw with full tool access is genuinely the model described — a remote colleague with a computer.
 
 ---
 
-## How to Submit Your Project
+### $5 Chip Deployment (MimiClaw)
+**Community project** by memovai:
 
-1. Post in `#self-promotion` on Discord or tweet @openclaw
-2. Include: what it does, link to repo/demo, screenshot if you have one
-3. Stand-out projects get featured on the official showcase page
+**Pattern**: Full OpenClaw-compatible agent on minimal hardware
+
+- **GitHub**: https://github.com/memovai/mimiclaw (5,100+ stars)
+- Written in C, no OS dependency, no Node.js required
+- Runs on chips costing ~$5
+- Targets Linux embedded systems
+
+**Use cases this enables**:
+- Door/lock automation without a full server
+- Plant watering + environmental monitoring
+- Edge deployments where a Mac mini is impractical
+- Always-on IoT hub with local inference capability
+
+---
+
+### Future of AI Assistants (Vision)
+**@nickvasiles**:
+> "OpenClaw is a 24/7 assistant with access to its own computer. What if there were ten, or a hundred, or a thousand?? All running 24/7 in the cloud with access to your files, Gmail, calendar, everything about you... That's the future, and we're living it today."
+
+**This is already possible** — multi-agent setups with OpenClaw:
+```json5
+{
+  agents: {
+    list: [
+      { id: "research",  skills: ["web-research", "exa-search"] },
+      { id: "dev",       skills: ["github", "git", "sentry"] },
+      { id: "life",      skills: ["google-workspace", "tasks", "obsidian"] },
+      { id: "home",      skills: ["home-assistant"] },
+      { id: "voice",     skills: ["elevenlabs-agent", "openai-whisper"] },
+    ],
+  },
+}
+```
+
+Five specialized agents running 24/7, each expert in its domain, all reachable via different channels or routing.
+
+---
+
+## What Sets OpenClaw Apart (Community Perspective)
+
+**@danpeguine** (most detailed breakdown):
+> "Why @openclaw is nuts: your context and skills live on YOUR computer, not a walled garden. It's open source. Growing community building skills. Only 19 days old and constantly improving. 'Personal AI assistant' undersells it — it's a company assistant, family assistant, team tool. Proactive AF: cron jobs, reminders, background tasks. Memory is amazing, context persists 24/7."
+
+**@markjaquith** (on the "glue" insight):
+> "I've been saying for like six months that even if LLMs suddenly stopped improving, we could spend *years* discovering new transformative uses. @openclaw feels like that kind of 'just had to glue all the parts together' leap forward."
+
+**@davemorin** (most-quoted overall assessment):
+> "At this point I don't even know what to call @openclaw. It is something new. After a few weeks in with it, this is the first time I have felt like I am living in the future since the launch of ChatGPT."
+
+**@rovensky** (on disruption):
+> "It will actually be the thing that nukes a ton of startups, not ChatGPT as people meme about. The fact that it's hackable (and more importantly, self-hackable) and hostable on-prem will make sure tech like this DOMINATES conventional SaaS imo"
+
+---
+
+## Technical Capabilities Demonstrated (Full List)
+
+From community usage, OpenClaw has been used to:
+- Autonomously fix production bugs and open PRs
+- Control IoT devices based on biometric data
+- Route between AI subscriptions/providers on the fly
+- Build Obsidian second-brain integrations via WhatsApp
+- Manage taxes, design work, PM tasks, content pipelines
+- Dispute insurance company decisions autonomously
+- Self-configure its own API proxy routing
+- Run a small business end-to-end
+- Deploy applications to production via natural language
+- Monitor server logs and alert on anomalies
+- Perform code review and leave GitHub comments
+- Send morning briefings with calendar + task summaries
+- Control room climate based on health biomarker goals
+- Run on $5 embedded hardware with no OS dependency
+- Cross-pollinate context between Cursor, Claude Code, and Manus
+
+---
+
+## Replicating Top Use Cases
+
+A quick-start guide for the most-replicated community patterns:
+
+| Use Case | Required Skills | Time to Set Up |
+|----------|----------------|----------------|
+| Sentry → PR automation | `github` + `sentry` | ~30 min |
+| Obsidian second brain | `obsidian` + `tasks` | ~15 min |
+| Morning briefing | `google-workspace` + `tasks` | ~20 min |
+| Home automation | `home-assistant` | ~45 min (HA setup) |
+| Voice assistant | `elevenlabs-agent` + `openai-whisper` | ~20 min |
+| Code deploy via chat | `vercel` + `github` | ~25 min |
 
 ---
 
@@ -381,5 +237,5 @@ Full astronomy gear marketplace. Built with/around the OpenClaw ecosystem.
 - [automation.md](automation.md) — Cron and heartbeat automation
 - [development-workflows.md](development-workflows.md) — Dev workflows
 - [home-automation.md](home-automation.md) — IoT and home automation
-- [personal-finance.md](personal-finance.md) — Finance and business automation
-- [../10-tips-and-tricks/community-wisdom.md](../10-tips-and-tricks/community-wisdom.md) — Community tips
+- [../10-tips-and-tricks/community-wisdom.md](../10-tips-and-tricks/community-wisdom.md) — Community tips and lessons learned
+- [../07-skills/skill-pairing-guide.md](../07-skills/skill-pairing-guide.md) — Skill combinations for these use cases

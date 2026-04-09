@@ -1,6 +1,6 @@
 # Prompt Injection Defense
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-09 (Cycle 17 — corrected sandbox config block; replaced `enabled: true` with `mode: "all"` and `workspaceAccess: "none"`)
 **Confidence**: Verified + Community-reported
 **Sources**:
 - https://docs.openclaw.ai/gateway/security (referenced)
@@ -135,7 +135,7 @@ When processing content from untrusted sources, use sandboxed run mode:
     list: [
       {
         id: "document-processor",
-        sandbox: { enabled: true },        // sandboxed runs
+        sandbox: { mode: "all", workspaceAccess: "none" },  // sandboxed, no workspace access
         tools: {
           deny: ["exec", "apply_patch"],   // no file writes or shell
         },

@@ -1,9 +1,9 @@
 # Architecture Overview
 
-**Last Updated**: 2026-04-06 (Session 5 — wire protocol, nodes/WebChat, pairing details added from official architecture doc)
+**Last Updated**: 2026-04-08
 **Confidence**: Verified
 **Sources**:
-- https://docs.openclaw.ai/concepts/architecture (primary — scraped directly)
+- https://docs.openclaw.ai/concepts/architecture (live scrape 2026-04-08)
 - https://github.com/openclaw/openclaw (README)
 - https://docs.openclaw.ai/help/faq
 - https://docs.openclaw.ai/concepts/multi-agent
@@ -170,62 +170,6 @@ Each agent is isolated. Different personas, skills, models, workspaces.
 
 ---
 
-## Components: Clients, Nodes, and WebChat
-
-### Clients (macOS App / CLI / Web Admin)
-
-Control-plane clients connect to the Gateway over **WebSocket** (`ws://127.0.0.1:18789`):
-- One WS connection per client
-- Send requests: `health`, `status`, `send`, `agent`, `system-presence`
-- Subscribe to events: `tick`, `agent`, `presence`, `shutdown`
-
-### Nodes (macOS / iOS / Android / Headless)
-
-Nodes also connect over WebSocket but declare `role: node` with explicit capabilities and commands:
-- Provide a device identity in `connect`; pairing is device-based
-- Expose device-level commands: `canvas.*`, `camera.*`, `screen.record`, `location.get`
-- Used for mobile control planes, remote machines, and IoT integrations
-
-### WebChat
-
-A static UI served by the Gateway at `http://127.0.0.1:18789`. Uses the same Gateway WS API for chat history and sends. In remote setups, connects through the same SSH/Tailscale tunnel as other clients.
-
----
-
-## Wire Protocol
-
-The Gateway uses a typed WebSocket protocol:
-
-- **Transport**: WebSocket, text frames with JSON payloads
-- **First frame**: must be `connect`
-- **After handshake**:
-  - Requests: `{type:"req", id, method, params}` → `{type:"res", id, ok, payload|error}`
-  - Events: `{type:"event", event, payload, seq?, stateVersion?}`
-- **Auth**: `connect.params.auth.token` or `connect.params.auth.password` (shared secret). Tailscale Serve and `trusted-proxy` modes satisfy auth from request headers.
-- **Idempotency**: side-effecting methods (`send`, `agent`) require idempotency keys for safe retries
-- **Protocol typed**: TypeBox schemas → JSON Schema → Swift model codegen
-
----
-
-## Pairing and Device Trust
-
-All clients and nodes include a **device identity** on `connect`:
-- New device IDs require pairing approval
-- The Gateway issues a **device token** for subsequent connects
-- Direct loopback connects can be auto-approved (same-host UX)
-- **Tailnet and LAN connects** — including same-host tailnet binds — still require explicit pairing approval
-- Signature payload `v3` binds `platform` + `deviceFamily`; the gateway pins paired metadata and requires re-pairing for metadata changes
-
----
-
-## Canvas and A2UI
-
-The Gateway HTTP server hosts two special surfaces on the same port (18789):
-- `/__openclaw__/canvas/` — agent-editable HTML/CSS/JS for rich output
-- `/__openclaw__/a2ui/` — Agent-to-UI host for structured UI components
-
----
-
 ## Control UI (Dashboard)
 
 OpenClaw ships with a web-based dashboard at `http://localhost:18789`. It shows:
@@ -240,6 +184,92 @@ openclaw dashboard    # open in browser
 ```
 
 The dashboard can be replaced with a custom build (`gateway.controlUi.root`).
+
+---
+
+## WebSocket Wire Protocol
+
+The Gateway exposes a WebSocket API used by the Control UI, CLI, companion apps (macOS/iOS/Android), and automation clients.
+
+### Frame Format
+
+**Requests** (client → server):
+```json
+{
+  "type": "req",
+  "id": "unique-request-id",
+  "method": "agent.run",
+  "params": { ... }
+}
+```
+
+**Responses** (server → client):
+```json
+{
+  "type": "res",
+  "id": "unique-request-id",
+  "result": { ... }
+}
+```
+
+**Server-pushed events** (no reply required):
+```json
+{
+  "type": "event",
+  "event": "agent.output",
+  "payload": { ... },
+  "seq": 42,
+  "stateVersion": "v3"
+}
+```
+
+### Event Types
+
+| Event | Description |
+|-------|-------------|
+| `agent` | Agent execution events (start, output, complete) |
+| `chat` | Chat message events |
+| `presence` | Connection presence updates |
+| `health` | Gateway health status |
+| `heartbeat` | Heartbeat execution events |
+| `cron` | Cron job execution events |
+
+### Connection Handshake
+
+1. Client establishes WebSocket connection
+2. **First frame must be `connect`** — non-JSON or non-compliant frames trigger hard closure
+3. Handshake includes: device identity, optional challenge signing, auth token (or trusted proxy headers)
+4. `connect.challenge` nonce must be signed by all non-loopback connections
+5. Local loopback connections can auto-approve for convenience
+
+### Request Lifecycle (Agent Runs)
+
+1. Client submits agent request
+2. Server responds: `status: "accepted"` with `runId`
+3. Server streams execution events as the agent runs
+4. Final response includes: execution status + summary
+
+### Idempotency
+
+Side-effecting methods require idempotency keys for safe retries. Include in `params.idempotencyKey`.
+
+### Node Devices
+
+macOS/iOS/Android companions connect as `role: node` with explicit capability declarations:
+- Canvas manipulation
+- Camera access
+- Screen recording
+- Location services
+- Voice wake detection
+
+### Trust Levels
+
+| Connection Source | Trust Level | Auto-Approve? |
+|-----------------|-------------|---------------|
+| Loopback (127.0.0.1) | Trusted | Yes (for convenience) |
+| Tailnet (Tailscale) | Requires approval | No |
+| LAN | Requires approval | No |
+| Remote | Requires approval + challenge signing | No |
 
 ---
 

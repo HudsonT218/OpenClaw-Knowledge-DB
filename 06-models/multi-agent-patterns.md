@@ -1,6 +1,6 @@
 # Multi-Agent Architecture Patterns
 
-**Last Updated**: 2026-04-06
+**Last Updated**: 2026-04-09 (Cycle 17 — corrected 3 sandbox config blocks; old mode/filesystem/network fields replaced with mode/workspaceAccess/docker.network)
 **Confidence**: Verified (config syntax, routing rules) + Community-reported (pattern names and use cases)
 **Sources**:
 - https://docs.openclaw.ai/concepts/multi-agent
@@ -106,9 +106,9 @@ Each agent is a specialist. Route specific tasks to the right expert.
         skills: ["github", "git", "code-review"],
         tools: { allow: ["exec", "apply_patch", "web_search"] },
         sandbox: {
-          enabled: true,
-          mode: "strict",
-          filesystem: "workspace-only",
+          mode: "all",
+          workspaceAccess: "rw",
+          docker: { network: "none" },
         },
       },
       {
@@ -147,7 +147,7 @@ One fully trusted agent for you, one minimal agent for external users.
         dmPolicy: "pairing",  // only you
         tools: {},            // no restrictions
         skills: ["github", "obsidian", "home-assistant", "calendar"],
-        sandbox: { enabled: false },
+        sandbox: { mode: "off" },
       },
       {
         id: "public",
@@ -157,10 +157,9 @@ One fully trusted agent for you, one minimal agent for external users.
         },
         skills: ["weather", "web-research"],  // minimal, safe skills
         sandbox: {
-          enabled: true,
-          mode: "strict",
-          filesystem: "none",
-          network: "outbound-only",
+          mode: "all",
+          workspaceAccess: "none",
+          docker: { network: "none" },
         },
       },
     ],
@@ -246,7 +245,7 @@ One "orchestrator" agent that spawns task-specific subagents.
         id: "executor",
         tools: { allow: ["exec", "apply_patch", "web_search"] },
         model: { primary: "anthropic/claude-sonnet-4-6" },
-        sandbox: { enabled: true, mode: "strict" },
+        sandbox: { mode: "all", workspaceAccess: "rw" },
       },
     ],
   },

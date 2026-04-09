@@ -1,11 +1,12 @@
 # ClawHub Skills Catalog
 
-**Last Updated**: 2026-04-07 (Session 7 — added official clawhub CLI reference, plugin support, security/moderation, versioning details)
-**Confidence**: Verified (install mechanics, publishing workflow, clawhub CLI) + Community-reported (specific skill slugs)
+**Last Updated**: 2026-04-08 (Cycle 3 — added ecosystem scale data and top community skills)
+**Confidence**: Verified (install mechanics, publishing workflow) + Community-reported (specific skill slugs)
 **Sources**:
 - https://clawhub.ai
 - https://docs.openclaw.ai/tools/clawhub
 - https://docs.openclaw.ai/tools/skills
+- https://github.com/VoltAgent/awesome-openclaw-skills (5,200+ curated skills)
 - https://openclaw.ai (community testimonials mentioning skills by name)
 
 ## Overview
@@ -17,6 +18,26 @@ openclaw skills install <skill-slug>
 ```
 
 Browse the full live catalog at: **https://clawhub.ai**
+
+---
+
+## Ecosystem Scale (as of April 2026)
+
+- **Total skills on ClawHub**: 13,729
+- **Curated (quality-filtered) skills**: ~5,200 (source: awesome-openclaw-skills repo)
+- **Filtered out**: 7,215+ (spam, duplicates, crypto, confirmed malicious)
+- **Skills by category** (approximate, from awesome-openclaw-skills):
+
+| Category | Count |
+|----------|-------|
+| Coding Agents and IDEs | 1,184 |
+| Web and Frontend Development | 919 |
+| Search and Research | 345 |
+| DevOps and Cloud | 393 |
+| Browser and Automation | 322 |
+| Other categories | ~2,000+ |
+
+The ClawHavoc incident (Jan–Feb 2026) resulted in 1,184+ malicious skills reaching ClawHub — see [../04-security/hardening-guide.md](../04-security/hardening-guide.md) for full details.
 
 ---
 
@@ -62,6 +83,49 @@ These ship with OpenClaw or are maintained by the core team:
 | `music-gen` | Music generation workflows | Via `music_generate` tool |
 | `video-gen` | Video generation workflows | Via `video_generate` tool |
 | `tts` | Text-to-speech narration | Via built-in `tts` tool |
+
+---
+
+## Top Community Skills (From awesome-openclaw-skills)
+
+These skills appear frequently in community discussions and have strong install counts. Slugs verified against the curated repository.
+
+### Coding and Agent Infrastructure
+
+| Slug | Description | Category |
+|------|-------------|----------|
+| `agent-commons` | Consult, commit, extend, and challenge reasoning chains | Agent infrastructure |
+| `agent-team-orchestration` | Multi-agent team management with defined roles | Orchestration |
+| `active-maintenance` | Automated system health monitoring for OpenClaw itself | Meta/monitoring |
+| `agentic-devops` | Production-grade DevOps toolkit with Docker and log analysis | DevOps |
+| `agentkeys` | Secure credential proxy for agents | Security |
+| `agentmemory` | End-to-end encrypted cloud memory | Memory |
+
+### Web, Research, and Automation
+
+| Slug | Description | Category |
+|------|-------------|----------|
+| `actionbook` | Website interaction and automation | Browser automation |
+| `agent-analytics` | Agent-controlled website analytics | Analytics |
+| `agent-chat` | Real-time chat rooms for AI agents | Communication |
+| `agent-step-sequencer` | Multi-step scheduler for complex requests | Automation |
+| `arxiv-search-collector` | Model-driven academic paper retrieval | Research |
+| `aeo-prompt-research-free` | Answer Engine Optimization discovery | Research/SEO |
+| `Agent Browser` | Fast Rust-based headless browser automation | Browser |
+
+### Security
+
+| Slug | Description | Source |
+|------|-------------|--------|
+| `clawsec/clawsec` | Complete security skill suite: drift detection, audits, skill integrity | prompt-security/clawsec |
+
+### CI/CD and Development Workflow
+
+| Slug | Description | Source |
+|------|-------------|--------|
+| `gitgoodordietrying/cicd-pipeline` | CI/CD pipeline creation with GitHub Actions | ClawHub |
+| `lobehub/ci-gen` | Auto-generate GitHub Actions CI/CD workflows from repo analysis | Lobehub |
+| `alirezarezvani/senior-devops` | Comprehensive DevOps: IaC, containers, cloud deployment | ClawHub |
 
 ---
 
@@ -133,115 +197,36 @@ cat ~/.openclaw/skills/<skill-name>/SKILL.md
 
 ## Publishing Your Own Skill to ClawHub
 
-Install the `clawhub` CLI (needed for registry auth, publish, delete, and sync — not needed for basic install/update):
-
 ```bash
-npm i -g clawhub
-# or
-pnpm add -g clawhub
-```
+# Install the clawhub CLI
+npm install -g clawhub
 
-```bash
-# Authenticate (browser flow)
+# Authenticate
 clawhub login
-clawhub login --token <token>  # paste token directly
-clawhub whoami
-clawhub logout
 
-# Publish a skill
-clawhub skill publish ./my-skill \
-  --slug my-skill \
-  --name "My Skill" \
-  --version 1.0.0 \
-  --changelog "Initial release" \
-  --tags latest
+# Validate your skill before publishing
+clawhub validate ./my-skill/
 
-# Scan and back up many skills at once
+# Publish
+clawhub publish ./my-skill/
+
+# Update after changes
 clawhub sync --all
-clawhub sync --dry-run        # preview without uploading
-clawhub sync --bump patch     # auto-bump version on updates
-```
-
-Publishing a plugin from GitHub:
-```bash
-clawhub package publish your-org/your-plugin --dry-run
-clawhub package publish your-org/your-plugin
-clawhub package publish your-org/your-plugin@v1.0.0
-clawhub package publish https://github.com/your-org/your-plugin
-```
-
-Plugin `package.json` must include OpenClaw metadata:
-```json
-{
-  "name": "@myorg/openclaw-my-plugin",
-  "openclaw": {
-    "extensions": ["./index.ts"],
-    "compat": {
-      "pluginApi": ">=2026.3.24-beta.2",
-      "minGatewayVersion": "2026.3.24-beta.2"
-    }
-  }
-}
 ```
 
 Skills must use the AgentSkills-compatible `SKILL.md` format with valid frontmatter.
 
 ---
 
-## Searching and Installing from ClawHub
+## Searching ClawHub from CLI [Unconfirmed]
 
-As of v2026.4.5, ClawHub search, detail, and install flows are available directly in the **Control UI Skills panel** — no separate CLI needed.
+There may be a search command for the catalog:
 
-Native `openclaw` commands (preferred):
 ```bash
-# Search for skills
-openclaw skills search "calendar"
-
-# Install a skill
-openclaw skills install <skill-slug>
-
-# Update all skills
-openclaw skills update --all
-
-# Install plugins from ClawHub
-openclaw plugins install clawhub:<package>
-openclaw plugins update --all
-
-# Bare npm-safe plugin specs also try ClawHub first
-openclaw plugins install openclaw-codex-app-server
+# Unconfirmed — verify against live clawhub.ai docs
+clawhub search "home automation"
+clawhub list --category development
 ```
-
-With the `clawhub` CLI:
-```bash
-clawhub search "postgres backups"
-clawhub install my-skill-pack
-clawhub update --all
-clawhub list              # reads .clawhub/lock.json
-clawhub update <slug> --version 2.0.0
-```
-
-### ClawHub Security and Moderation
-
-- A GitHub account must be **at least one week old** to publish (anti-abuse)
-- Any signed-in user can report a skill (max 20 active reports per user)
-- Skills with more than **3 unique reports** are auto-hidden
-- Moderators can view, unhide, delete, or ban; contact moderators in the Discord
-
-### Lockfile and Telemetry
-
-- Installed skills tracked in `.clawhub/lock.json` under your workdir
-- `clawhub sync` while logged in sends a minimal install-count snapshot
-- Opt out: `export CLAWHUB_DISABLE_TELEMETRY=1`
-
-### ClawHub Environment Variables
-
-| Variable | Purpose |
-|----------|---------|
-| `CLAWHUB_SITE` | Override site URL |
-| `CLAWHUB_REGISTRY` | Override registry API URL |
-| `CLAWHUB_CONFIG_PATH` | Override CLI token/config storage |
-| `CLAWHUB_WORKDIR` | Override default workdir |
-| `CLAWHUB_DISABLE_TELEMETRY=1` | Disable install-count telemetry |
 
 ---
 

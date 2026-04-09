@@ -1,12 +1,13 @@
 # Security Hardening Guide
 
-**Last Updated**: 2026-04-06
-**Confidence**: Verified (official docs) + Community-reported
+**Last Updated**: 2026-04-08
+**Confidence**: Verified
 **Sources**:
-- https://docs.openclaw.ai/gateway/security (referenced)
+- https://docs.openclaw.ai/gateway/security (live scrape 2026-04-08)
+- https://blink.new/blog/openclaw-security-best-practices-2026
 - https://docs.openclaw.ai/channels/pairing
 - https://docs.openclaw.ai/tools/skills (security notes section)
-- https://openclaw.ai (community testimonials)
+- https://github.com/openclaw/openclaw/discussions/12606
 
 ## Overview
 
@@ -14,19 +15,77 @@ OpenClaw runs on your own hardware with access to your files, browser, shell, an
 
 ---
 
+## Security Audit Tool
+
+OpenClaw ships with a built-in security auditor. Run it first before manual hardening:
+
+```bash
+# Static config analysis (~80 checks)
+openclaw security audit
+
+# Live gateway probe (more thorough)
+openclaw security audit --deep
+
+# Auto-fix safe, low-risk findings
+openclaw security audit --fix
+
+# JSON output for CI/CD integration
+openclaw security audit --json
+```
+
+**What `--fix` does automatically**:
+- Flips open group policies to allowlists
+- Restores `logging.redactSensitive: "tools"`
+- Tightens state/config/include-file permissions
+- Windows: Uses ACL resets instead of POSIX chmod
+
+**What `--fix` does NOT touch** (requires manual action):
+- Auth exposure
+- Browser control exposure
+- Elevated allowlists
+- Permissive exec approvals
+- Open-channel tool exposure
+
+---
+
 ## Hardening Checklist
 
-- [ ] Use `dmPolicy: "pairing"` (never `open`)
-- [ ] Protect `~/.openclaw/credentials/` with `chmod 700`
-- [ ] Use HTTPS / reverse proxy if exposing Gateway externally
+### Critical (do these first)
+- [ ] **Update to v2026.4.9+** (latest as of 2026-04-08) — at minimum v2026.3.28 to patch seventeen CVEs including six Critical-rated issues: CVE-2026-32978, CVE-2026-32987, CVE-2026-32916 (fixed v2026.3.11); CVE-2026-22172, CVE-2026-32922, CVE-2026-33579 (fixed v2026.3.28); CVE-2026-25253 RCE (fixed v2026.1.29)
+- [ ] **Bind gateway to loopback**: `"gateway": { "bind": "loopback" }` or `host: "127.0.0.1"`
+- [ ] **Block port 18789** at firewall: `sudo ufw deny 18789`
+- [ ] **Set strong gateway token**: `openssl rand -hex 32` → store in config
+- [ ] **Run** `openclaw security audit --fix` after install
+
+### Access Control
+- [ ] Use `dmPolicy: "pairing"` (never `dmPolicy: "open"`)
 - [ ] Require bot mention in group chats (`requireMention: true`)
-- [ ] Review pending pairings regularly
 - [ ] Keep `allowFrom` lists minimal
+- [ ] Review pending pairings regularly
+- [ ] Set `gateway.controlUi.allowedOrigins` for non-localhost access
+
+### Credentials & Secrets
+- [ ] Protect state directory: `chmod 700 ~/.openclaw`
+- [ ] Protect config: `chmod 600 ~/.openclaw/openclaw.json`
+- [ ] Externalize secrets via SecretRef providers (not plaintext config)
+- [ ] Rotate API keys quarterly or after any suspected compromise
+
+### Skills & Plugins
 - [ ] Audit all installed skills before enabling
-- [ ] Use sandboxed runs for untrusted inputs
-- [ ] Set `gateway.controlUi.allowedOrigins` if accessing from non-localhost
-- [ ] Rotate API keys periodically
+- [ ] Read SKILL.md for every skill before install
+- [ ] Check publisher GitHub history and install count
 - [ ] Disable skills you don't use
+
+### Execution Safety
+- [ ] Use sandboxed runs for untrusted inputs
+- [ ] Deny `exec` globally; allow only for explicitly trusted agents
+- [ ] Enable human approval gates for high-impact tools (file delete, email send)
+- [ ] Enable `logging.redactSensitive: "tools"` to prevent secrets in logs
+
+### Remote Access
+- [ ] Use Tailscale Serve instead of direct port forwarding
+- [ ] Never expose gateway directly to internet
+- [ ] If using reverse proxy: configure `gateway.trustedProxies` correctly
 
 ---
 

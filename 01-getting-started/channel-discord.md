@@ -1,85 +1,87 @@
-# Discord Channel
+# Discord Channel: Setup and Configuration Guide
 
-**Last Updated**: 2026-04-07
-**Confidence**: Verified
+**Last Updated**: 2026-04-09 (Cycle 19 — corrected dmPolicy flat form, guilds keyed-object format)
+**Confidence**: Verified (official docs, Developer Portal steps) + Community-reported (advanced patterns)
 **Sources**:
-- https://docs.openclaw.ai/channels/discord.md
-- https://docs.openclaw.ai/concepts/streaming.md
-- https://docs.openclaw.ai/tools/subagents
-
----
+- https://docs.openclaw.ai/channels/discord
+- https://open-claw.bot/docs/channels/discord/
+- https://open-claw.me/channels/discord
+- https://lumadock.com/tutorials/connect-openclaw-to-discord
+- https://www.stack-junkie.com/blog/openclaw-discord-setup-guide
+- https://cybernews.com/best-web-hosting/run-ai-discord-agent-with-openclaw/
 
 ## Overview
 
-Discord is the most popular channel for community and team use. OpenClaw ships a bundled Discord plugin supporting DMs, guild channels, threads, reactions, preview streaming, and thread-bound subagent sessions.
-
-> **Recommendation:** Set `requireMention: true` in servers so the bot only activates when @mentioned.
+The Discord channel connects your OpenClaw gateway to Discord as a bot. It supports server (guild) channels, DMs, thread-specific sessions, and multi-server configurations. Session isolation is automatic: DMs use the agent's main session while each guild channel gets an isolated session, preventing context leakage between servers.
 
 ---
 
-## Quick Setup
+## Prerequisites
 
-1. Create a Discord application at [discord.com/developers/applications](https://discord.com/developers/applications)
-2. Under **Bot**, create a bot user and copy the **bot token**
-3. Enable **Message Content Intent** under Privileged Gateway Intents
-4. Invite the bot to your server with permissions: `Send Messages`, `Read Message History`, `Add Reactions`, `Use Slash Commands`
-5. Configure OpenClaw:
+- Discord account with Developer access
+- A server where you have "Manage Server" permissions (for testing)
+- OpenClaw gateway installed and running
+
+---
+
+## Step 1: Create a Discord Application and Bot
+
+1. Go to [discord.com/developers/applications](https://discord.com/developers/applications)
+2. Click **New Application** — give it a name (e.g., "My OpenClaw")
+3. Navigate to **Bot** in the left sidebar
+4. Click **Add Bot** → confirm
+
+### Enable Required Intents
+
+Under the Bot settings, scroll to **Privileged Gateway Intents** and enable:
+
+| Intent | Required | Purpose |
+|--------|----------|---------|
+| Message Content Intent | **Yes** | Read message content (most common setup error if missing) |
+| Server Members Intent | Optional | Member lookups, @mention resolution |
+| Presence Intent | Optional | User online status awareness |
+
+5. Click **Save Changes**
+6. Under **Token**, click **Reset Token** and copy it — this is your `DISCORD_BOT_TOKEN`
+
+> Store this token in an environment variable, not in the config file directly.
+
+---
+
+## Step 2: Generate an OAuth2 Invite URL
+
+1. Go to **OAuth2 → URL Generator** in the sidebar
+2. Under **Scopes**, select: `bot`, `applications.commands`
+3. Under **Bot Permissions**, select:
+   - Read Messages/View Channels
+   - Send Messages
+   - Send Messages in Threads
+   - Embed Links
+   - Attach Files
+   - Read Message History
+   - Use Slash Commands
+4. Copy the generated URL and open it in a browser to add the bot to your server
+
+---
+
+## Step 3: Configure OpenClaw
+
+Add the Discord channel configuration to `~/.openclaw/openclaw.json`:
 
 ```json5
 {
   channels: {
     discord: {
       enabled: true,
-      token: "YOUR_BOT_TOKEN",
-      dm: {
-        enabled: true,
-        allowFrom: ["YOUR_USER_ID"],
-      },
-    },
-  },
-}
-```
-
-6. Start the gateway: `openclaw gateway run`
-
----
-
-## Minimal Config
-
-```json5
-{
-  channels: {
-    discord: {
-      enabled: true,
-      token: "YOUR_BOT_TOKEN",
-      dm: {
-        enabled: true,
-        allowFrom: ["123456789012345678"],  // your Discord user ID
-      },
-    },
-  },
-}
-```
-
----
-
-## Guild (Server) Config
-
-Restrict the bot to specific channels within your server:
-
-```json5
-{
-  channels: {
-    discord: {
-      enabled: true,
-      token: "YOUR_BOT_TOKEN",
+      token: "${DISCORD_BOT_TOKEN}",
+      dmPolicy: "pairing",            // recommended
+      groupPolicy: "allowlist",       // block all guilds not explicitly configured
       guilds: {
-        "123456789012345678": {
-          slug: "my-server",           // human-readable label
-          requireMention: true,        // must @mention the bot
+        "YOUR_GUILD_ID": {            // right-click server → Copy Server ID
           channels: {
-            "111111111111111111": { allow: true },               // allow all
-            "222222222222222222": { allow: true, requireMention: true },
+            "YOUR_CHANNEL_ID": {      // right-click channel → Copy Channel ID
+              allow: true,
+            },
           },
         },
       },
@@ -88,95 +90,99 @@ Restrict the bot to specific channels within your server:
 }
 ```
 
-### Getting Discord IDs
+### Environment Variable Setup
 
-Enable **Developer Mode** in Discord settings (`User Settings → Advanced → Developer Mode`), then:
-- **User ID**: Right-click a user → Copy User ID
-- **Server ID**: Right-click the server icon → Copy Server ID
-- **Channel ID**: Right-click the channel name → Copy Channel ID
-
----
-
-## DM Configuration
-
-```json5
-{
-  channels: {
-    discord: {
-      dm: {
-        enabled: true,
-        dmPolicy: "pairing",           // "pairing" | "allowlist" | "open"
-        allowFrom: ["123456789012345678"],
-      },
-    },
-  },
-}
+```bash
+# Add to ~/.zshrc or ~/.bashrc
+export DISCORD_BOT_TOKEN="YOUR_TOKEN_HERE"
 ```
 
-DMs are separate from guild channels — they use the `dm.*` config block.
+Note: the `DISCORD_BOT_TOKEN` environment variable only applies to the **default** account. For named accounts, set the token directly in config. OpenClaw handles the Discord API "Bot " prefix internally — do not include it in the env var value.
 
 ---
 
-## Preview Streaming
+## Step 4: Enable Developer Mode in Discord
 
-Discord supports live-update preview streaming: OpenClaw sends an initial placeholder message and edits it as the response generates.
+To get Guild IDs and Channel IDs:
 
-```json5
-{
-  channels: {
-    discord: {
-      blockStreaming: true,           // enable streaming updates
-      maxLinesPerMessage: 17,        // split tall replies (default: 17)
-    },
-  },
-}
+1. Discord Settings → Advanced → Enable **Developer Mode**
+2. Right-click your server name → **Copy Server ID** (Guild ID)
+3. Right-click a channel → **Copy Channel ID**
+
+---
+
+## Step 5: Pair and Test
+
+```bash
+# Restart gateway to load new config
+openclaw gateway restart
+
+# In Discord, DM your bot or type in the configured channel:
+/pair
+# The bot responds with an 8-character pairing code
+# Enter it in the Control UI → Nodes → Pair
 ```
 
-> OpenClaw uses edit-based streaming (not token deltas). The message appears immediately and grows until complete.
+---
+
+## DM Policy Options
+
+| Policy | Behavior | When to Use |
+|--------|----------|-------------|
+| `pairing` | Requires pairing handshake to allow DMs | Recommended for personal bots |
+| `allowlist` | Only explicitly listed Discord user IDs can DM | Team or restricted bots |
+| `open` | Anyone can DM (not recommended) | Public bots only, with sandboxing |
+| `disabled` | No DMs accepted at all | Channel-only bots |
 
 ---
 
-## Thread-Bound Subagents
+## Group (Guild) Policy Options
 
-Discord threads are the native surface for subagent isolation. Spawn a subagent bound to a thread:
-
-```json5
-// via sessions_spawn tool
-{
-  task: "Research this topic in depth",
-  thread: true,           // OpenClaw creates a Discord thread for this run
-  mode: "run",
-  cleanup: "keep",
-}
-```
-
-When `thread: true`:
-- OpenClaw creates a Discord thread on the triggering message
-- The subagent posts results inside that thread
-- Multiple subagents can run in parallel, each in its own thread
+| Policy | Behavior |
+|--------|----------|
+| `allowlist` | Only guilds in the `guilds[]` config array can use the bot |
+| `open` | Any server the bot is in can use it |
+| `disabled` | No guild channel messages accepted (DM-only mode) |
 
 ---
 
-## Multi-Guild Setup
+## Session Isolation Behavior
 
-Connect to multiple Discord servers with one bot:
+Discord sessions behave differently from messaging channels:
+
+| Message Type | Session |
+|-------------|---------|
+| DM | Main agent session (persistent across DMs) |
+| Guild channel message | Channel-specific isolated session |
+| Thread | Thread-specific isolated session |
+| Different guild channels | Separate isolated sessions per channel |
+
+This means context from your work Discord server never leaks into your personal server, even if the same bot is in both.
+
+---
+
+## Advanced Configuration
+
+### Multi-Server Setup
 
 ```json5
 {
   channels: {
     discord: {
       enabled: true,
-      token: "YOUR_BOT_TOKEN",
+      token: "${DISCORD_BOT_TOKEN}",
+      groupPolicy: "allowlist",
       guilds: {
-        "GUILD_ID_1": {
-          slug: "work-server",
-          requireMention: true,
-          channels: { "CHANNEL_ID": { allow: true } },
+        "WORK_GUILD_ID": {
+          channels: {
+            "general-channel-id": { allow: true },
+            "dev-channel-id":     { allow: true },
+          },
         },
-        "GUILD_ID_2": {
-          slug: "personal-server",
-          requireMention: false,
-          channels: { "CHANNEL_ID": { allow: true } },
+        "PERSONAL_GUILD_ID": {
+          channels: {
+            "ai-channel-id": { allow: true },
+          },
         },
       },
     },
@@ -184,101 +190,65 @@ Connect to multiple Discord servers with one bot:
 }
 ```
 
----
+### Multi-Agent Discord Routing
 
-## Reactions
-
-OpenClaw can add reactions to Discord messages (acknowledgment, status):
-
-```json5
-{
-  messages: {
-    ackReaction: "👀",
-    ackReactionScope: "group-mentions",   // or "all" / "dms"
-  },
-}
-```
-
-See [Reactions Tool](../03-optimal-setups/reactions-tool.md) for full reaction tool config.
-
----
-
-## Routing Multiple Agents
-
-Route specific channels to dedicated agents:
+Route different guild channels to different agents:
 
 ```json5
 {
   agents: {
-    list: [
-      { id: "main", default: true },
-      { id: "work", workspace: "~/.openclaw/workspace-work" },
+    routing: [
+      {
+        channel: "discord",
+        guild: "WORK_GUILD_ID",
+        agent: "work",
+      },
+      {
+        channel: "discord",
+        guild: "PERSONAL_GUILD_ID",
+        agent: "personal",
+      },
     ],
   },
-  channels: {
-    discord: {
-      guilds: {
-        "GUILD_ID": {
-          channels: {
-            "GENERAL_CHANNEL_ID": { allow: true },
-            "WORK_CHANNEL_ID": { allow: true, agentId: "work" },
-          },
-        },
-      },
-    },
-  },
 }
 ```
 
----
+### Slash Commands
 
-## dmScope for Shared Bots
+OpenClaw Discord bot registers slash commands automatically. The primary command is `/pair` for DM pairing. Additional slash commands are available if the `applications.commands` scope was granted during OAuth2 setup.
 
-When multiple users DM the same bot, isolate their context:
+### Thread Support
 
-```json5
-{
-  session: { dmScope: "per-channel-peer" },
-  channels: {
-    discord: {
-      dm: {
-        enabled: true,
-        dmPolicy: "allowlist",
-        allowFrom: ["USER_1_ID", "USER_2_ID"],
-      },
-    },
-  },
-}
-```
-
----
-
-## Environment Variables
-
-| Variable | Description |
-|----------|-------------|
-| `DISCORD_TOKEN` | Bot token |
+The bot can read and respond in threads. Each thread maintains its own isolated session context, making threads useful for project-specific conversations without polluting the main channel session.
 
 ---
 
 ## Troubleshooting
 
-| Issue | Fix |
-|-------|-----|
-| Bot connects but never responds in a channel | Verify the channel is in `guilds.<id>.channels` with `allow: true`; check `requireMention` |
-| Bot doesn't see message content | Enable **Message Content Intent** in the Discord Developer Portal |
-| Bot responds to every message | Set `requireMention: true` in guild/channel config |
-| Thread subagents not appearing | Ensure `thread: true` in `sessions_spawn` and the bot has `Create Threads` permission |
-| Preview streaming jumps | Normal behavior — edits are batched, not per-token |
-| 403 on reactions | Add `Add Reactions` permission when inviting the bot |
+| Problem | Likely Cause | Fix |
+|---------|-------------|-----|
+| Bot not responding in channels | Message Content Intent not enabled | Developer Portal → Bot → Enable Message Content Intent |
+| Bot responds in DMs but not channels | `groupPolicy: "allowlist"` and guild not listed | Add guild to `guilds[]` in config |
+| "Missing Access" error | Bot missing channel permissions | Reinvite with correct permissions or edit role in Discord |
+| Slash commands not showing | Missing `applications.commands` scope | Reinvite bot with `applications.commands` scope |
+| Bot in server but ignoring all channels | Channel not in `channels[]` allowlist | Add the channel ID to the guild's `channels[]` list |
+| Pairing code never arrives | Firewall blocking bot token outbound connection | Check network / proxy settings |
 
 ---
 
-## Related Documents
+## Security Best Practices
 
-- [Channel Configuration](channel-configuration.md)
-- [Channel Routing](channel-routing.md)
-- [Streaming Guide](../03-optimal-setups/streaming-guide.md)
-- [Sub-Agents Guide](../06-models/subagents-guide.md)
-- [Reactions Tool](../03-optimal-setups/reactions-tool.md)
-- [Access Control](../04-security/access-control.md)
+1. Use `groupPolicy: "allowlist"` — never `"open"` unless you intend a public bot
+2. Store the bot token in an environment variable, not the config file
+3. For public bots: enable sandbox mode on the agent
+4. Rotate the bot token in the Developer Portal if it's been exposed
+5. Limit channel access to specific channels, not the entire server
+
+---
+
+## Related Topics
+- [channel-configuration.md](channel-configuration.md) — Overview of all 20+ channels
+- [../04-security/access-control.md](../04-security/access-control.md) — DM pairing and allowlisting
+- [../06-models/multi-agent-patterns.md](../06-models/multi-agent-patterns.md) — Per-channel agent routing
+- [channel-telegram.md](channel-telegram.md) — Telegram channel guide
+- [channel-slack.md](channel-slack.md) — Slack channel guide
